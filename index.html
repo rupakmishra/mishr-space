@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0B0A">
+<title>mishr.space — motion, edits & play</title>
+<meta name="description" content="mishr.space — motion design & video editing. A mix of motion, edits and play.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Crect x='2' y='2' width='6' height='6' transform='rotate(45 5 5)' fill='%23E0301E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Host Grotesk';src:url('fonts/HostGrotesk.woff2') format('woff2');font-weight:300 800;font-display:swap}
+@font-face{font-family:'JetBrains Mono';src:url('fonts/JetBrainsMono.woff2') format('woff2');font-weight:100 800;font-display:swap}
+:root{
+  --bg:#0B0B0A; --bone:#EDEAE3; --dim:#8C8980; --line:rgba(237,234,227,.14); --rule:rgba(237,234,227,.55);
+  --acc:#E0301E; --blue:#1F3DFF; --pad:clamp(16px,3vw,40px);
+  --sans:'Host Grotesk',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace; --deva:'Tiro Devanagari Hindi',serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--bone);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.dim{color:var(--dim)}
+.dia{display:inline-block;width:7px;height:7px;background:var(--acc);transform:rotate(45deg);transition:background .5s;flex:none}
+.grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.08;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+
+/* logo lockup */
+.logo{display:block;overflow:visible}
+.logo .lm{fill:var(--bone)}
+.logo .ld{fill:var(--acc);transition:fill .5s}
+.brand{display:flex;align-items:flex-end;gap:.08em;height:var(--lh,36px);font-size:var(--lh,36px);line-height:1}
+.brand .logo{height:100%;width:auto}
+.brand .studio{font-family:var(--sans);text-transform:none;font-weight:400;font-size:.5em;letter-spacing:-.01em;color:var(--bone);margin-bottom:.02em}
+
+/* header */
+header{--lh:clamp(28px,2.8vw,38px);position:sticky;top:0;z-index:20;background:rgba(11,11,10,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding-top:env(safe-area-inset-top)}
+.bar{max-width:1440px;margin:0 auto;height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);border-bottom:1px solid var(--line)}
+nav{display:flex;gap:clamp(14px,2.4vw,32px)}
+nav a{position:relative;padding:10px 0}
+nav a::after{content:'';position:absolute;left:0;right:100%;bottom:6px;height:1px;background:var(--acc);transition:right .35s var(--ease),background .5s}
+nav a:hover::after,nav a.on::after{right:0}
+@media(max-width:420px){nav a.hide-s{display:none}}
+.wrap{max-width:1440px;margin:0 auto}
+
+/* views */
+.view{display:none}
+.view.on{display:block;animation:viewin .6s var(--ease)}
+@keyframes viewin{from{opacity:0;transform:translateY(14px)}}
+
+/* shared bits */
+.lab{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px var(--pad) 0}
+.lab>span:first-child{display:flex;align-items:center;gap:10px}
+.hang{border-top:1px solid var(--rule)}
+.ph{position:absolute;inset:0;background:var(--blue);display:grid;place-items:center;color:rgba(255,255,255,.92)}
+.ph span{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(255,255,255,.55);padding:7px 11px;text-align:center}
+.pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.media{position:relative;aspect-ratio:16/9;overflow:hidden}
+.media.v{aspect-ratio:9/16}
+.media .ph,.media .pv{transition:transform .9s var(--ease)}
+.tile:hover .media .ph,.tile:hover .media .pv,.tile:focus-visible .media .ph{transform:scale(1.03)}
+.tile:focus-visible,.row:focus-visible,.slide:focus-visible{outline:2px solid var(--bone);outline-offset:4px}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.sec-gap{height:clamp(48px,7vw,110px)}
+
+/* home: showreel slot */
+.reel{position:relative;display:block;width:100%;aspect-ratio:16/9;max-height:calc(100vh - 72px - 120px);margin-top:12px;overflow:hidden;background:var(--blue);cursor:pointer}
+.reel .thumb{position:absolute;inset:0;background-size:cover;background-position:center}
+.reel .pb{position:absolute;left:var(--pad);bottom:16px;color:#fff;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.6)}
+.state{display:grid;grid-template-columns:1fr auto;align-items:end;gap:16px;padding:clamp(48px,7vw,110px) var(--pad) clamp(28px,4vw,48px)}
+.state h1{margin:0;font-weight:500;font-size:clamp(38px,7vw,112px);line-height:.94;letter-spacing:-.045em;max-width:12ch}
+.state .hi{font-family:var(--deva);font-size:clamp(22px,2.6vw,36px);line-height:1;text-align:right}
+.state .hi small{display:block;margin-top:8px}
+
+/* home: featured carousel (plays in place) */
+.car{position:relative;margin-top:20px}
+.track{display:flex;gap:clamp(10px,1.4vw,18px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 var(--pad);scroll-padding:0 var(--pad);-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.slide{position:relative;flex:0 0 min(calc(100vw - 2*var(--pad)),calc((100vh - 230px)*16/9),1360px);scroll-snap-align:center;cursor:pointer;transition:opacity .5s}
+.slide .sm{position:relative;aspect-ratio:16/9;overflow:hidden;background:var(--blue)}
+.slide:not(.cur){opacity:.4}
+@media(max-width:720px){.slide{flex-basis:calc(100vw - 2*var(--pad) - 28px)}}
+.slide .cap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:16px var(--pad);background:linear-gradient(transparent,rgba(0,0,0,.45));color:#fff;transition:opacity .3s}
+.slide .cap b{display:block;font-weight:500;font-size:clamp(18px,2.2vw,30px);letter-spacing:-.025em;line-height:1.1}
+.slide .cap .w{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.6);white-space:nowrap}
+.slide.playing .cap{opacity:0;pointer-events:none}
+@media(max-width:720px){.slide .cap{position:static;background:none;color:var(--bone);padding:12px 0 0;flex-direction:column;align-items:flex-start;gap:4px}.slide .cap .w{display:none}.slide.playing .cap{opacity:1}}
+.slide .sm iframe,.slide .sm video.full{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;z-index:2}
+.carbar{display:flex;align-items:center;gap:16px;padding:16px var(--pad) 0}
+.segs{flex:1;display:flex;gap:6px}
+.segs i{flex:1;height:2px;background:var(--line);position:relative;overflow:hidden}
+.segs i.on::after{content:'';position:absolute;inset:0;background:var(--acc);transition:background .5s}
+.arrows{display:flex;border:1px solid var(--line)}
+.arrows button{width:48px;height:44px;display:grid;place-items:center;font-size:16px}
+.arrows button+button{border-left:1px solid var(--line)}
+.arrows button:hover{background:var(--bone);color:var(--bg)}
+
+/* work rows (home + work index) */
+.rows{padding:0 var(--pad)}
+.row{display:grid;grid-template-columns:1fr;gap:14px;padding:16px 0 clamp(28px,4vw,48px);position:relative}
+.row .top{position:absolute;left:0;right:0;top:0;height:1px;background:var(--rule)}
+.row .top::after{content:'';position:absolute;left:0;top:0;height:2px;width:0;background:var(--rc);transition:width .7s var(--ease)}
+.row.on .top::after{width:100%}
+.row .n{display:flex;align-items:center;gap:10px}
+.row .n .dia{background:var(--rc);transform:rotate(45deg) scale(0);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.row.on .n .dia{transform:rotate(45deg) scale(1)}
+.row h3{margin:6px 0 0;font-weight:500;font-size:clamp(40px,7vw,104px);line-height:.92;letter-spacing:-.05em}
+.row p{margin:10px 0 0;font-weight:300;font-size:clamp(14px,1.3vw,17px);line-height:1.5;color:#C9C6BE;max-width:40ch}
+.row .go{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:6px 0;border-bottom:1px solid var(--rule);transition:border-color .3s}
+.row.on .go{border-color:var(--rc)}
+.row .tag{display:inline-block;margin-left:10px;padding:3px 7px;border:1px solid var(--rule)}
+@media(min-width:820px){.row{grid-template-columns:1fr minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:start;padding-top:22px}}
+.rows.compact .row h3{font-size:clamp(34px,5vw,72px)}
+@media(min-width:820px){.rows.compact .row{grid-template-columns:1fr minmax(0,.9fr)}}
+
+/* view all band */
+.all{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 var(--pad);padding:clamp(28px,4vw,52px) 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.all b{font-weight:500;font-size:clamp(30px,5.4vw,84px);letter-spacing:-.05em;line-height:1}
+.all .arr{font-size:clamp(28px,4.4vw,64px);font-weight:300;transition:transform .35s var(--ease),color .5s}
+.all:hover .arr{transform:translate(8px,-8px);color:var(--acc)}
+
+/* page heads (work index, client, playground) */
+.phead{padding:clamp(28px,5vw,72px) var(--pad) clamp(24px,3vw,40px)}
+.crumbs{display:flex;justify-content:space-between;align-items:center;margin-bottom:clamp(24px,4vw,56px)}
+.crumbs a{display:inline-flex;align-items:center;gap:8px;padding:8px 0}
+.phead h1{margin:0;font-weight:500;font-size:clamp(56px,13vw,200px);line-height:.88;letter-spacing:-.055em}
+.phead p{margin:20px 0 0;font-weight:300;font-size:clamp(16px,1.6vw,21px);line-height:1.5;color:#C9C6BE;max-width:42ch}
+.specs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:clamp(24px,3vw,40px) var(--pad) 0;border-top:1px solid var(--rule)}
+.specs div{padding:12px 12px 14px 0;font-size:15px;line-height:1.4}
+.specs div+div{padding-left:12px;border-left:1px solid var(--line)}
+.specs small{display:block;margin-bottom:6px}
+@media(max-width:560px){.specs{grid-template-columns:1fr}.specs div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
+.hero{display:block;width:calc(100% - 2*var(--pad));margin:clamp(20px,3vw,36px) var(--pad) 0;cursor:pointer}
+.hero .cap{display:flex;justify-content:space-between;margin-top:10px}
+
+/* client work grid */
+.grid{display:grid;grid-template-columns:1fr;gap:clamp(28px,4vw,48px) clamp(16px,2vw,28px);padding:20px var(--pad) 0}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}}
+.grid.vgrid{grid-template-columns:1fr 1fr}
+@media(min-width:900px){.grid.vgrid{grid-template-columns:repeat(4,1fr)}}
+.tile{display:flex;flex-direction:column;justify-content:flex-start;align-self:start;width:100%}
+.hero.tile{width:auto}
+.tile .meta{display:flex;justify-content:space-between;align-items:center;padding:10px 0 12px;border-top:1px solid var(--rule)}
+.tile .ttl{margin-top:12px;font-weight:500;font-size:clamp(16px,1.5vw,20px);letter-spacing:-.02em;line-height:1.25}
+.notes{display:grid;grid-template-columns:1fr;gap:0;margin:clamp(48px,6vw,96px) var(--pad) 0;border-top:1px solid var(--rule)}
+@media(min-width:820px){.notes{grid-template-columns:repeat(3,1fr)}.notes div+div{border-left:1px solid var(--line)}}
+.notes div{padding:14px 16px 18px 0}
+@media(min-width:820px){.notes div+div{padding-left:16px}}
+.notes p{margin:8px 0 0;font-weight:300;font-size:15px;line-height:1.6;color:#C9C6BE}
+
+/* next project */
+.next{display:grid;grid-template-columns:1fr;gap:16px;margin:clamp(56px,8vw,120px) var(--pad) 0;padding:16px 0 clamp(32px,4vw,56px);border-top:1px solid var(--rule);cursor:pointer}
+@media(min-width:820px){.next{grid-template-columns:1fr minmax(0,.8fr);align-items:end}}
+.next b{display:block;margin-top:10px;font-weight:500;font-size:clamp(44px,9vw,140px);line-height:.9;letter-spacing:-.055em;transition:color .4s}
+.next:hover b{color:var(--nc)}
+
+/* Dezerv: interactive stage */
+.lab2{display:flex;align-items:center;gap:10px;margin:clamp(48px,6vw,96px) var(--pad) 0;padding-top:12px;border-top:1px solid var(--rule)}
+.stage{position:relative;margin:16px var(--pad) 0;height:clamp(420px,62vh,640px);border:1px solid var(--line);overflow:hidden;touch-action:pan-y}
+.stage .lottie{position:absolute;left:50%;top:50%;width:min(46%,420px);aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center;border:1px dashed var(--rule)}
+.stage .lottie .spin{width:22%;aspect-ratio:1;background:var(--acc);animation:spin 2.4s cubic-bezier(.6,0,.2,1) infinite}
+@keyframes spin{0%{transform:rotate(45deg) scale(1)}50%{transform:rotate(225deg) scale(.6)}100%{transform:rotate(405deg) scale(1)}}
+.stage .lottie small{position:absolute;bottom:12px;left:0;right:0;text-align:center}
+.chip{position:absolute;white-space:nowrap;display:flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid var(--rule);background:rgba(11,11,10,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;transition:transform .5s cubic-bezier(.3,1.6,.5,1),background .3s,color .3s,border-color .3s;will-change:transform;user-select:none}
+.chip .dia{background:var(--acc)}
+.chip:hover,.chip.pop{background:var(--acc);border-color:var(--acc);color:#0B0B0A}
+.chip:hover .dia,.chip.pop .dia{background:#0B0B0A}
+.float{animation:float var(--d,6s) ease-in-out infinite alternate}
+@keyframes float{from{translate:0 -8px}to{translate:0 8px}}
+.stage .hint{position:absolute;left:16px;bottom:12px}
+
+/* playground: looser grid */
+.pg{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(10px,1.4vw,18px);padding:20px var(--pad) 0}
+@media(min-width:900px){.pg{grid-template-columns:repeat(6,1fr)}}
+.pg .tile{grid-column:span 2}
+.pg .tile.wide{grid-column:span 2}
+@media(min-width:900px){.pg .tile.wide{grid-column:span 4}.pg .tile.tall{grid-column:span 2}}
+.pg .tile.tall .media{aspect-ratio:9/16}
+.pg .tile .meta{border-top:0;padding:8px 0 0}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr;gap:clamp(28px,4vw,64px);padding:clamp(28px,5vw,72px) var(--pad) clamp(48px,6vw,96px)}
+@media(min-width:900px){.about{grid-template-columns:1.15fr 1fr}}
+.about h2{margin:0 0 22px;font-weight:500;font-size:clamp(34px,5vw,72px);line-height:.96;letter-spacing:-.045em}
+.about p{margin:0 0 16px;font-size:clamp(15px,1.3vw,17px);line-height:1.6;font-weight:300;color:#C9C6BE;max-width:44ch}
+.facts .r{display:grid;grid-template-columns:110px 1fr;gap:12px;padding:14px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5}
+.facts .r:last-child{border-bottom:1px solid var(--line)}
+.facts .r a{border-bottom:1px solid var(--line);transition:border-color .3s}
+.facts .r a:hover{border-color:var(--acc)}
+.facts .r .mono{padding-top:3px}
+
+footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:clamp(56px,8vw,120px);padding:22px var(--pad) calc(26px + env(safe-area-inset-bottom));border-top:1px solid var(--rule)}
+footer .big{--lh:clamp(64px,17vw,250px);gap:.06em;margin:clamp(20px,4vw,48px) 0 clamp(16px,2vw,24px);width:100%}
+footer .big .studio{font-size:.34em;margin-bottom:.06em}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:80;background:var(--bg);display:none;flex-direction:column}
+.lb.open{display:flex;animation:fade .35s ease}
+@keyframes fade{from{opacity:0}}
+.lb .top{display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 var(--pad);border-bottom:1px solid var(--line);margin-top:env(safe-area-inset-top)}
+.lb .top span{display:flex;align-items:center;gap:10px}
+.lb .x{width:44px;height:44px;display:grid;place-items:center;margin-right:-12px;font-size:20px;font-weight:300}
+.lb .stg{flex:1;display:grid;place-items:center;background:#000;min-height:0;position:relative}
+.lb .stg::before{content:'';position:absolute;left:0;top:0;height:2px;width:100%;background:var(--acc);transition:background .5s}
+.lb .frame{position:relative;width:min(100%,calc((100vh - 220px)*16/9));aspect-ratio:16/9}
+.lb .frame.v{width:min(100%,calc((100vh - 220px)*9/16));aspect-ratio:9/16}
+.lb .frame iframe,.lb .frame video{position:absolute;inset:0;width:100%;height:100%;border:0}
+.lb .info{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:14px var(--pad) calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.lb .info b{font-weight:500;font-size:clamp(18px,2vw,24px);letter-spacing:-.02em}
+.lb .nav{display:flex;border:1px solid var(--line)}
+.lb .nav button{width:48px;height:44px;display:grid;place-items:center;font-size:16px}
+.lb .nav button+button{border-left:1px solid var(--line)}
+.lb .nav button:hover{background:var(--bone);color:var(--bg)}
+
+/* opening */
+body.intro-on{overflow:hidden}
+.intro{position:fixed;inset:0;z-index:100;background:var(--bg);color:#fff;overflow:hidden;touch-action:none;transition:clip-path .9s cubic-bezier(.7,0,.2,1);clip-path:inset(0 0 0 0)}
+.intro.gone{pointer-events:none}
+.intro .stamp{position:absolute;inset:0;display:grid;place-items:center;z-index:3;transition:opacity .5s}
+.intro .stamp .lock{display:flex;align-items:flex-end;gap:.08em;font-size:min(16vw,120px)}
+.intro .stamp .logo{height:1em;width:auto}
+.intro .stamp .studio{font-family:var(--sans);font-weight:400;font-size:.46em;line-height:1;color:var(--bone);opacity:0;transform:translateY(10px);transition:opacity .6s .15s,transform .6s .15s}
+.intro .stamp .lm{clip-path:inset(0 100% 0 0);transition:clip-path 1.2s cubic-bezier(.65,0,.25,1)}
+.intro .stamp .ld{transform-box:fill-box;transform-origin:center;opacity:0;transform:translateY(-260%) scale(.6);transition:transform .6s cubic-bezier(.3,1.5,.5,1),opacity .2s}
+.intro.p1 .stamp .lm{clip-path:inset(0 0 0 0)}
+.intro.p2 .stamp .ld{opacity:1;transform:none}
+.intro.p2 .stamp .studio{opacity:1;transform:none}
+.intro.p3 .stamp{opacity:0}
+.intro .vid{position:absolute;inset:0;overflow:hidden;z-index:4;clip-path:polygon(50% 50%,50% 50%,50% 50%,50% 50%);transition:clip-path 1s cubic-bezier(.7,0,.2,1)}
+.intro .vid iframe,.intro .vid #ytIntro{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:0;pointer-events:none;width:max(100vw,177.78vh);height:max(100vh,56.25vw)}
+@media (orientation:portrait){.intro .vid iframe,.intro .vid #ytIntro{width:100vw;height:56.25vw}.intro .vid{background:#000}}
+.intro .ui{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:space-between;opacity:0;transition:opacity .6s .2s;
+  padding:calc(env(safe-area-inset-top) + 16px) var(--pad) calc(env(safe-area-inset-bottom) + 18px);background:linear-gradient(rgba(0,0,0,.35),transparent 18%,transparent 78%,rgba(0,0,0,.5))}
+.intro.p4 .ui{opacity:1}
+.intro .row2{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.intro .ui .brand{--lh:clamp(28px,3vw,38px)}
+.intro .btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border:1px solid rgba(255,255,255,.5);color:#fff}
+.intro .btn:hover{background:#fff;color:#111}
+.intro .bar2{height:2px;background:rgba(255,255,255,.22);margin-top:14px;position:relative}
+.intro .bar2 i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--acc)}
+.intro .hint{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 76px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;white-space:nowrap}
+.intro .hint i{font-style:normal;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(5px)}}
+.intro .gate{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 12%);z-index:6;display:none;flex-direction:column;align-items:center;gap:8px;color:var(--bone);text-align:center;margin:0 auto;padding:16px}
+.intro .gate span{font-size:12px;border-bottom:1px solid var(--rule);padding-bottom:6px}
+.intro .gate small{opacity:.6}
+.intro.ask .gate{display:flex;animation:fade .5s ease}
+.intro.ask{cursor:pointer}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.grain,.float{animation:none}.view.on{animation:none}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- OPENING (home only, once per visit) -->
+<div class="intro" id="intro" aria-label="Showreel" hidden>
+  <div class="stamp"><div class="lock"><svg class="logo" viewBox="245 120 2090 720" role="img" aria-label="mishr.space"><path class="lm" fill-rule="evenodd" d="M1028.8,832.7C1029.6,831.8 1029.9,820.0 1029.8,796.0C1029.4,625.0 1029.4,448.2 1029.9,428.5C1030.5,405.3 1030.6,404.3 1033.1,398.9C1038.2,388.1 1048.4,379.5 1059.7,376.6C1066.3,374.9 1105.2,374.6 1155.5,375.9L1179.5,376.5L1179.8,380.5C1182.1,414.8 1196.2,444.5 1224.1,474.4C1241.2,492.7 1275.8,518.1 1308.9,536.7C1348.0,558.6 1354.2,562.7 1369.2,576.9C1385.2,592.1 1396.0,606.8 1401.7,621.4C1408.5,638.6 1403.5,668.9 1388.9,698.5C1372.1,733.0 1338.5,762.4 1303.0,773.8C1286.7,779.1 1277.7,780.3 1256.0,780.3C1180.4,780.2 1129.2,743.4 1136.0,694.0C1139.9,665.5 1161.9,639.8 1190.7,630.1C1208.6,624.1 1223.9,623.7 1242.4,628.5C1247.8,629.9 1252.7,630.9 1253.2,630.8C1254.7,630.3 1247.3,621.4 1237.6,612.3C1208.2,584.4 1175.2,571.9 1148.8,578.6C1123.4,585.0 1103.4,610.8 1096.8,645.5C1095.1,654.7 1095.1,681.4 1096.9,691.0C1106.9,746.4 1137.8,791.6 1180.5,813.3C1226.5,836.7 1285.6,840.1 1340.0,822.3C1346.9,820.1 1366.1,809.6 1380.1,800.5C1396.4,789.8 1405.0,781.2 1421.8,758.6C1426.0,753.0 1433.0,737.8 1437.5,724.5C1447.7,694.4 1450.1,674.2 1446.4,651.2C1439.0,605.2 1415.8,570.4 1369.2,535.8C1329.9,506.6 1305.5,476.1 1301.2,450.5C1297.0,425.8 1305.9,399.3 1321.8,389.2C1337.8,378.9 1355.3,376.0 1402.3,376.0C1429.9,376.0 1433.0,375.8 1434.8,374.2C1435.9,373.3 1442.4,365.1 1449.2,356.0C1456.1,346.9 1467.6,331.7 1474.8,322.1C1482.1,312.6 1488.0,304.1 1488.0,303.3C1488.0,302.1 1454.4,302.0 1257.1,302.2L1026.3,302.5L1009.9,318.2C1000.9,326.8 983.7,343.5 971.7,355.2L949.8,376.5L950.1,396.2C950.2,407.1 950.1,416.2 949.9,416.4C949.4,416.9 946.5,408.4 943.0,396.0C930.5,352.2 885.2,312.5 833.1,299.5C803.4,292.2 772.4,294.2 738.4,305.5C713.9,313.7 691.2,329.2 677.4,347.2C672.1,354.0 670.5,354.4 668.4,349.2C658.0,324.0 643.1,307.6 625.9,302.7C601.0,295.5 579.6,295.3 559.5,302.2C551.6,305.0 536.0,313.1 528.4,318.6C516.6,326.9 500.4,346.3 490.1,364.1C487.5,368.7 484.7,372.5 483.9,372.5C482.7,372.5 482.4,366.9 482.0,337.5L481.5,302.5L400.3,302.2L319.1,302.0L309.7,313.2C298.4,326.8 266.1,366.1 256.7,377.7C253.0,382.3 250.2,386.5 250.5,387.0C250.9,387.6 270.9,388.0 305.1,388.0C359.1,388.0 368.4,388.5 378.0,391.7C391.4,396.1 397.7,402.4 403.7,417.1C405.4,421.2 405.5,431.6 405.7,591.6L406.0,761.8L442.6,797.1C462.6,816.6 479.7,832.6 480.5,832.8C481.8,833.1 482.0,807.5 482.0,628.7L482.0,424.3L484.4,416.9C491.4,395.0 499.9,384.5 517.5,375.7C549.3,359.9 582.3,368.6 594.4,396.1C600.0,409.1 600.0,408.4 600.0,506.7L600.0,597.1L604.2,601.4C608.4,605.6 659.9,655.2 669.0,663.8C671.5,666.1 673.8,668.0 674.2,668.0C674.6,668.0 675.1,616.4 675.3,553.2C675.6,453.6 675.8,437.7 677.2,432.5C686.0,398.6 710.5,378.8 749.5,374.1C786.6,369.6 819.8,378.8 841.9,399.5C851.0,408.1 860.1,423.5 867.1,442.5L870.4,451.5L870.5,474.5C870.5,488.8 870.0,499.8 869.3,503.5C868.6,506.8 867.1,514.5 866.0,520.5C862.8,537.2 856.4,558.0 851.0,569.5C850.5,570.6 849.1,573.8 847.9,576.5C844.5,584.5 822.7,628.5 816.2,640.5C812.9,646.5 803.6,663.9 795.5,679.0C787.4,694.1 778.9,709.9 776.7,714.0C774.5,718.1 768.8,728.7 764.0,737.5C759.2,746.3 752.9,758.0 750.0,763.5C740.4,781.5 729.9,800.2 720.4,816.3C715.2,825.0 711.2,832.6 711.5,833.1C712.5,834.7 1027.5,834.3 1028.8,832.7ZM1641.0,651.4L1641.5,470.5L1644.6,463.9C1656.0,439.7 1678.7,419.2 1712.9,402.0C1744.7,386.0 1764.6,380.7 1793.5,380.6C1811.2,380.6 1818.4,381.7 1831.0,386.2C1869.8,400.1 1888.6,420.8 1897.6,459.5C1900.2,470.6 1900.3,512.2 1897.7,525.0C1893.7,545.0 1892.6,549.5 1887.5,567.0C1886.2,571.7 1879.8,588.5 1871.3,610.0C1868.5,616.9 1864.6,627.0 1862.4,632.5C1856.0,649.1 1829.1,701.4 1814.0,726.5C1813.1,728.1 1811.1,731.6 1809.7,734.2C1806.6,739.8 1794.3,761.7 1788.5,772.0C1771.5,802.0 1766.0,811.6 1761.3,819.4C1758.3,824.3 1756.1,828.9 1756.4,829.6C1757.2,831.6 2063.8,831.7 2064.6,829.7C2064.8,829.0 2065.4,771.1 2065.9,701.0L2066.7,573.5L2069.9,563.0C2084.1,516.5 2125.4,473.1 2165.0,462.9C2172.4,461.0 2175.3,460.8 2188.0,461.3C2204.8,461.9 2211.1,463.7 2218.5,470.2C2223.4,474.5 2224.1,477.3 2221.5,481.4C2212.7,494.8 2211.7,515.9 2219.3,529.0C2231.7,550.4 2266.4,559.4 2291.5,547.6C2309.6,539.0 2323.4,524.6 2329.1,508.3C2332.8,497.6 2332.7,472.1 2328.8,460.0C2316.1,419.6 2298.3,399.5 2264.0,386.8C2240.5,378.0 2214.6,378.3 2188.7,387.7C2169.2,394.7 2153.6,405.0 2129.3,427.1C2108.3,446.1 2082.3,481.0 2071.5,504.5C2068.5,511.2 2066.3,511.7 2065.6,505.8C2065.3,503.4 2064.8,474.6 2064.6,441.6L2064.0,381.7L2059.8,377.1C2057.5,374.6 2047.9,364.4 2038.5,354.5C2029.1,344.6 2014.5,329.2 2006.1,320.2C1994.9,308.4 1990.5,304.2 1989.8,305.2C1989.4,305.9 1989.0,338.2 1989.1,377.0C1989.1,415.8 1988.8,448.3 1988.4,449.3C1987.5,451.8 1986.0,449.6 1986.0,445.7C1986.0,435.8 1978.6,410.3 1971.6,395.5C1956.0,362.6 1932.2,338.0 1899.9,321.5C1885.2,314.0 1872.5,310.1 1849.0,305.8C1832.4,302.9 1796.9,302.1 1781.0,304.4C1767.8,306.4 1753.4,310.0 1745.1,313.5C1707.9,329.1 1663.8,371.9 1645.0,410.8C1642.6,415.8 1640.0,420.0 1639.3,420.0C1637.7,420.0 1637.7,415.5 1639.0,340.5C1639.5,310.2 1640.0,265.8 1640.2,241.8L1640.5,198.0L1633.5,191.2C1598.7,157.2 1567.0,127.0 1566.1,127.0C1565.3,127.0 1565.0,210.6 1565.0,444.4L1565.0,761.7L1581.2,777.7C1614.3,810.2 1638.5,833.0 1639.5,832.7C1640.2,832.4 1640.7,773.8 1641.0,651.4ZM801.4,758.6C800.8,757.0 849.4,675.7 863.9,654.2C898.0,603.3 930.8,541.0 939.1,510.8C941.1,503.8 943.1,493.5 946.5,474.5C949.2,458.8 949.1,459.3 950.0,461.0C950.4,461.8 951.3,513.6 951.9,576.0C952.5,638.4 953.3,693.3 953.6,698.0C954.2,706.6 952.2,723.2 949.9,729.5C944.8,743.1 936.6,753.6 927.8,757.8C923.4,760.0 922.7,760.0 862.7,760.0C812.6,760.0 801.8,759.8 801.4,758.6ZM1852.0,754.5C1852.0,753.6 1861.8,738.4 1873.7,720.7C1885.7,703.0 1900.6,680.3 1907.0,670.4C1913.3,660.4 1924.2,643.7 1931.1,633.4C1948.1,607.8 1960.5,585.0 1969.4,563.0C1970.4,560.5 1971.6,557.6 1972.1,556.5C1976.8,545.8 1983.8,517.8 1985.5,503.0C1985.8,500.0 1986.4,496.1 1986.7,494.5L1987.3,491.5L1988.3,494.0C1989.0,495.7 1989.3,534.6 1989.2,613.6L1989.1,730.8L1986.3,736.6C1982.8,744.0 1977.0,749.9 1969.7,753.3L1964.1,756.0L1908.1,756.0C1858.2,756.0 1852.0,755.8 1852.0,754.5Z"/><path class="ld" d="M1029.2,204.3C1043.4,190.1 1055.0,178.0 1055.0,177.3C1055.0,175.7 1004.2,126.6 1002.2,126.2C1000.3,125.9 949.5,176.2 950.1,177.8C951.0,180.2 1000.4,230.0 1001.8,230.0C1002.7,230.0 1015.1,218.4 1029.2,204.3Z"/></svg></div></div>
+  <button class="gate" id="gate" aria-label="Play showreel with sound"><span class="mono">Tap to play the showreel</span><small class="mono">with sound ♪</small></button>
+  <div class="vid" id="introVid"><div class="ph"><span>Showreel</span></div><div id="ytIntro"></div></div>
+  <div class="ui">
+    <div class="row2"><span class="brand"><svg class="logo" viewBox="245 120 2090 720" aria-hidden="true"><path class="lm" fill-rule="evenodd" d="M1028.8,832.7C1029.6,831.8 1029.9,820.0 1029.8,796.0C1029.4,625.0 1029.4,448.2 1029.9,428.5C1030.5,405.3 1030.6,404.3 1033.1,398.9C1038.2,388.1 1048.4,379.5 1059.7,376.6C1066.3,374.9 1105.2,374.6 1155.5,375.9L1179.5,376.5L1179.8,380.5C1182.1,414.8 1196.2,444.5 1224.1,474.4C1241.2,492.7 1275.8,518.1 1308.9,536.7C1348.0,558.6 1354.2,562.7 1369.2,576.9C1385.2,592.1 1396.0,606.8 1401.7,621.4C1408.5,638.6 1403.5,668.9 1388.9,698.5C1372.1,733.0 1338.5,762.4 1303.0,773.8C1286.7,779.1 1277.7,780.3 1256.0,780.3C1180.4,780.2 1129.2,743.4 1136.0,694.0C1139.9,665.5 1161.9,639.8 1190.7,630.1C1208.6,624.1 1223.9,623.7 1242.4,628.5C1247.8,629.9 1252.7,630.9 1253.2,630.8C1254.7,630.3 1247.3,621.4 1237.6,612.3C1208.2,584.4 1175.2,571.9 1148.8,578.6C1123.4,585.0 1103.4,610.8 1096.8,645.5C1095.1,654.7 1095.1,681.4 1096.9,691.0C1106.9,746.4 1137.8,791.6 1180.5,813.3C1226.5,836.7 1285.6,840.1 1340.0,822.3C1346.9,820.1 1366.1,809.6 1380.1,800.5C1396.4,789.8 1405.0,781.2 1421.8,758.6C1426.0,753.0 1433.0,737.8 1437.5,724.5C1447.7,694.4 1450.1,674.2 1446.4,651.2C1439.0,605.2 1415.8,570.4 1369.2,535.8C1329.9,506.6 1305.5,476.1 1301.2,450.5C1297.0,425.8 1305.9,399.3 1321.8,389.2C1337.8,378.9 1355.3,376.0 1402.3,376.0C1429.9,376.0 1433.0,375.8 1434.8,374.2C1435.9,373.3 1442.4,365.1 1449.2,356.0C1456.1,346.9 1467.6,331.7 1474.8,322.1C1482.1,312.6 1488.0,304.1 1488.0,303.3C1488.0,302.1 1454.4,302.0 1257.1,302.2L1026.3,302.5L1009.9,318.2C1000.9,326.8 983.7,343.5 971.7,355.2L949.8,376.5L950.1,396.2C950.2,407.1 950.1,416.2 949.9,416.4C949.4,416.9 946.5,408.4 943.0,396.0C930.5,352.2 885.2,312.5 833.1,299.5C803.4,292.2 772.4,294.2 738.4,305.5C713.9,313.7 691.2,329.2 677.4,347.2C672.1,354.0 670.5,354.4 668.4,349.2C658.0,324.0 643.1,307.6 625.9,302.7C601.0,295.5 579.6,295.3 559.5,302.2C551.6,305.0 536.0,313.1 528.4,318.6C516.6,326.9 500.4,346.3 490.1,364.1C487.5,368.7 484.7,372.5 483.9,372.5C482.7,372.5 482.4,366.9 482.0,337.5L481.5,302.5L400.3,302.2L319.1,302.0L309.7,313.2C298.4,326.8 266.1,366.1 256.7,377.7C253.0,382.3 250.2,386.5 250.5,387.0C250.9,387.6 270.9,388.0 305.1,388.0C359.1,388.0 368.4,388.5 378.0,391.7C391.4,396.1 397.7,402.4 403.7,417.1C405.4,421.2 405.5,431.6 405.7,591.6L406.0,761.8L442.6,797.1C462.6,816.6 479.7,832.6 480.5,832.8C481.8,833.1 482.0,807.5 482.0,628.7L482.0,424.3L484.4,416.9C491.4,395.0 499.9,384.5 517.5,375.7C549.3,359.9 582.3,368.6 594.4,396.1C600.0,409.1 600.0,408.4 600.0,506.7L600.0,597.1L604.2,601.4C608.4,605.6 659.9,655.2 669.0,663.8C671.5,666.1 673.8,668.0 674.2,668.0C674.6,668.0 675.1,616.4 675.3,553.2C675.6,453.6 675.8,437.7 677.2,432.5C686.0,398.6 710.5,378.8 749.5,374.1C786.6,369.6 819.8,378.8 841.9,399.5C851.0,408.1 860.1,423.5 867.1,442.5L870.4,451.5L870.5,474.5C870.5,488.8 870.0,499.8 869.3,503.5C868.6,506.8 867.1,514.5 866.0,520.5C862.8,537.2 856.4,558.0 851.0,569.5C850.5,570.6 849.1,573.8 847.9,576.5C844.5,584.5 822.7,628.5 816.2,640.5C812.9,646.5 803.6,663.9 795.5,679.0C787.4,694.1 778.9,709.9 776.7,714.0C774.5,718.1 768.8,728.7 764.0,737.5C759.2,746.3 752.9,758.0 750.0,763.5C740.4,781.5 729.9,800.2 720.4,816.3C715.2,825.0 711.2,832.6 711.5,833.1C712.5,834.7 1027.5,834.3 1028.8,832.7ZM1641.0,651.4L1641.5,470.5L1644.6,463.9C1656.0,439.7 1678.7,419.2 1712.9,402.0C1744.7,386.0 1764.6,380.7 1793.5,380.6C1811.2,380.6 1818.4,381.7 1831.0,386.2C1869.8,400.1 1888.6,420.8 1897.6,459.5C1900.2,470.6 1900.3,512.2 1897.7,525.0C1893.7,545.0 1892.6,549.5 1887.5,567.0C1886.2,571.7 1879.8,588.5 1871.3,610.0C1868.5,616.9 1864.6,627.0 1862.4,632.5C1856.0,649.1 1829.1,701.4 1814.0,726.5C1813.1,728.1 1811.1,731.6 1809.7,734.2C1806.6,739.8 1794.3,761.7 1788.5,772.0C1771.5,802.0 1766.0,811.6 1761.3,819.4C1758.3,824.3 1756.1,828.9 1756.4,829.6C1757.2,831.6 2063.8,831.7 2064.6,829.7C2064.8,829.0 2065.4,771.1 2065.9,701.0L2066.7,573.5L2069.9,563.0C2084.1,516.5 2125.4,473.1 2165.0,462.9C2172.4,461.0 2175.3,460.8 2188.0,461.3C2204.8,461.9 2211.1,463.7 2218.5,470.2C2223.4,474.5 2224.1,477.3 2221.5,481.4C2212.7,494.8 2211.7,515.9 2219.3,529.0C2231.7,550.4 2266.4,559.4 2291.5,547.6C2309.6,539.0 2323.4,524.6 2329.1,508.3C2332.8,497.6 2332.7,472.1 2328.8,460.0C2316.1,419.6 2298.3,399.5 2264.0,386.8C2240.5,378.0 2214.6,378.3 2188.7,387.7C2169.2,394.7 2153.6,405.0 2129.3,427.1C2108.3,446.1 2082.3,481.0 2071.5,504.5C2068.5,511.2 2066.3,511.7 2065.6,505.8C2065.3,503.4 2064.8,474.6 2064.6,441.6L2064.0,381.7L2059.8,377.1C2057.5,374.6 2047.9,364.4 2038.5,354.5C2029.1,344.6 2014.5,329.2 2006.1,320.2C1994.9,308.4 1990.5,304.2 1989.8,305.2C1989.4,305.9 1989.0,338.2 1989.1,377.0C1989.1,415.8 1988.8,448.3 1988.4,449.3C1987.5,451.8 1986.0,449.6 1986.0,445.7C1986.0,435.8 1978.6,410.3 1971.6,395.5C1956.0,362.6 1932.2,338.0 1899.9,321.5C1885.2,314.0 1872.5,310.1 1849.0,305.8C1832.4,302.9 1796.9,302.1 1781.0,304.4C1767.8,306.4 1753.4,310.0 1745.1,313.5C1707.9,329.1 1663.8,371.9 1645.0,410.8C1642.6,415.8 1640.0,420.0 1639.3,420.0C1637.7,420.0 1637.7,415.5 1639.0,340.5C1639.5,310.2 1640.0,265.8 1640.2,241.8L1640.5,198.0L1633.5,191.2C1598.7,157.2 1567.0,127.0 1566.1,127.0C1565.3,127.0 1565.0,210.6 1565.0,444.4L1565.0,761.7L1581.2,777.7C1614.3,810.2 1638.5,833.0 1639.5,832.7C1640.2,832.4 1640.7,773.8 1641.0,651.4ZM801.4,758.6C800.8,757.0 849.4,675.7 863.9,654.2C898.0,603.3 930.8,541.0 939.1,510.8C941.1,503.8 943.1,493.5 946.5,474.5C949.2,458.8 949.1,459.3 950.0,461.0C950.4,461.8 951.3,513.6 951.9,576.0C952.5,638.4 953.3,693.3 953.6,698.0C954.2,706.6 952.2,723.2 949.9,729.5C944.8,743.1 936.6,753.6 927.8,757.8C923.4,760.0 922.7,760.0 862.7,760.0C812.6,760.0 801.8,759.8 801.4,758.6ZM1852.0,754.5C1852.0,753.6 1861.8,738.4 1873.7,720.7C1885.7,703.0 1900.6,680.3 1907.0,670.4C1913.3,660.4 1924.2,643.7 1931.1,633.4C1948.1,607.8 1960.5,585.0 1969.4,563.0C1970.4,560.5 1971.6,557.6 1972.1,556.5C1976.8,545.8 1983.8,517.8 1985.5,503.0C1985.8,500.0 1986.4,496.1 1986.7,494.5L1987.3,491.5L1988.3,494.0C1989.0,495.7 1989.3,534.6 1989.2,613.6L1989.1,730.8L1986.3,736.6C1982.8,744.0 1977.0,749.9 1969.7,753.3L1964.1,756.0L1908.1,756.0C1858.2,756.0 1852.0,755.8 1852.0,754.5Z"/><path class="ld" d="M1029.2,204.3C1043.4,190.1 1055.0,178.0 1055.0,177.3C1055.0,175.7 1004.2,126.6 1002.2,126.2C1000.3,125.9 949.5,176.2 950.1,177.8C951.0,180.2 1000.4,230.0 1001.8,230.0C1002.7,230.0 1015.1,218.4 1029.2,204.3Z"/></svg></span><button class="btn mono" id="skip">Skip ↓</button></div>
+    <div class="hint mono"><i>↓</i>Scroll to enter</div>
+    <div>
+      <div class="row2"><span class="mono" id="introTitle"></span><span class="mono" style="opacity:.7">♪ With sound</span></div>
+      <div class="bar2"><i id="introBar"></i></div>
+    </div>
+  </div>
+</div>
+
+<header><div class="bar">
+  <a href="#" class="brand" aria-label="mishr.space — home"><svg class="logo" viewBox="245 120 2090 720" aria-hidden="true"><path class="lm" fill-rule="evenodd" d="M1028.8,832.7C1029.6,831.8 1029.9,820.0 1029.8,796.0C1029.4,625.0 1029.4,448.2 1029.9,428.5C1030.5,405.3 1030.6,404.3 1033.1,398.9C1038.2,388.1 1048.4,379.5 1059.7,376.6C1066.3,374.9 1105.2,374.6 1155.5,375.9L1179.5,376.5L1179.8,380.5C1182.1,414.8 1196.2,444.5 1224.1,474.4C1241.2,492.7 1275.8,518.1 1308.9,536.7C1348.0,558.6 1354.2,562.7 1369.2,576.9C1385.2,592.1 1396.0,606.8 1401.7,621.4C1408.5,638.6 1403.5,668.9 1388.9,698.5C1372.1,733.0 1338.5,762.4 1303.0,773.8C1286.7,779.1 1277.7,780.3 1256.0,780.3C1180.4,780.2 1129.2,743.4 1136.0,694.0C1139.9,665.5 1161.9,639.8 1190.7,630.1C1208.6,624.1 1223.9,623.7 1242.4,628.5C1247.8,629.9 1252.7,630.9 1253.2,630.8C1254.7,630.3 1247.3,621.4 1237.6,612.3C1208.2,584.4 1175.2,571.9 1148.8,578.6C1123.4,585.0 1103.4,610.8 1096.8,645.5C1095.1,654.7 1095.1,681.4 1096.9,691.0C1106.9,746.4 1137.8,791.6 1180.5,813.3C1226.5,836.7 1285.6,840.1 1340.0,822.3C1346.9,820.1 1366.1,809.6 1380.1,800.5C1396.4,789.8 1405.0,781.2 1421.8,758.6C1426.0,753.0 1433.0,737.8 1437.5,724.5C1447.7,694.4 1450.1,674.2 1446.4,651.2C1439.0,605.2 1415.8,570.4 1369.2,535.8C1329.9,506.6 1305.5,476.1 1301.2,450.5C1297.0,425.8 1305.9,399.3 1321.8,389.2C1337.8,378.9 1355.3,376.0 1402.3,376.0C1429.9,376.0 1433.0,375.8 1434.8,374.2C1435.9,373.3 1442.4,365.1 1449.2,356.0C1456.1,346.9 1467.6,331.7 1474.8,322.1C1482.1,312.6 1488.0,304.1 1488.0,303.3C1488.0,302.1 1454.4,302.0 1257.1,302.2L1026.3,302.5L1009.9,318.2C1000.9,326.8 983.7,343.5 971.7,355.2L949.8,376.5L950.1,396.2C950.2,407.1 950.1,416.2 949.9,416.4C949.4,416.9 946.5,408.4 943.0,396.0C930.5,352.2 885.2,312.5 833.1,299.5C803.4,292.2 772.4,294.2 738.4,305.5C713.9,313.7 691.2,329.2 677.4,347.2C672.1,354.0 670.5,354.4 668.4,349.2C658.0,324.0 643.1,307.6 625.9,302.7C601.0,295.5 579.6,295.3 559.5,302.2C551.6,305.0 536.0,313.1 528.4,318.6C516.6,326.9 500.4,346.3 490.1,364.1C487.5,368.7 484.7,372.5 483.9,372.5C482.7,372.5 482.4,366.9 482.0,337.5L481.5,302.5L400.3,302.2L319.1,302.0L309.7,313.2C298.4,326.8 266.1,366.1 256.7,377.7C253.0,382.3 250.2,386.5 250.5,387.0C250.9,387.6 270.9,388.0 305.1,388.0C359.1,388.0 368.4,388.5 378.0,391.7C391.4,396.1 397.7,402.4 403.7,417.1C405.4,421.2 405.5,431.6 405.7,591.6L406.0,761.8L442.6,797.1C462.6,816.6 479.7,832.6 480.5,832.8C481.8,833.1 482.0,807.5 482.0,628.7L482.0,424.3L484.4,416.9C491.4,395.0 499.9,384.5 517.5,375.7C549.3,359.9 582.3,368.6 594.4,396.1C600.0,409.1 600.0,408.4 600.0,506.7L600.0,597.1L604.2,601.4C608.4,605.6 659.9,655.2 669.0,663.8C671.5,666.1 673.8,668.0 674.2,668.0C674.6,668.0 675.1,616.4 675.3,553.2C675.6,453.6 675.8,437.7 677.2,432.5C686.0,398.6 710.5,378.8 749.5,374.1C786.6,369.6 819.8,378.8 841.9,399.5C851.0,408.1 860.1,423.5 867.1,442.5L870.4,451.5L870.5,474.5C870.5,488.8 870.0,499.8 869.3,503.5C868.6,506.8 867.1,514.5 866.0,520.5C862.8,537.2 856.4,558.0 851.0,569.5C850.5,570.6 849.1,573.8 847.9,576.5C844.5,584.5 822.7,628.5 816.2,640.5C812.9,646.5 803.6,663.9 795.5,679.0C787.4,694.1 778.9,709.9 776.7,714.0C774.5,718.1 768.8,728.7 764.0,737.5C759.2,746.3 752.9,758.0 750.0,763.5C740.4,781.5 729.9,800.2 720.4,816.3C715.2,825.0 711.2,832.6 711.5,833.1C712.5,834.7 1027.5,834.3 1028.8,832.7ZM1641.0,651.4L1641.5,470.5L1644.6,463.9C1656.0,439.7 1678.7,419.2 1712.9,402.0C1744.7,386.0 1764.6,380.7 1793.5,380.6C1811.2,380.6 1818.4,381.7 1831.0,386.2C1869.8,400.1 1888.6,420.8 1897.6,459.5C1900.2,470.6 1900.3,512.2 1897.7,525.0C1893.7,545.0 1892.6,549.5 1887.5,567.0C1886.2,571.7 1879.8,588.5 1871.3,610.0C1868.5,616.9 1864.6,627.0 1862.4,632.5C1856.0,649.1 1829.1,701.4 1814.0,726.5C1813.1,728.1 1811.1,731.6 1809.7,734.2C1806.6,739.8 1794.3,761.7 1788.5,772.0C1771.5,802.0 1766.0,811.6 1761.3,819.4C1758.3,824.3 1756.1,828.9 1756.4,829.6C1757.2,831.6 2063.8,831.7 2064.6,829.7C2064.8,829.0 2065.4,771.1 2065.9,701.0L2066.7,573.5L2069.9,563.0C2084.1,516.5 2125.4,473.1 2165.0,462.9C2172.4,461.0 2175.3,460.8 2188.0,461.3C2204.8,461.9 2211.1,463.7 2218.5,470.2C2223.4,474.5 2224.1,477.3 2221.5,481.4C2212.7,494.8 2211.7,515.9 2219.3,529.0C2231.7,550.4 2266.4,559.4 2291.5,547.6C2309.6,539.0 2323.4,524.6 2329.1,508.3C2332.8,497.6 2332.7,472.1 2328.8,460.0C2316.1,419.6 2298.3,399.5 2264.0,386.8C2240.5,378.0 2214.6,378.3 2188.7,387.7C2169.2,394.7 2153.6,405.0 2129.3,427.1C2108.3,446.1 2082.3,481.0 2071.5,504.5C2068.5,511.2 2066.3,511.7 2065.6,505.8C2065.3,503.4 2064.8,474.6 2064.6,441.6L2064.0,381.7L2059.8,377.1C2057.5,374.6 2047.9,364.4 2038.5,354.5C2029.1,344.6 2014.5,329.2 2006.1,320.2C1994.9,308.4 1990.5,304.2 1989.8,305.2C1989.4,305.9 1989.0,338.2 1989.1,377.0C1989.1,415.8 1988.8,448.3 1988.4,449.3C1987.5,451.8 1986.0,449.6 1986.0,445.7C1986.0,435.8 1978.6,410.3 1971.6,395.5C1956.0,362.6 1932.2,338.0 1899.9,321.5C1885.2,314.0 1872.5,310.1 1849.0,305.8C1832.4,302.9 1796.9,302.1 1781.0,304.4C1767.8,306.4 1753.4,310.0 1745.1,313.5C1707.9,329.1 1663.8,371.9 1645.0,410.8C1642.6,415.8 1640.0,420.0 1639.3,420.0C1637.7,420.0 1637.7,415.5 1639.0,340.5C1639.5,310.2 1640.0,265.8 1640.2,241.8L1640.5,198.0L1633.5,191.2C1598.7,157.2 1567.0,127.0 1566.1,127.0C1565.3,127.0 1565.0,210.6 1565.0,444.4L1565.0,761.7L1581.2,777.7C1614.3,810.2 1638.5,833.0 1639.5,832.7C1640.2,832.4 1640.7,773.8 1641.0,651.4ZM801.4,758.6C800.8,757.0 849.4,675.7 863.9,654.2C898.0,603.3 930.8,541.0 939.1,510.8C941.1,503.8 943.1,493.5 946.5,474.5C949.2,458.8 949.1,459.3 950.0,461.0C950.4,461.8 951.3,513.6 951.9,576.0C952.5,638.4 953.3,693.3 953.6,698.0C954.2,706.6 952.2,723.2 949.9,729.5C944.8,743.1 936.6,753.6 927.8,757.8C923.4,760.0 922.7,760.0 862.7,760.0C812.6,760.0 801.8,759.8 801.4,758.6ZM1852.0,754.5C1852.0,753.6 1861.8,738.4 1873.7,720.7C1885.7,703.0 1900.6,680.3 1907.0,670.4C1913.3,660.4 1924.2,643.7 1931.1,633.4C1948.1,607.8 1960.5,585.0 1969.4,563.0C1970.4,560.5 1971.6,557.6 1972.1,556.5C1976.8,545.8 1983.8,517.8 1985.5,503.0C1985.8,500.0 1986.4,496.1 1986.7,494.5L1987.3,491.5L1988.3,494.0C1989.0,495.7 1989.3,534.6 1989.2,613.6L1989.1,730.8L1986.3,736.6C1982.8,744.0 1977.0,749.9 1969.7,753.3L1964.1,756.0L1908.1,756.0C1858.2,756.0 1852.0,755.8 1852.0,754.5Z"/><path class="ld" d="M1029.2,204.3C1043.4,190.1 1055.0,178.0 1055.0,177.3C1055.0,175.7 1004.2,126.6 1002.2,126.2C1000.3,125.9 949.5,176.2 950.1,177.8C951.0,180.2 1000.4,230.0 1001.8,230.0C1002.7,230.0 1015.1,218.4 1029.2,204.3Z"/></svg></a>
+  <nav class="mono" aria-label="Main">
+    <a href="#work" data-nav="work">Work</a>
+    <a href="#playground" data-nav="playground" class="hide-s">Playground</a>
+    <a href="#about" data-nav="about">About</a>
+  </nav>
+</div></header>
+
+<main class="wrap" id="views">
+
+  <!-- ===== HOME ===== -->
+  <section class="view" data-view="home">
+    <div class="lab mono"><span><i class="dia"></i><span id="reelTitle"></span></span><span class="dim" id="reelMeta"></span></div>
+    <button class="reel" id="reel" aria-label="Watch the showreel with sound">
+      <div class="ph"><span>Showreel</span></div><div class="thumb" id="reelThumb"></div><span id="reelPv"></span>
+      <span class="pb mono">Watch with sound ↗</span>
+    </button>
+
+    <section class="state rv">
+      <h1 id="tagline"></h1>
+      <div class="hi">मिश्र<small class="mono dim">mishr · mixed</small></div>
+    </section>
+
+    <div class="hang"></div>
+    <div class="lab mono"><span>Featured</span><span class="dim" id="carCount"></span></div>
+    <div class="car">
+      <div class="track" id="track"></div>
+      <div class="carbar"><div class="segs" id="segs"></div><div class="arrows"><button id="carPrev" aria-label="Previous">←</button><button id="carNext" aria-label="Next">→</button></div></div>
+    </div>
+
+    <div class="sec-gap"></div>
+    <div class="hang"></div>
+    <div class="lab mono" style="padding-bottom:20px"><span>Work</span><span class="dim">05</span></div>
+    <div class="rows compact" id="homeRows"></div>
+    <a class="all" href="#work"><span><span class="mono dim" style="display:block;margin-bottom:14px">Clients & playground</span><b>View all work</b></span><span class="arr" aria-hidden="true">→</span></a>
+  </section>
+
+  <!-- ===== WORK INDEX ===== -->
+  <section class="view" data-view="work">
+    <div class="phead"><div class="crumbs mono"><a href="#">← Home</a><span class="dim">Index</span></div><h1>Work</h1><p>Selected clients, and a playground for everything else.</p></div>
+    <div class="rows" id="workRows"></div>
+  </section>
+
+  <!-- ===== CLIENT PAGE (filled by script) ===== -->
+  <section class="view" data-view="client" id="clientView"></section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="view" data-view="about">
+    <div class="phead" style="padding-bottom:0"><div class="crumbs mono"><a href="#">← Home</a><span class="dim">About</span></div></div>
+    <div class="about">
+      <div><h2 id="aboutTitle"></h2><div id="aboutText"></div></div>
+      <div class="facts" id="facts"></div>
+    </div>
+  </section>
+
+  <footer class="mono dim"><span class="brand big"><svg class="logo" viewBox="245 120 2090 720" aria-hidden="true"><path class="lm" fill-rule="evenodd" d="M1028.8,832.7C1029.6,831.8 1029.9,820.0 1029.8,796.0C1029.4,625.0 1029.4,448.2 1029.9,428.5C1030.5,405.3 1030.6,404.3 1033.1,398.9C1038.2,388.1 1048.4,379.5 1059.7,376.6C1066.3,374.9 1105.2,374.6 1155.5,375.9L1179.5,376.5L1179.8,380.5C1182.1,414.8 1196.2,444.5 1224.1,474.4C1241.2,492.7 1275.8,518.1 1308.9,536.7C1348.0,558.6 1354.2,562.7 1369.2,576.9C1385.2,592.1 1396.0,606.8 1401.7,621.4C1408.5,638.6 1403.5,668.9 1388.9,698.5C1372.1,733.0 1338.5,762.4 1303.0,773.8C1286.7,779.1 1277.7,780.3 1256.0,780.3C1180.4,780.2 1129.2,743.4 1136.0,694.0C1139.9,665.5 1161.9,639.8 1190.7,630.1C1208.6,624.1 1223.9,623.7 1242.4,628.5C1247.8,629.9 1252.7,630.9 1253.2,630.8C1254.7,630.3 1247.3,621.4 1237.6,612.3C1208.2,584.4 1175.2,571.9 1148.8,578.6C1123.4,585.0 1103.4,610.8 1096.8,645.5C1095.1,654.7 1095.1,681.4 1096.9,691.0C1106.9,746.4 1137.8,791.6 1180.5,813.3C1226.5,836.7 1285.6,840.1 1340.0,822.3C1346.9,820.1 1366.1,809.6 1380.1,800.5C1396.4,789.8 1405.0,781.2 1421.8,758.6C1426.0,753.0 1433.0,737.8 1437.5,724.5C1447.7,694.4 1450.1,674.2 1446.4,651.2C1439.0,605.2 1415.8,570.4 1369.2,535.8C1329.9,506.6 1305.5,476.1 1301.2,450.5C1297.0,425.8 1305.9,399.3 1321.8,389.2C1337.8,378.9 1355.3,376.0 1402.3,376.0C1429.9,376.0 1433.0,375.8 1434.8,374.2C1435.9,373.3 1442.4,365.1 1449.2,356.0C1456.1,346.9 1467.6,331.7 1474.8,322.1C1482.1,312.6 1488.0,304.1 1488.0,303.3C1488.0,302.1 1454.4,302.0 1257.1,302.2L1026.3,302.5L1009.9,318.2C1000.9,326.8 983.7,343.5 971.7,355.2L949.8,376.5L950.1,396.2C950.2,407.1 950.1,416.2 949.9,416.4C949.4,416.9 946.5,408.4 943.0,396.0C930.5,352.2 885.2,312.5 833.1,299.5C803.4,292.2 772.4,294.2 738.4,305.5C713.9,313.7 691.2,329.2 677.4,347.2C672.1,354.0 670.5,354.4 668.4,349.2C658.0,324.0 643.1,307.6 625.9,302.7C601.0,295.5 579.6,295.3 559.5,302.2C551.6,305.0 536.0,313.1 528.4,318.6C516.6,326.9 500.4,346.3 490.1,364.1C487.5,368.7 484.7,372.5 483.9,372.5C482.7,372.5 482.4,366.9 482.0,337.5L481.5,302.5L400.3,302.2L319.1,302.0L309.7,313.2C298.4,326.8 266.1,366.1 256.7,377.7C253.0,382.3 250.2,386.5 250.5,387.0C250.9,387.6 270.9,388.0 305.1,388.0C359.1,388.0 368.4,388.5 378.0,391.7C391.4,396.1 397.7,402.4 403.7,417.1C405.4,421.2 405.5,431.6 405.7,591.6L406.0,761.8L442.6,797.1C462.6,816.6 479.7,832.6 480.5,832.8C481.8,833.1 482.0,807.5 482.0,628.7L482.0,424.3L484.4,416.9C491.4,395.0 499.9,384.5 517.5,375.7C549.3,359.9 582.3,368.6 594.4,396.1C600.0,409.1 600.0,408.4 600.0,506.7L600.0,597.1L604.2,601.4C608.4,605.6 659.9,655.2 669.0,663.8C671.5,666.1 673.8,668.0 674.2,668.0C674.6,668.0 675.1,616.4 675.3,553.2C675.6,453.6 675.8,437.7 677.2,432.5C686.0,398.6 710.5,378.8 749.5,374.1C786.6,369.6 819.8,378.8 841.9,399.5C851.0,408.1 860.1,423.5 867.1,442.5L870.4,451.5L870.5,474.5C870.5,488.8 870.0,499.8 869.3,503.5C868.6,506.8 867.1,514.5 866.0,520.5C862.8,537.2 856.4,558.0 851.0,569.5C850.5,570.6 849.1,573.8 847.9,576.5C844.5,584.5 822.7,628.5 816.2,640.5C812.9,646.5 803.6,663.9 795.5,679.0C787.4,694.1 778.9,709.9 776.7,714.0C774.5,718.1 768.8,728.7 764.0,737.5C759.2,746.3 752.9,758.0 750.0,763.5C740.4,781.5 729.9,800.2 720.4,816.3C715.2,825.0 711.2,832.6 711.5,833.1C712.5,834.7 1027.5,834.3 1028.8,832.7ZM1641.0,651.4L1641.5,470.5L1644.6,463.9C1656.0,439.7 1678.7,419.2 1712.9,402.0C1744.7,386.0 1764.6,380.7 1793.5,380.6C1811.2,380.6 1818.4,381.7 1831.0,386.2C1869.8,400.1 1888.6,420.8 1897.6,459.5C1900.2,470.6 1900.3,512.2 1897.7,525.0C1893.7,545.0 1892.6,549.5 1887.5,567.0C1886.2,571.7 1879.8,588.5 1871.3,610.0C1868.5,616.9 1864.6,627.0 1862.4,632.5C1856.0,649.1 1829.1,701.4 1814.0,726.5C1813.1,728.1 1811.1,731.6 1809.7,734.2C1806.6,739.8 1794.3,761.7 1788.5,772.0C1771.5,802.0 1766.0,811.6 1761.3,819.4C1758.3,824.3 1756.1,828.9 1756.4,829.6C1757.2,831.6 2063.8,831.7 2064.6,829.7C2064.8,829.0 2065.4,771.1 2065.9,701.0L2066.7,573.5L2069.9,563.0C2084.1,516.5 2125.4,473.1 2165.0,462.9C2172.4,461.0 2175.3,460.8 2188.0,461.3C2204.8,461.9 2211.1,463.7 2218.5,470.2C2223.4,474.5 2224.1,477.3 2221.5,481.4C2212.7,494.8 2211.7,515.9 2219.3,529.0C2231.7,550.4 2266.4,559.4 2291.5,547.6C2309.6,539.0 2323.4,524.6 2329.1,508.3C2332.8,497.6 2332.7,472.1 2328.8,460.0C2316.1,419.6 2298.3,399.5 2264.0,386.8C2240.5,378.0 2214.6,378.3 2188.7,387.7C2169.2,394.7 2153.6,405.0 2129.3,427.1C2108.3,446.1 2082.3,481.0 2071.5,504.5C2068.5,511.2 2066.3,511.7 2065.6,505.8C2065.3,503.4 2064.8,474.6 2064.6,441.6L2064.0,381.7L2059.8,377.1C2057.5,374.6 2047.9,364.4 2038.5,354.5C2029.1,344.6 2014.5,329.2 2006.1,320.2C1994.9,308.4 1990.5,304.2 1989.8,305.2C1989.4,305.9 1989.0,338.2 1989.1,377.0C1989.1,415.8 1988.8,448.3 1988.4,449.3C1987.5,451.8 1986.0,449.6 1986.0,445.7C1986.0,435.8 1978.6,410.3 1971.6,395.5C1956.0,362.6 1932.2,338.0 1899.9,321.5C1885.2,314.0 1872.5,310.1 1849.0,305.8C1832.4,302.9 1796.9,302.1 1781.0,304.4C1767.8,306.4 1753.4,310.0 1745.1,313.5C1707.9,329.1 1663.8,371.9 1645.0,410.8C1642.6,415.8 1640.0,420.0 1639.3,420.0C1637.7,420.0 1637.7,415.5 1639.0,340.5C1639.5,310.2 1640.0,265.8 1640.2,241.8L1640.5,198.0L1633.5,191.2C1598.7,157.2 1567.0,127.0 1566.1,127.0C1565.3,127.0 1565.0,210.6 1565.0,444.4L1565.0,761.7L1581.2,777.7C1614.3,810.2 1638.5,833.0 1639.5,832.7C1640.2,832.4 1640.7,773.8 1641.0,651.4ZM801.4,758.6C800.8,757.0 849.4,675.7 863.9,654.2C898.0,603.3 930.8,541.0 939.1,510.8C941.1,503.8 943.1,493.5 946.5,474.5C949.2,458.8 949.1,459.3 950.0,461.0C950.4,461.8 951.3,513.6 951.9,576.0C952.5,638.4 953.3,693.3 953.6,698.0C954.2,706.6 952.2,723.2 949.9,729.5C944.8,743.1 936.6,753.6 927.8,757.8C923.4,760.0 922.7,760.0 862.7,760.0C812.6,760.0 801.8,759.8 801.4,758.6ZM1852.0,754.5C1852.0,753.6 1861.8,738.4 1873.7,720.7C1885.7,703.0 1900.6,680.3 1907.0,670.4C1913.3,660.4 1924.2,643.7 1931.1,633.4C1948.1,607.8 1960.5,585.0 1969.4,563.0C1970.4,560.5 1971.6,557.6 1972.1,556.5C1976.8,545.8 1983.8,517.8 1985.5,503.0C1985.8,500.0 1986.4,496.1 1986.7,494.5L1987.3,491.5L1988.3,494.0C1989.0,495.7 1989.3,534.6 1989.2,613.6L1989.1,730.8L1986.3,736.6C1982.8,744.0 1977.0,749.9 1969.7,753.3L1964.1,756.0L1908.1,756.0C1858.2,756.0 1852.0,755.8 1852.0,754.5Z"/><path class="ld" d="M1029.2,204.3C1043.4,190.1 1055.0,178.0 1055.0,177.3C1055.0,175.7 1004.2,126.6 1002.2,126.2C1000.3,125.9 949.5,176.2 950.1,177.8C951.0,180.2 1000.4,230.0 1001.8,230.0C1002.7,230.0 1015.1,218.4 1029.2,204.3Z"/></svg></span><span id="copy"></span><a href="#" id="toTop">Back to top ↑</a></footer>
+</main>
+
+<!-- PLAYER -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+  <div class="top"><span class="mono"><i class="dia"></i><span id="lbNum"></span></span><button class="x" id="lbX" aria-label="Close">✕</button></div>
+  <div class="stg"><div class="frame" id="lbFrame"></div></div>
+  <div class="info">
+    <div><b id="lbTitle"></b><div class="mono dim" id="lbMeta" style="margin-top:5px"></div></div>
+    <div class="nav" id="lbNav"><button id="lbPrev" aria-label="Previous">←</button><button id="lbNext" aria-label="Next">→</button></div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   ✏️  EDIT EVERYTHING HERE
+   video:   '' = blue placeholder · YouTube link · Vimeo link · MP4 file
+   preview: short 3–4 s silent loop used as a moving thumbnail, e.g. 'previews/runable.mp4'
+   v: true  = vertical 9:16 video
+   lotties: Lottie files for interactive pages, e.g. ['lotties/dezerv-hero.json']
+   color:   each page's accent (decide later)
+   ===================================================================== */
+const SITE = {
+  name: 'mishr.space',
+  tagline: 'A mix of motion, edits & play.',
+  youtube: 'https://www.youtube.com/@yourchannel',
+  instagram: 'https://www.instagram.com/yourhandle',
+  email: 'hello@mishr.space',
+  role: 'Motion design & video editing',
+  based: 'India · working worldwide',
+  aboutTitle: 'Serious about craft. Not too serious about myself.',
+  about: [
+    'Write two or three sentences about yourself here — what you make, who you make it for, and what you care about.',
+    'A second short paragraph for the personal side: your channels, experiments and the fun stuff.'
+  ],
+  showreel: { title: 'Showreel 2026', meta: 'Selected work', video: 'https://www.youtube.com/watch?v=SCE9HnwHV_c', preview: '', color: '#E0301E' },
+
+  /* 3–5 films for the home carousel — they play right there, no new page */
+  featured: [
+    { title: 'Featured film one',   client: 'Client name', length: '0:45', video: '', preview: '', color: '#E0301E' },
+    { title: 'Featured film two',   client: 'Client name', length: '1:10', video: '', preview: '', color: '#4A5BFF' },
+    { title: 'Featured film three', client: 'Client name', length: '0:38', video: '', preview: '', color: '#F2B705' },
+    { title: 'Featured film four',  client: 'Client name', length: '0:52', video: '', preview: '', color: '#10A39B' },
+  ],
+
+  /* the five work rows, in order — each opens its own page */
+  pages: [
+    { id: 'runable', name: 'Runable', color: '#E0301E',
+      line: 'One line about what you made for Runable.',
+      role: 'Your role', year: '2026', deliverables: 'Deliverables',
+      preview: '', hero: { title: 'Main film', length: '1:00', video: '' },
+      videos: [
+        { title: 'Video title', length: '0:30', video: '', preview: '' },
+        { title: 'Video title', length: '0:25', video: '', preview: '' },
+        { title: 'Video title', length: '0:40', video: '', preview: '' },
+        { title: 'Video title', length: '0:20', video: '', preview: '' },
+      ],
+      notes: { Brief: 'What the client needed.', Approach: 'How you tackled it.', Result: 'What it did.' } },
+
+    { id: 'dezerv', name: 'Dezerv', color: '#4A5BFF', interactive: true,
+      line: 'One line about the Dezerv project.',
+      role: 'Your role', year: '2026', deliverables: 'Deliverables',
+      preview: '', teaser: '',            /* the 10 s clip shown on the work row */
+      hero: { title: 'Main film', length: '0:10', video: '' },
+      lotties: [],                         /* e.g. ['lotties/dezerv-hero.json'] */
+      micro: ['Micro 01', 'Micro 02', 'Micro 03', 'Micro 04', 'Micro 05', 'Micro 06'],
+      videos: [
+        { title: 'Video title', length: '0:30', video: '', preview: '' },
+        { title: 'Video title', length: '0:20', video: '', preview: '' },
+      ],
+      notes: { Brief: 'What the client needed.', Approach: 'How you tackled it.', Result: 'What it did.' } },
+
+    { id: 'testsigma', name: 'Test Sigma', color: '#F2B705',
+      line: 'One line about what you made for Test Sigma.',
+      role: 'Your role', year: '2025', deliverables: 'Deliverables',
+      preview: '', hero: { title: 'Main film', length: '1:00', video: '' },
+      videos: [
+        { title: 'Video title', length: '0:30', video: '', preview: '' },
+        { title: 'Video title', length: '0:45', video: '', preview: '' },
+        { title: 'Video title', length: '0:20', video: '', preview: '' },
+        { title: 'Video title', length: '0:35', video: '', preview: '' },
+      ],
+      notes: null },
+
+    { id: 'olvy', name: 'Olvy', color: '#10A39B',
+      line: 'One line about what you made for Olvy.',
+      role: 'Your role', year: '2025', deliverables: 'Deliverables',
+      preview: '', hero: { title: 'Main film', length: '1:00', video: '' },
+      videos: [
+        { title: 'Video title', length: '0:15', video: '', preview: '', v: true },
+        { title: 'Video title', length: '0:15', video: '', preview: '', v: true },
+        { title: 'Video title', length: '0:20', video: '', preview: '', v: true },
+        { title: 'Video title', length: '0:18', video: '', preview: '', v: true },
+      ],
+      notes: null },
+
+    { id: 'playground', name: 'Playground', color: '#E0218A', playground: true,
+      line: 'AI experiments, concept films and things I make for fun.',
+      preview: '',
+      videos: [
+        { title: 'AI experiment', length: '0:20', video: '', preview: '', size: 'wide' },
+        { title: 'Concept film',  length: '1:30', video: '', preview: '', size: 'tall', v: true },
+        { title: 'AI experiment', length: '0:12', video: '', preview: '' },
+        { title: 'Concept film',  length: '2:05', video: '', preview: '' },
+        { title: 'AI experiment', length: '0:15', video: '', preview: '', size: 'tall', v: true },
+        { title: 'Concept film',  length: '0:58', video: '', preview: '', size: 'wide' },
+      ] },
+  ]
+};
+
+/* ===================================================================== */
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const pad = n => String(n).padStart(2,'0');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const setAcc = c => document.documentElement.style.setProperty('--acc', c);
+const DEFAULT_ACC = SITE.showreel.color;
+function ytId(u){ const m = String(u||'').match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : null; }
+function vimeoId(u){ const m = String(u||'').match(/vimeo\.com\/(?:video\/)?(\d+)/); return m ? m[1] : null; }
+function embedFor(u){ const y = ytId(u); if (y) return `https://www.youtube.com/embed/${y}?autoplay=1&rel=0&playsinline=1`;
+  const v = vimeoId(u); if (v) return `https://player.vimeo.com/video/${v}?autoplay=1`; return null; }
+const pvTag = src => src ? `<video class="pv" data-src="${esc(src)}" muted loop playsinline preload="none" aria-hidden="true"></video>` : '';
+const media = (label, preview, v) => `<div class="media${v ? ' v' : ''}"><div class="ph"><span>${esc(label)}</span></div>${pvTag(preview)}</div>`;
+
+/* ---------- static text ---------- */
+$('#tagline').textContent = SITE.tagline;
+$('#reelTitle').textContent = $('#introTitle').textContent = SITE.showreel.title;
+$('#reelMeta').textContent = SITE.showreel.meta;
+$('#aboutTitle').textContent = SITE.aboutTitle;
+$('#aboutText').innerHTML = SITE.about.map(p => `<p>${esc(p)}</p>`).join('');
+$('#copy').textContent = `© ${new Date().getFullYear()} ${SITE.name}`;
+const handle = u => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+$('#facts').innerHTML = [
+  ['Site', esc(SITE.name)], ['Does', esc(SITE.role)], ['Based', esc(SITE.based)],
+  ['Email', `<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>`],
+  ['YouTube', `<a href="${esc(SITE.youtube)}" target="_blank" rel="noopener">${esc(handle(SITE.youtube))} ↗</a>`],
+  ['Instagram', `<a href="${esc(SITE.instagram)}" target="_blank" rel="noopener">${esc(handle(SITE.instagram))} ↗</a>`],
+].map(([k,v]) => `<div class="r"><span class="mono dim">${k}</span><span>${v}</span></div>`).join('');
+(function(){ const id = ytId(SITE.showreel.video); if (!id) return;
+  const img = new Image(); img.onload = () => { if (img.naturalWidth > 200) $('#reelThumb').style.backgroundImage = `url(${img.src})`; };
+  img.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`; })();
+if (SITE.showreel.preview) $('#reelPv').outerHTML = pvTag(SITE.showreel.preview);
+$('#reel').addEventListener('click', () => openLB([{ ...SITE.showreel, label: 'Showreel' }], 0));
+
+/* ---------- work rows ---------- */
+function rowsHTML(){
+  return SITE.pages.map((p,i) => `
+    <a class="row rv" href="#${p.id}" style="--rc:${p.color}" data-c="${p.color}">
+      <span class="top"></span>
+      <div>
+        <div class="n mono"><i class="dia"></i>${pad(i+1)}${p.interactive ? '<span class="tag">Interactive</span>' : ''}${p.playground ? '<span class="tag">Experiments</span>' : ''}</div>
+        <h3>${esc(p.name)}</h3>
+        <p>${esc(p.line)}</p>
+        <span class="go mono">${p.interactive ? 'Interactive case study' : p.playground ? 'Enter the playground' : 'View project'} →</span>
+      </div>
+      ${media(p.interactive ? `${p.name} · 10 s clip` : p.name, p.teaser || p.preview)}
+    </a>`).join('');
+}
+$('#homeRows').innerHTML = rowsHTML();
+$('#workRows').innerHTML = rowsHTML();
+
+/* the mix: whichever row is hovered / centred lends its colour */
+const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+function bindRows(scope){
+  const rows = $$(scope + ' .row');
+  const act = r => { rows.forEach(x => x.classList.toggle('on', x === r)); setAcc(r ? r.dataset.c : DEFAULT_ACC); };
+  if (fine) { rows.forEach(r => { r.addEventListener('mouseenter', () => act(r)); r.addEventListener('focus', () => act(r)); });
+    $(scope).addEventListener('mouseleave', () => act(null)); }
+  else { const mid = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) act(e.target); }), { rootMargin: '-45% 0px -45% 0px' }); rows.forEach(r => mid.observe(r)); }
+}
+bindRows('#homeRows'); bindRows('#workRows');
+
+/* ---------- featured carousel (plays in place) ---------- */
+(function(){
+  const F = SITE.featured, track = $('#track');
+  $('#carCount').textContent = pad(F.length);
+  track.innerHTML = F.map((f,i) => `
+    <div class="slide" role="button" tabindex="0" data-i="${i}" aria-label="Play ${esc(f.title)} with sound">
+      <div class="sm"><div class="ph"><span>Featured ${pad(i+1)}</span></div>${pvTag(f.preview)}</div>
+      <div class="cap"><div><span class="mono" style="opacity:.75">${pad(i+1)} / ${pad(F.length)} · ${esc(f.client)}</span><b>${esc(f.title)}</b></div><span class="w mono">Watch with sound · ${esc(f.length)}</span></div>
+    </div>`).join('');
+  $('#segs').innerHTML = F.map(() => '<i></i>').join('');
+  const slides = $$('.slide'), segs = $$('#segs i');
+  let cur = 0;
+  function stopAll(){ slides.forEach(s => { s.classList.remove('playing'); s.querySelectorAll('iframe,video.full').forEach(n => n.remove()); }); }
+  function mark(i){ if (i === cur && slides[i].classList.contains('cur')) return; cur = i;
+    slides.forEach((s,k) => s.classList.toggle('cur', k === i)); segs.forEach((s,k) => s.classList.toggle('on', k <= i));
+    stopAll(); setAcc(F[i].color || DEFAULT_ACC); }
+  function go(i){ i = Math.max(0, Math.min(F.length - 1, i)); const s = slides[i];
+    track.scrollTo({ left: s.offsetLeft - (track.clientWidth - s.clientWidth)/2, behavior: 'smooth' }); mark(i); }
+  let t; track.addEventListener('scroll', () => { clearTimeout(t); t = setTimeout(() => {
+    const c = track.scrollLeft + track.clientWidth/2; let best = 0, bd = 1e9;
+    slides.forEach((s,k) => { const d = Math.abs(s.offsetLeft + s.clientWidth/2 - c); if (d < bd) { bd = d; best = k; } }); mark(best); }, 80); }, { passive: true });
+  function play(i){ const s = slides[i], f = F[i]; if (i !== cur) return go(i); if (s.classList.contains('playing')) return;
+    const em = f.video && embedFor(f.video);
+    if (em) { const ifr = document.createElement('iframe'); ifr.src = em; ifr.allow = 'autoplay; fullscreen; picture-in-picture'; ifr.allowFullscreen = true; s.querySelector('.sm').appendChild(ifr); }
+    else if (f.video) { const v = document.createElement('video'); v.className = 'full'; v.src = f.video; v.controls = true; v.autoplay = true; v.playsInline = true; s.querySelector('.sm').appendChild(v); v.play().catch(()=>{}); }
+    else return; /* placeholder: nothing to play yet */
+    s.classList.add('playing'); }
+  slides.forEach((s,i) => { s.addEventListener('click', () => play(i)); s.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); play(i); } }); });
+  $('#carPrev').addEventListener('click', () => go(cur - 1));
+  $('#carNext').addEventListener('click', () => go(cur + 1));
+  slides[0].classList.add('cur'); segs[0].classList.add('on');
+})();
+
+/* ---------- client pages ---------- */
+function clientHTML(p, i){
+  const n = SITE.pages.length, next = SITE.pages[(i+1) % n];
+  const items = p.videos.map((v,k) => ({ ...v, label: `${p.name} ${pad(k+1)}`, color: p.color, client: p.name }));
+  let h = `
+  <div class="phead">
+    <div class="crumbs mono"><a href="#work">← Work</a><span class="dim">${pad(i+1)} / ${pad(n)}</span></div>
+    <h1>${esc(p.name)}</h1><p>${esc(p.line)}</p>
+  </div>`;
+  if (!p.playground) {
+    h += `<div class="specs"><div><small class="mono dim">Role</small>${esc(p.role)}</div><div><small class="mono dim">Year</small>${esc(p.year)}</div><div><small class="mono dim">Deliverables</small>${esc(p.deliverables)}</div></div>
+    <button class="hero tile" data-hero="1" aria-label="Play ${esc(p.hero.title)}">${media(`${p.name} · ${p.hero.title}`, p.hero.preview)}<div class="cap mono"><span>${esc(p.hero.title)}</span><span class="dim">${esc(p.hero.length)}</span></div></button>`;
+  }
+  if (p.interactive) {
+    h += `<div class="lab2 mono"><i class="dia"></i>Interactive<span class="dim" style="margin-left:auto">Hover · tap · drag</span></div>
+    <div class="stage" id="stage">
+      <div class="lottie" id="lottieHero">${p.lotties && p.lotties.length ? '' : '<div class="spin"></div><small class="mono dim">Lottie goes here</small>'}</div>
+      ${p.micro.map((m,k) => `<button class="chip float" style="--d:${5 + (k%3)}s;animation-delay:-${k*0.9}s" data-k="${k}"><i class="dia"></i>${esc(m)}</button>`).join('')}
+      <span class="hint mono dim">Micro-interactions · assets coming</span>
+    </div>`;
+  }
+  if (p.playground) {
+    h += `<div class="pg">${items.map((v,k) => `<button class="tile ${v.size || ''}" data-k="${k}">${media(v.label, v.preview, v.size === 'tall')}<div class="meta mono"><span>${esc(v.title)}</span><span class="dim">${esc(v.length)}</span></div></button>`).join('')}</div>`;
+  } else {
+    const vert = p.videos.every(v => v.v);
+    h += `<div class="lab2 mono"><span>The work</span><span class="dim" style="margin-left:auto">${pad(p.videos.length)}</span></div>
+    <div class="grid${vert ? ' vgrid' : ''}">${items.map((v,k) => `<button class="tile" data-k="${k}"><div class="meta mono"><span>${pad(k+1)}</span><span class="dim">${esc(v.length)}</span></div>${media(v.label, v.preview, v.v)}<div class="ttl">${esc(v.title)}</div></button>`).join('')}</div>`;
+  }
+  if (p.notes) h += `<div class="notes">${Object.entries(p.notes).map(([k,v]) => `<div><span class="mono dim">${esc(k)}</span><p>${esc(v)}</p></div>`).join('')}</div>`;
+  h += `<a class="next" href="#${next.id}" style="--nc:${next.color}"><div><span class="mono dim">Next project →</span><b>${esc(next.name)}</b></div>${media(next.name, next.teaser || next.preview)}</a>`;
+  return { html: h, items };
+}
+
+let stageCleanup = null;
+function renderClient(p, i){
+  const v = $('#clientView'), { html, items } = clientHTML(p, i);
+  v.innerHTML = html; setAcc(p.color);
+  v.querySelectorAll('.tile[data-k]').forEach(t => t.addEventListener('click', () => openLB(items, +t.dataset.k)));
+  const hb = v.querySelector('[data-hero]'); if (hb) hb.addEventListener('click', () => openLB([{ ...p.hero, label: `${p.name} · main film`, color: p.color, client: p.name }], 0));
+  if (p.interactive) initStage(p);
+  watchPreviews(v); reveal(v);
+}
+
+/* Dezerv stage: floating micro-interactions + Lottie slot */
+function initStage(p){
+  const st = $('#stage'), chips = $$('#stage .chip');
+  const spots = [[12,18],[64,12],[78,46],[58,78],[14,70],[34,40]];
+  chips.forEach((c,k) => { const [x,y] = spots[k % spots.length]; c.style.left = x + '%'; c.style.top = y + '%';
+    const over = c.offsetLeft + c.offsetWidth - (st.clientWidth - 10); if (over > 0) c.style.left = (c.offsetLeft - over) + 'px'; });
+  let raf = null, mx = 0, my = 0;
+  function move(e){ const r = st.getBoundingClientRect(); mx = (e.clientX - r.left)/r.width - .5; my = (e.clientY - r.top)/r.height - .5;
+    if (!raf) raf = requestAnimationFrame(() => { raf = null; chips.forEach((c,k) => { const d = 10 + (k%3)*8; c.style.transform = `translate(${-mx*d}px, ${-my*d}px)`; }); }); }
+  st.addEventListener('pointermove', move);
+  chips.forEach(c => {
+    c.addEventListener('click', () => { c.classList.add('pop'); c.animate([{ transform: c.style.transform + ' scale(1)' }, { transform: c.style.transform + ' scale(1.18) rotate(-3deg)' }, { transform: c.style.transform + ' scale(1)' }], { duration: 520, easing: 'cubic-bezier(.3,1.6,.5,1)' });
+      setTimeout(() => c.classList.remove('pop'), 900); });
+    /* drag */
+    let d = null;
+    c.addEventListener('pointerdown', e => { d = { x: e.clientX, y: e.clientY, l: c.offsetLeft, t: c.offsetTop }; c.setPointerCapture(e.pointerId); c.classList.remove('float'); });
+    c.addEventListener('pointermove', e => { if (!d) return; c.style.left = (d.l + e.clientX - d.x) + 'px'; c.style.top = (d.t + e.clientY - d.y) + 'px'; });
+    c.addEventListener('pointerup', () => { d = null; c.classList.add('float'); });
+  });
+  if (p.lotties && p.lotties.length) loadLottie(() => {
+    const anim = lottie.loadAnimation({ container: $('#lottieHero'), renderer: 'svg', loop: true, autoplay: true, path: p.lotties[0] });
+    st.addEventListener('pointerenter', () => anim.setSpeed(1.6)); st.addEventListener('pointerleave', () => anim.setSpeed(1)); });
+}
+function loadLottie(cb){ if (window.lottie) return cb(); const s = document.createElement('script');
+  s.src = 'https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js'; s.onload = cb; document.head.appendChild(s); }
+
+/* ---------- player ---------- */
+const lb = $('#lb'); let L = [], cur = 0, lastFocus = null;
+function show(){ const it = L[cur], f = $('#lbFrame'); f.innerHTML = ''; f.classList.toggle('v', !!it.v); setAcc(it.color || DEFAULT_ACC);
+  const em = it.video && embedFor(it.video);
+  if (em) { const ifr = document.createElement('iframe'); ifr.src = em; ifr.allow = 'autoplay; fullscreen; picture-in-picture'; ifr.allowFullscreen = true; f.appendChild(ifr); }
+  else if (it.video) { const v = document.createElement('video'); v.src = it.video; v.controls = true; v.autoplay = true; v.playsInline = true; f.appendChild(v); }
+  else f.innerHTML = `<div class="ph"><span>${esc(it.label || it.title)} · video goes here</span></div>`;
+  $('#lbNum').textContent = L.length > 1 ? `${pad(cur+1)} / ${pad(L.length)}` : (it.label || '');
+  $('#lbTitle').textContent = it.title; $('#lbMeta').textContent = [it.client, it.length].filter(Boolean).join(' · ') || it.meta || '';
+  $('#lbNav').style.visibility = L.length > 1 ? '' : 'hidden'; }
+function openLB(list, i){ lastFocus = document.activeElement; L = list; cur = i; show(); lb.classList.add('open'); document.body.style.overflow = 'hidden'; $('#lbX').focus(); }
+function closeLB(){ lb.classList.remove('open'); $('#lbFrame').innerHTML = ''; document.body.style.overflow = ''; restoreAcc(); lastFocus && lastFocus.focus(); }
+function step(d){ if (L.length < 2) return; cur = (cur + d + L.length) % L.length; show(); }
+$('#lbX').addEventListener('click', closeLB);
+$('#lbPrev').addEventListener('click', () => step(-1));
+$('#lbNext').addEventListener('click', () => step(1));
+addEventListener('keydown', e => { if (!lb.classList.contains('open')) return;
+  if (e.key === 'Escape') closeLB(); if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+(function(){ let x0 = null; const s = $('.lb .stg');
+  s.addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
+  s.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); x0 = null; }); })();
+
+/* ---------- previews + reveal ---------- */
+const po = new IntersectionObserver(es => es.forEach(e => { const v = e.target;
+  if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.muted = true; v.play().catch(()=>{}); } else v.pause(); }), { rootMargin: '200px 0px' });
+function watchPreviews(scope){ scope.querySelectorAll('video.pv').forEach(v => po.observe(v)); }
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
+function reveal(scope){ scope.querySelectorAll('.rv:not(.in)').forEach(el => io.observe(el)); }
+watchPreviews(document); reveal(document);
+
+/* ---------- routing (#work, #runable, #dezerv, …) ---------- */
+function restoreAcc(){ const p = SITE.pages.find(x => '#' + x.id === location.hash); setAcc(p ? p.color : DEFAULT_ACC); }
+function route(keepScroll){
+  const h = location.hash.replace('#','');
+  const page = SITE.pages.findIndex(p => p.id === h);
+  let view = 'home';
+  if (h === 'work') view = 'work'; else if (h === 'about') view = 'about'; else if (page >= 0) view = 'client';
+  $$('.view').forEach(v => v.classList.toggle('on', v.dataset.view === view));
+  $$('nav a').forEach(a => a.classList.toggle('on', a.dataset.nav === h || (a.dataset.nav === 'work' && view === 'client' && h !== 'playground')));
+  if (view === 'client') renderClient(SITE.pages[page], page); else setAcc(DEFAULT_ACC);
+  if (!keepScroll) window.scrollTo(0, 0);
+}
+addEventListener('hashchange', () => route());
+$('#toTop').addEventListener('click', e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+route();
+
+/* =====================================================================
+   OPENING — home only, once per visit. Logo writes → diamond drops →
+   showreel plays WITH sound (after one tap if the browser asks) →
+   leaves on scroll / swipe / key / Skip, or when the reel ends.
+   ===================================================================== */
+(function(){
+  if (location.hash && location.hash !== '#') return;
+  let seen = false; try { seen = sessionStorage.getItem('mishrIntro') === '1'; } catch(e){}
+  if (seen) return;
+  try { sessionStorage.setItem('mishrIntro', '1'); } catch(e){}
+  const intro = $('#intro'), vid = $('#introVid'); intro.hidden = false; document.body.classList.add('intro-on');
+  let done = false, player = null, ready = false, fake = null, opened = false;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function diamondPoly(r){ const d = intro.querySelector('.stamp .ld').getBoundingClientRect(); const cx = d.left + d.width/2, cy = d.top + d.height/2;
+    return `polygon(${cx}px ${cy - r}px, ${cx + r}px ${cy}px, ${cx}px ${cy + r}px, ${cx - r}px ${cy}px)`; }
+  setTimeout(() => intro.classList.add('p1'), reduce ? 0 : 150);
+  setTimeout(() => intro.classList.add('p2'), reduce ? 0 : 1350);
+  function openReel(){ if (opened || done) return; opened = true; intro.classList.remove('ask');
+    vid.style.transition = 'none'; vid.style.clipPath = diamondPoly(4); vid.getBoundingClientRect();
+    vid.style.transition = ''; vid.style.clipPath = diamondPoly(Math.hypot(innerWidth, innerHeight) * 1.1);
+    intro.classList.add('p3'); setTimeout(() => { intro.classList.add('p4'); vid.style.clipPath = 'none'; }, 950);
+    if (!ready) demo(); }
+  function playWithSound(){ if (!player || !ready) return; try { player.unMute(); player.setVolume(100); player.playVideo(); } catch(e){} }
+  setTimeout(() => { if (done) return;
+    if (ready) { playWithSound(); setTimeout(() => { if (done || opened) return;
+        try { if (player.getPlayerState() === 1 && !player.isMuted()) return openReel(); } catch(e){}
+        try { player.pauseVideo(); player.seekTo(0); } catch(e){} intro.classList.add('ask'); }, 700); }
+    else intro.classList.add('ask'); }, reduce ? 0 : 2000);
+  intro.addEventListener('click', e => { if (!intro.classList.contains('ask') || e.target.closest('#skip')) return; playWithSound(); openReel(); });
+  function leave(){ if (done) return; done = true; try { player && player.pauseVideo(); } catch(e){} clearInterval(fake);
+    const r = $('#reel').getBoundingClientRect();
+    intro.style.clipPath = `inset(${Math.max(0,r.top)}px ${innerWidth - r.right}px ${Math.max(0, innerHeight - r.bottom)}px ${r.left}px)`;
+    intro.classList.add('gone'); document.body.classList.remove('intro-on');
+    setTimeout(() => { intro.remove(); try { player && player.destroy(); } catch(e){} }, 950); }
+  addEventListener('wheel', e => { if (!done && e.deltaY > 4) leave(); }, { passive: true });
+  let ty = null;
+  intro.addEventListener('touchstart', e => ty = e.touches[0].clientY, { passive: true });
+  intro.addEventListener('touchmove', e => { if (ty != null && ty - e.touches[0].clientY > 30) leave(); }, { passive: true });
+  addEventListener('keydown', e => { if (!done && ['ArrowDown','PageDown',' ','Enter','Escape'].includes(e.key)) { e.preventDefault(); leave(); } });
+  $('#skip').addEventListener('click', leave);
+  const id = ytId(SITE.showreel.video);
+  window.onYouTubeIframeAPIReady = function(){
+    player = new YT.Player('ytIntro', { videoId: id,
+      playerVars: { autoplay: 0, mute: 0, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0 },
+      events: {
+        onReady: () => { ready = true; const ph = vid.querySelector('.ph'); if (ph) ph.style.display = 'none'; clearInterval(fake); fake = null;
+          setInterval(() => { try { const d = player.getDuration(), t = player.getCurrentTime(); if (d) $('#introBar').style.width = (t/d*100) + '%'; } catch(_){} }, 250); },
+        onStateChange: e => { if (e.data === 0) leave(); } } });
+  };
+  if (id) { const tag = document.createElement('script'); tag.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(tag); }
+  function demo(){ if (fake || ready) return; let t = 0; const D = 12;
+    fake = setInterval(() => { t += .1; $('#introBar').style.width = (t/D*100) + '%'; if (t >= D) leave(); }, 100); }
+})();
+</script>
+</body>
+</html>
