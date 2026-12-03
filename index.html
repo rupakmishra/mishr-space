@@ -14,7 +14,7 @@
 @font-face{font-family:'Host Grotesk';src:url('fonts/HostGrotesk.woff2') format('woff2');font-weight:300 800;font-display:swap}
 @font-face{font-family:'JetBrains Mono';src:url('fonts/JetBrainsMono.woff2') format('woff2');font-weight:100 800;font-display:swap}
 :root{
-  --bg:#0B0B0A; --bone:#EDEAE3; --dim:#8C8980; --line:rgba(237,234,227,.14); --rule:rgba(237,234,227,.55);
+  --mixc:#E0218A; --bg:#0B0B0A; --bone:#EDEAE3; --dim:#8C8980; --line:rgba(237,234,227,.14); --rule:rgba(237,234,227,.55);
   --acc:#E0301E; --blue:#1F3DFF; --pad:clamp(16px,3vw,40px);
   --sans:'Host Grotesk',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace; --deva:'Tiro Devanagari Hindi',serif;
   --ease:cubic-bezier(.2,.8,.2,1);
@@ -117,9 +117,16 @@ nav a:hover::after,nav a.on::after{right:0}
 .row .go{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:6px 0;border-bottom:1px solid var(--rule);transition:border-color .3s}
 .row.on .go{border-color:var(--rc)}
 .row .tag{display:inline-block;margin-left:10px;padding:3px 7px;border:1px solid var(--rule)}
-@media(min-width:820px){.row{grid-template-columns:1fr minmax(0,1.15fr);gap:clamp(24px,4vw,64px);align-items:start;padding-top:22px}}
-.rows.compact .row h3{font-size:clamp(34px,5vw,72px)}
-@media(min-width:820px){.rows.compact .row{grid-template-columns:1fr minmax(0,.9fr)}}
+.row{display:flex;flex-direction:column;gap:clamp(16px,2.4vw,28px);min-height:calc(100svh - 72px);padding:18px 0 clamp(36px,5vw,64px)}
+.row .head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 40px;flex-wrap:wrap}
+.row h3{font-size:clamp(56px,11vw,176px)}
+.row .side{max-width:34ch;padding-bottom:6px}
+.row .side p{margin-top:0}
+.row .media{flex:1 1 auto;aspect-ratio:auto;min-height:min(56vw,60svh)}
+@media(min-width:820px){.row .media{min-height:0}}
+.mixtext{background:linear-gradient(90deg,#E0301E,#F2B705,#10A39B,#4A5BFF,#9B5BD6,#F28DB2,#E0301E);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mixmove 9s linear infinite}
+@keyframes mixmove{to{background-position:300% 0}}
+.row.mix .top::after{background:linear-gradient(90deg,#E0301E,#F2B705,#10A39B,#4A5BFF,#9B5BD6,#F28DB2,#E0301E);background-size:300% 100%;animation:mixmove 6s linear infinite}
 
 /* view all band */
 .all{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 var(--pad);padding:clamp(28px,4vw,52px) 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
@@ -221,6 +228,12 @@ footer .big .studio{font-size:.34em;margin-bottom:.06em}
 .lb .nav button+button{border-left:1px solid var(--line)}
 .lb .nav button:hover{background:var(--bone);color:var(--bg)}
 
+/* homepage background video */
+.bgv{position:fixed;left:0;right:0;top:-8vh;height:116vh;z-index:0;pointer-events:none;opacity:0;transition:opacity .9s ease;will-change:transform}
+.bgv video{width:100%;height:100%;object-fit:cover;display:block}
+.bgv .shade{position:absolute;inset:0;background:linear-gradient(rgba(11,11,10,.25),rgba(11,11,10,.55) 70%,rgba(11,11,10,.7))}
+body.home .bgv{opacity:1}
+main.wrap,footer{position:relative;z-index:1}
 /* opening */
 body.intro-on{overflow:hidden}
 .intro{position:fixed;inset:0;z-index:100;background:var(--bg);color:#fff;overflow:hidden;touch-action:none;transition:clip-path .9s cubic-bezier(.7,0,.2,1);clip-path:inset(0 0 0 0)}
@@ -262,6 +275,12 @@ body.intro-on{overflow:hidden}
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
+
+<!-- homepage background: fixed, looping, the site scrolls over it -->
+<div class="bgv" id="bgv" aria-hidden="true">
+  <video id="bgvid" muted loop autoplay playsinline preload="auto" poster="videos/bg-poster.jpg"><source src="videos/bg.mp4" type="video/mp4"></video>
+  <div class="shade"></div>
+</div>
 
 <!-- OPENING (home only, once per visit) -->
 <div class="intro" id="intro" aria-label="Showreel" hidden>
@@ -311,8 +330,8 @@ body.intro-on{overflow:hidden}
 
     <div class="sec-gap"></div>
     <div class="hang"></div>
-    <div class="lab mono" style="padding-bottom:20px"><span>Work</span><span class="dim">05</span></div>
-    <div class="rows compact" id="homeRows"></div>
+    <div class="lab mono" style="padding-bottom:20px"><span>Work</span><span class="dim" id="workCount"></span></div>
+    <div class="rows" id="homeRows"></div>
     <a class="all" href="#work"><span><span class="mono dim" style="display:block;margin-bottom:14px">Clients & playground</span><b>View all work</b></span><span class="arr" aria-hidden="true">→</span></a>
   </section>
 
@@ -354,7 +373,7 @@ body.intro-on{overflow:hidden}
    preview: short 3–4 s silent loop used as a moving thumbnail, e.g. 'previews/runable.mp4'
    v: true  = vertical 9:16 video
    lotties: Lottie files for interactive pages, e.g. ['lotties/dezerv-hero.json']
-   color:   each page's accent (decide later)
+   color:   each page's accent · mix: true = a moving gradient through all accents
    ===================================================================== */
 const SITE = {
   name: 'mishr.space',
@@ -381,7 +400,7 @@ const SITE = {
 
   /* the five work rows, in order — each opens its own page */
   pages: [
-    { id: 'runable', name: 'Runable', color: '#E0301E',
+    { id: 'runable', name: 'Runable', color: '#10A39B',          /* mor */
       line: 'One line about what you made for Runable.',
       role: 'Your role', year: '2026', deliverables: 'Deliverables',
       preview: '', hero: { title: 'Main film', length: '1:00', video: '' },
@@ -393,7 +412,7 @@ const SITE = {
       ],
       notes: { Brief: 'What the client needed.', Approach: 'How you tackled it.', Result: 'What it did.' } },
 
-    { id: 'dezerv', name: 'Dezerv', color: '#4A5BFF', interactive: true,
+    { id: 'dezerv', name: 'Dezerv', color: '#4A5BFF', interactive: true,   /* neel */
       line: 'One line about the Dezerv project.',
       role: 'Your role', year: '2026', deliverables: 'Deliverables',
       preview: '', teaser: '',            /* the 10 s clip shown on the work row */
@@ -406,19 +425,7 @@ const SITE = {
       ],
       notes: { Brief: 'What the client needed.', Approach: 'How you tackled it.', Result: 'What it did.' } },
 
-    { id: 'testsigma', name: 'Test Sigma', color: '#F2B705',
-      line: 'One line about what you made for Test Sigma.',
-      role: 'Your role', year: '2025', deliverables: 'Deliverables',
-      preview: '', hero: { title: 'Main film', length: '1:00', video: '' },
-      videos: [
-        { title: 'Video title', length: '0:30', video: '', preview: '' },
-        { title: 'Video title', length: '0:45', video: '', preview: '' },
-        { title: 'Video title', length: '0:20', video: '', preview: '' },
-        { title: 'Video title', length: '0:35', video: '', preview: '' },
-      ],
-      notes: null },
-
-    { id: 'olvy', name: 'Olvy', color: '#10A39B',
+    { id: 'olvy', name: 'Olvy', color: '#F28DB2',                /* gulabi */
       line: 'One line about what you made for Olvy.',
       role: 'Your role', year: '2025', deliverables: 'Deliverables',
       preview: '', hero: { title: 'Main film', length: '1:00', video: '' },
@@ -430,7 +437,7 @@ const SITE = {
       ],
       notes: null },
 
-    { id: 'playground', name: 'Playground', color: '#E0218A', playground: true,
+    { id: 'playground', name: 'Playground', color: '#E0218A', mix: true, playground: true,   /* moving gradient of all accents */
       line: 'AI experiments, concept films and things I make for fun.',
       preview: '',
       videos: [
@@ -449,7 +456,17 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const pad = n => String(n).padStart(2,'0');
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const setAcc = c => document.documentElement.style.setProperty('--acc', c);
+const MIX = ['#E0301E','#F2B705','#10A39B','#4A5BFF','#9B5BD6','#F28DB2','#FF8A1F'];
+let mixOn = false;
+function lerpHex(a,b,t){ const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)); const A=p(a),B=p(b); return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join(''); }
+(function mixLoop(){ let t = 0, last = 0;
+  const step = now => { if (now - last > 50) { last = now; t += 0.02; const n = MIX.length, x = t % n, i = Math.floor(x);
+      const c = lerpHex(MIX[i], MIX[(i+1) % n], x - i); const r = document.documentElement.style;
+      r.setProperty('--mixc', c); if (mixOn) r.setProperty('--acc', c); }
+    requestAnimationFrame(step); };
+  requestAnimationFrame(step); })();
+const setAcc = c => { mixOn = (c === 'mix'); if (!mixOn) document.documentElement.style.setProperty('--acc', c); };
+const accOf = p => p.mix ? 'mix' : p.color;
 const DEFAULT_ACC = SITE.showreel.color;
 function ytId(u){ const m = String(u||'').match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([\w-]{11})/); return m ? m[1] : null; }
 function vimeoId(u){ const m = String(u||'').match(/vimeo\.com\/(?:video\/)?(\d+)/); return m ? m[1] : null; }
@@ -482,18 +499,23 @@ $('#reel').addEventListener('click', () => openLB([{ ...SITE.showreel, label: 'S
 /* ---------- work rows ---------- */
 function rowsHTML(){
   return SITE.pages.map((p,i) => `
-    <a class="row rv" href="#${p.id}" style="--rc:${p.color}" data-c="${p.color}">
+    <a class="row rv${p.mix ? ' mix' : ''}" href="#${p.id}" style="--rc:${p.mix ? 'var(--mixc)' : p.color}" data-c="${accOf(p)}">
       <span class="top"></span>
-      <div>
-        <div class="n mono"><i class="dia"></i>${pad(i+1)}${p.interactive ? '<span class="tag">Interactive</span>' : ''}${p.playground ? '<span class="tag">Experiments</span>' : ''}</div>
-        <h3>${esc(p.name)}</h3>
-        <p>${esc(p.line)}</p>
-        <span class="go mono">${p.interactive ? 'Interactive case study' : p.playground ? 'Enter the playground' : 'View project'} →</span>
+      <div class="head">
+        <div>
+          <div class="n mono"><i class="dia"></i>${pad(i+1)}${p.interactive ? '<span class="tag">Interactive</span>' : ''}${p.playground ? '<span class="tag">Experiments</span>' : ''}</div>
+          <h3${p.mix ? ' class="mixtext"' : ''}>${esc(p.name)}</h3>
+        </div>
+        <div class="side">
+          <p>${esc(p.line)}</p>
+          <span class="go mono">${p.interactive ? 'Interactive case study' : p.playground ? 'Enter the playground' : 'View project'} →</span>
+        </div>
       </div>
       ${media(p.interactive ? `${p.name} · 10 s clip` : p.name, p.teaser || p.preview)}
     </a>`).join('');
 }
 $('#homeRows').innerHTML = rowsHTML();
+$('#workCount').textContent = pad(SITE.pages.length);
 $('#workRows').innerHTML = rowsHTML();
 
 /* the mix: whichever row is hovered / centred lends its colour */
@@ -543,11 +565,11 @@ bindRows('#homeRows'); bindRows('#workRows');
 /* ---------- client pages ---------- */
 function clientHTML(p, i){
   const n = SITE.pages.length, next = SITE.pages[(i+1) % n];
-  const items = p.videos.map((v,k) => ({ ...v, label: `${p.name} ${pad(k+1)}`, color: p.color, client: p.name }));
+  const items = p.videos.map((v,k) => ({ ...v, label: `${p.name} ${pad(k+1)}`, color: accOf(p), client: p.name }));
   let h = `
   <div class="phead">
     <div class="crumbs mono"><a href="#work">← Work</a><span class="dim">${pad(i+1)} / ${pad(n)}</span></div>
-    <h1>${esc(p.name)}</h1><p>${esc(p.line)}</p>
+    <h1${p.mix ? ' class="mixtext"' : ''}>${esc(p.name)}</h1><p>${esc(p.line)}</p>
   </div>`;
   if (!p.playground) {
     h += `<div class="specs"><div><small class="mono dim">Role</small>${esc(p.role)}</div><div><small class="mono dim">Year</small>${esc(p.year)}</div><div><small class="mono dim">Deliverables</small>${esc(p.deliverables)}</div></div>
@@ -569,16 +591,16 @@ function clientHTML(p, i){
     <div class="grid${vert ? ' vgrid' : ''}">${items.map((v,k) => `<button class="tile" data-k="${k}"><div class="meta mono"><span>${pad(k+1)}</span><span class="dim">${esc(v.length)}</span></div>${media(v.label, v.preview, v.v)}<div class="ttl">${esc(v.title)}</div></button>`).join('')}</div>`;
   }
   if (p.notes) h += `<div class="notes">${Object.entries(p.notes).map(([k,v]) => `<div><span class="mono dim">${esc(k)}</span><p>${esc(v)}</p></div>`).join('')}</div>`;
-  h += `<a class="next" href="#${next.id}" style="--nc:${next.color}"><div><span class="mono dim">Next project →</span><b>${esc(next.name)}</b></div>${media(next.name, next.teaser || next.preview)}</a>`;
+  h += `<a class="next" href="#${next.id}" style="--nc:${next.mix ? 'var(--mixc)' : next.color}"><div><span class="mono dim">Next project →</span><b>${esc(next.name)}</b></div>${media(next.name, next.teaser || next.preview)}</a>`;
   return { html: h, items };
 }
 
 let stageCleanup = null;
 function renderClient(p, i){
   const v = $('#clientView'), { html, items } = clientHTML(p, i);
-  v.innerHTML = html; setAcc(p.color);
+  v.innerHTML = html; setAcc(accOf(p));
   v.querySelectorAll('.tile[data-k]').forEach(t => t.addEventListener('click', () => openLB(items, +t.dataset.k)));
-  const hb = v.querySelector('[data-hero]'); if (hb) hb.addEventListener('click', () => openLB([{ ...p.hero, label: `${p.name} · main film`, color: p.color, client: p.name }], 0));
+  const hb = v.querySelector('[data-hero]'); if (hb) hb.addEventListener('click', () => openLB([{ ...p.hero, label: `${p.name} · main film`, color: accOf(p), client: p.name }], 0));
   if (p.interactive) initStage(p);
   watchPreviews(v); reveal(v);
 }
@@ -640,7 +662,7 @@ function reveal(scope){ scope.querySelectorAll('.rv:not(.in)').forEach(el => io.
 watchPreviews(document); reveal(document);
 
 /* ---------- routing (#work, #runable, #dezerv, …) ---------- */
-function restoreAcc(){ const p = SITE.pages.find(x => '#' + x.id === location.hash); setAcc(p ? p.color : DEFAULT_ACC); }
+function restoreAcc(){ const p = SITE.pages.find(x => '#' + x.id === location.hash); setAcc(p ? accOf(p) : DEFAULT_ACC); }
 function route(keepScroll){
   const h = location.hash.replace('#','');
   const page = SITE.pages.findIndex(p => p.id === h);
@@ -648,10 +670,17 @@ function route(keepScroll){
   if (h === 'work') view = 'work'; else if (h === 'about') view = 'about'; else if (page >= 0) view = 'client';
   $$('.view').forEach(v => v.classList.toggle('on', v.dataset.view === view));
   $$('nav a').forEach(a => a.classList.toggle('on', a.dataset.nav === h || (a.dataset.nav === 'work' && view === 'client' && h !== 'playground')));
+  document.body.classList.toggle('home', view === 'home');
+  const bv = $('#bgvid'); if (bv) { if (view === 'home') bv.play().catch(()=>{}); else bv.pause(); }
   if (view === 'client') renderClient(SITE.pages[page], page); else setAcc(DEFAULT_ACC);
   if (!keepScroll) window.scrollTo(0, 0);
 }
 addEventListener('hashchange', () => route());
+/* subtle parallax: the background drifts slower than the page */
+(function(){ const bg = $('#bgv'); if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; let ticking = false;
+  addEventListener('scroll', () => { if (ticking) return; ticking = true; requestAnimationFrame(() => { ticking = false;
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight), p = Math.min(1, scrollY / max);
+    bg.style.transform = `translate3d(0, ${(-p * 8).toFixed(3)}vh, 0) scale(${1 + p * 0.04})`; }); }, { passive: true }); })();
 $('#toTop').addEventListener('click', e => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
 route();
 
