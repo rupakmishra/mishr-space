@@ -124,7 +124,7 @@ nav a:hover::after,nav a.on::after{right:0}
 .row .side p{margin-top:0}
 .row .media{flex:1 1 auto;aspect-ratio:auto;min-height:min(56vw,60svh)}
 @media(min-width:820px){.row .media{min-height:0}}
-.mixtext{background:linear-gradient(90deg,#E0301E,#F2B705,#10A39B,#4A5BFF,#9B5BD6,#F28DB2,#E0301E);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mixmove 9s linear infinite}
+.mixtext{padding-bottom:.16em;margin-bottom:-.16em;background:linear-gradient(90deg,#E0301E,#F2B705,#10A39B,#4A5BFF,#9B5BD6,#F28DB2,#E0301E);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:mixmove 9s linear infinite}
 @keyframes mixmove{to{background-position:300% 0}}
 .row.mix .top::after{background:linear-gradient(90deg,#E0301E,#F2B705,#10A39B,#4A5BFF,#9B5BD6,#F28DB2,#E0301E);background-size:300% 100%;animation:mixmove 6s linear infinite}
 
@@ -145,7 +145,11 @@ nav a:hover::after,nav a.on::after{right:0}
 .specs div+div{padding-left:12px;border-left:1px solid var(--line)}
 .specs small{display:block;margin-bottom:6px}
 @media(max-width:560px){.specs{grid-template-columns:1fr}.specs div+div{border-left:0;padding-left:0;border-top:1px solid var(--line)}}
-.hero{display:block;width:calc(100% - 2*var(--pad));margin:clamp(20px,3vw,36px) var(--pad) 0;cursor:pointer}
+.hero{display:block;width:100%;margin:0;cursor:pointer}
+.chead{display:grid;grid-template-columns:1fr;gap:clamp(20px,3vw,36px)}
+.chead .crumbs{margin-bottom:0}
+@media(min-width:900px){.chead{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:end;column-gap:clamp(28px,4vw,64px)}.chead .crumbs{grid-column:1/-1;margin-bottom:clamp(8px,2vw,24px)}
+  .chead h1{font-size:clamp(56px,9vw,150px)}}
 .hero .cap{display:flex;justify-content:space-between;margin-top:10px}
 
 /* client work grid */
@@ -154,7 +158,7 @@ nav a:hover::after,nav a.on::after{right:0}
 .grid.vgrid{grid-template-columns:1fr 1fr}
 @media(min-width:900px){.grid.vgrid{grid-template-columns:repeat(4,1fr)}}
 .tile{display:flex;flex-direction:column;justify-content:flex-start;align-self:start;width:100%}
-.hero.tile{width:auto}
+.hero.tile{width:100%}
 .tile .meta{display:flex;justify-content:space-between;align-items:center;padding:10px 0 12px;border-top:1px solid var(--rule)}
 .tile .ttl{margin-top:12px;font-weight:500;font-size:clamp(16px,1.5vw,20px);letter-spacing:-.02em;line-height:1.25}
 .notes{display:grid;grid-template-columns:1fr;gap:0;margin:clamp(48px,6vw,96px) var(--pad) 0;border-top:1px solid var(--rule)}
@@ -231,9 +235,19 @@ footer .big .studio{font-size:.34em;margin-bottom:.06em}
 /* homepage background video */
 .bgv{position:fixed;left:0;right:0;top:-8vh;height:116vh;z-index:0;pointer-events:none;opacity:0;transition:opacity .9s ease;will-change:transform}
 .bgv video{width:100%;height:100%;object-fit:cover;display:block}
-.bgv .shade{position:absolute;inset:0;background:linear-gradient(rgba(11,11,10,.25),rgba(11,11,10,.55) 70%,rgba(11,11,10,.7))}
+.bgv .shade{position:absolute;inset:0;background:linear-gradient(rgba(11,11,10,.05),rgba(11,11,10,.25) 70%,rgba(11,11,10,.45))}
 body.home .bgv{opacity:1}
 main.wrap,footer{position:relative;z-index:1}
+footer{background:#000;box-shadow:0 0 0 100vmax #000;clip-path:inset(0 -100vmax)}
+/* first-time text reveal */
+.split .wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+.split .wd>span{display:inline-block;transform:translateY(108%);transition:transform 1.1s cubic-bezier(.16,1,.3,1);transition-delay:calc(var(--i)*70ms)}
+.split.shown .wd>span{transform:none}
+.mixtext.pending{opacity:0;filter:blur(10px);transform:translateY(16px)}
+.mixtext{transition:opacity 1.1s cubic-bezier(.16,1,.3,1),filter 1.1s cubic-bezier(.16,1,.3,1),transform 1.1s cubic-bezier(.16,1,.3,1)}
+.fadein{opacity:0;transform:translateY(12px);filter:blur(4px);transition:opacity 1s .25s cubic-bezier(.16,1,.3,1),transform 1s .25s cubic-bezier(.16,1,.3,1),filter 1s .25s}
+.fadein.shown{opacity:1;transform:none;filter:none}
+@media (prefers-reduced-motion:reduce){.split .wd>span{transform:none;transition:none}.fadein{opacity:1;transform:none;filter:none}.mixtext.pending{opacity:1;filter:none;transform:none}}
 /* opening */
 body.intro-on{overflow:hidden}
 .intro{position:fixed;inset:0;z-index:100;background:var(--bg);color:#fff;overflow:hidden;touch-action:none;transition:clip-path .9s cubic-bezier(.7,0,.2,1);clip-path:inset(0 0 0 0)}
@@ -317,7 +331,7 @@ body.intro-on{overflow:hidden}
     </button>
 
     <section class="state rv">
-      <h1 id="tagline"></h1>
+      <h1 id="tagline" class="split"></h1>
       <div class="hi">मिश्र<small class="mono dim">mishr · mixed</small></div>
     </section>
 
@@ -337,7 +351,7 @@ body.intro-on{overflow:hidden}
 
   <!-- ===== WORK INDEX ===== -->
   <section class="view" data-view="work">
-    <div class="phead"><div class="crumbs mono"><a href="#">← Home</a><span class="dim">Index</span></div><h1>Work</h1><p>Selected clients, and a playground for everything else.</p></div>
+    <div class="phead"><div class="crumbs mono"><a href="#">← Home</a><span class="dim">Index</span></div><h1 class="split">Work</h1><p class="fadein">Selected clients, and a playground for everything else.</p></div>
     <div class="rows" id="workRows"></div>
   </section>
 
@@ -348,7 +362,7 @@ body.intro-on{overflow:hidden}
   <section class="view" data-view="about">
     <div class="phead" style="padding-bottom:0"><div class="crumbs mono"><a href="#">← Home</a><span class="dim">About</span></div></div>
     <div class="about">
-      <div><h2 id="aboutTitle"></h2><div id="aboutText"></div></div>
+      <div><h2 id="aboutTitle" class="split"></h2><div id="aboutText" class="fadein"></div></div>
       <div class="facts" id="facts"></div>
     </div>
   </section>
@@ -402,7 +416,6 @@ const SITE = {
   pages: [
     { id: 'runable', name: 'Runable', color: '#10A39B',          /* mor */
       line: 'One line about what you made for Runable.',
-      role: 'Your role', year: '2026', deliverables: 'Deliverables',
       preview: '', hero: { title: 'Main film', length: '1:00', video: '' },
       videos: [
         { title: 'Video title', length: '0:30', video: '', preview: '' },
@@ -414,7 +427,6 @@ const SITE = {
 
     { id: 'dezerv', name: 'Dezerv', color: '#4A5BFF', interactive: true,   /* neel */
       line: 'One line about the Dezerv project.',
-      role: 'Your role', year: '2026', deliverables: 'Deliverables',
       preview: '', teaser: '',            /* the 10 s clip shown on the work row */
       hero: { title: 'Main film', length: '0:10', video: '' },
       lotties: [],                         /* e.g. ['lotties/dezerv-hero.json'] */
@@ -427,7 +439,6 @@ const SITE = {
 
     { id: 'olvy', name: 'Olvy', color: '#F28DB2',                /* gulabi */
       line: 'One line about what you made for Olvy.',
-      role: 'Your role', year: '2025', deliverables: 'Deliverables',
       preview: '', hero: { title: 'Main film', length: '1:00', video: '' },
       videos: [
         { title: 'Video title', length: '0:15', video: '', preview: '', v: true },
@@ -484,7 +495,7 @@ $('#aboutText').innerHTML = SITE.about.map(p => `<p>${esc(p)}</p>`).join('');
 $('#copy').textContent = `© ${new Date().getFullYear()} ${SITE.name}`;
 const handle = u => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 $('#facts').innerHTML = [
-  ['Site', esc(SITE.name)], ['Does', esc(SITE.role)], ['Based', esc(SITE.based)],
+  ['Site', esc(SITE.name)], ['Based', esc(SITE.based)],
   ['Email', `<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>`],
   ['YouTube', `<a href="${esc(SITE.youtube)}" target="_blank" rel="noopener">${esc(handle(SITE.youtube))} ↗</a>`],
   ['Instagram', `<a href="${esc(SITE.instagram)}" target="_blank" rel="noopener">${esc(handle(SITE.instagram))} ↗</a>`],
@@ -504,9 +515,9 @@ function rowsHTML(){
       <div class="head">
         <div>
           <div class="n mono"><i class="dia"></i>${pad(i+1)}${p.interactive ? '<span class="tag">Interactive</span>' : ''}${p.playground ? '<span class="tag">Experiments</span>' : ''}</div>
-          <h3${p.mix ? ' class="mixtext"' : ''}>${esc(p.name)}</h3>
+          <h3 class="${p.mix ? 'mixtext' : 'split'}">${esc(p.name)}</h3>
         </div>
-        <div class="side">
+        <div class="side fadein">
           <p>${esc(p.line)}</p>
           <span class="go mono">${p.interactive ? 'Interactive case study' : p.playground ? 'Enter the playground' : 'View project'} →</span>
         </div>
@@ -567,14 +578,11 @@ function clientHTML(p, i){
   const n = SITE.pages.length, next = SITE.pages[(i+1) % n];
   const items = p.videos.map((v,k) => ({ ...v, label: `${p.name} ${pad(k+1)}`, color: accOf(p), client: p.name }));
   let h = `
-  <div class="phead">
+  <div class="phead${p.hero ? ' chead' : ''}">
     <div class="crumbs mono"><a href="#work">← Work</a><span class="dim">${pad(i+1)} / ${pad(n)}</span></div>
-    <h1${p.mix ? ' class="mixtext"' : ''}>${esc(p.name)}</h1><p>${esc(p.line)}</p>
+    <div class="ctext"><h1 class="${p.mix ? 'mixtext' : 'split'}">${esc(p.name)}</h1><p class="fadein">${esc(p.line)}</p></div>
+    ${p.hero ? `<button class="hero tile fadein" data-hero="1" aria-label="Play ${esc(p.hero.title)}">${media(`${p.name} · ${p.hero.title}`, p.hero.preview)}<div class="cap mono"><span>${esc(p.hero.title)}</span><span class="dim">${esc(p.hero.length)}</span></div></button>` : ''}
   </div>`;
-  if (!p.playground) {
-    h += `<div class="specs"><div><small class="mono dim">Role</small>${esc(p.role)}</div><div><small class="mono dim">Year</small>${esc(p.year)}</div><div><small class="mono dim">Deliverables</small>${esc(p.deliverables)}</div></div>
-    <button class="hero tile" data-hero="1" aria-label="Play ${esc(p.hero.title)}">${media(`${p.name} · ${p.hero.title}`, p.hero.preview)}<div class="cap mono"><span>${esc(p.hero.title)}</span><span class="dim">${esc(p.hero.length)}</span></div></button>`;
-  }
   if (p.interactive) {
     h += `<div class="lab2 mono"><i class="dia"></i>Interactive<span class="dim" style="margin-left:auto">Hover · tap · drag</span></div>
     <div class="stage" id="stage">
@@ -602,7 +610,7 @@ function renderClient(p, i){
   v.querySelectorAll('.tile[data-k]').forEach(t => t.addEventListener('click', () => openLB(items, +t.dataset.k)));
   const hb = v.querySelector('[data-hero]'); if (hb) hb.addEventListener('click', () => openLB([{ ...p.hero, label: `${p.name} · main film`, color: accOf(p), client: p.name }], 0));
   if (p.interactive) initStage(p);
-  watchPreviews(v); reveal(v);
+  watchPreviews(v); reveal(v); animateText(v);
 }
 
 /* Dezerv stage: floating micro-interactions + Lottie slot */
@@ -653,13 +661,25 @@ addEventListener('keydown', e => { if (!lb.classList.contains('open')) return;
   s.addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
   s.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); x0 = null; }); })();
 
+/* ---------- first-time text animation ---------- */
+const tio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target;
+  el.classList.add('shown'); el.classList.remove('pending'); tio.unobserve(el); }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
+function animateText(scope){
+  scope.querySelectorAll('.split:not([data-split])').forEach(el => { el.dataset.split = '1';
+    const words = el.textContent.trim().split(/\s+/); el.setAttribute('aria-label', el.textContent.trim());
+    el.innerHTML = words.map((w,i) => `<span class="wd" aria-hidden="true"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ');
+    tio.observe(el); });
+  scope.querySelectorAll('.mixtext:not([data-split])').forEach(el => { el.dataset.split = '1'; el.classList.add('pending'); tio.observe(el); });
+  scope.querySelectorAll('.fadein:not([data-split])').forEach(el => { el.dataset.split = '1'; tio.observe(el); });
+}
+
 /* ---------- previews + reveal ---------- */
 const po = new IntersectionObserver(es => es.forEach(e => { const v = e.target;
   if (e.isIntersecting) { if (!v.src) v.src = v.dataset.src; v.muted = true; v.play().catch(()=>{}); } else v.pause(); }), { rootMargin: '200px 0px' });
 function watchPreviews(scope){ scope.querySelectorAll('video.pv').forEach(v => po.observe(v)); }
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .1 });
 function reveal(scope){ scope.querySelectorAll('.rv:not(.in)').forEach(el => io.observe(el)); }
-watchPreviews(document); reveal(document);
+watchPreviews(document); reveal(document); animateText(document);
 
 /* ---------- routing (#work, #runable, #dezerv, …) ---------- */
 function restoreAcc(){ const p = SITE.pages.find(x => '#' + x.id === location.hash); setAcc(p ? accOf(p) : DEFAULT_ACC); }
