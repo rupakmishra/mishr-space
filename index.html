@@ -238,6 +238,8 @@ body.intro-on{overflow:hidden}
 .intro .vid{position:absolute;inset:0;overflow:hidden;z-index:4;clip-path:polygon(50% 50%,50% 50%,50% 50%,50% 50%);transition:clip-path 1s cubic-bezier(.7,0,.2,1)}
 .intro .vid iframe,.intro .vid #ytIntro{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:0;pointer-events:none;width:max(100vw,177.78vh);height:max(100vh,56.25vw)}
 @media (orientation:portrait){.intro .vid iframe,.intro .vid #ytIntro{width:100vw;height:56.25vw}.intro .vid{background:#000}}
+.intro .vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+@media (orientation:portrait){.intro .vid video{object-fit:contain}}
 .intro .ui{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;justify-content:space-between;opacity:0;transition:opacity .6s .2s;
   padding:calc(env(safe-area-inset-top) + 16px) var(--pad) calc(env(safe-area-inset-bottom) + 18px);background:linear-gradient(rgba(0,0,0,.35),transparent 18%,transparent 78%,rgba(0,0,0,.5))}
 .intro.p4 .ui{opacity:1}
@@ -367,7 +369,7 @@ const SITE = {
     'Write two or three sentences about yourself here — what you make, who you make it for, and what you care about.',
     'A second short paragraph for the personal side: your channels, experiments and the fun stuff.'
   ],
-  showreel: { title: 'Showreel 2026', meta: 'Selected work', video: 'https://www.youtube.com/watch?v=SCE9HnwHV_c', preview: '', color: '#E0301E' },
+  showreel: { title: 'Showreel 2026', meta: 'Selected work · 0:30', video: 'videos/showreel-2026.mp4', preview: 'videos/showreel-preview.mp4', poster: 'videos/showreel-poster.jpg', color: '#E0301E' },
 
   /* 3–5 films for the home carousel — they play right there, no new page */
   featured: [
@@ -470,7 +472,8 @@ $('#facts').innerHTML = [
   ['YouTube', `<a href="${esc(SITE.youtube)}" target="_blank" rel="noopener">${esc(handle(SITE.youtube))} ↗</a>`],
   ['Instagram', `<a href="${esc(SITE.instagram)}" target="_blank" rel="noopener">${esc(handle(SITE.instagram))} ↗</a>`],
 ].map(([k,v]) => `<div class="r"><span class="mono dim">${k}</span><span>${v}</span></div>`).join('');
-(function(){ const id = ytId(SITE.showreel.video); if (!id) return;
+if (SITE.showreel.poster) $('#reelThumb').style.backgroundImage = `url(${SITE.showreel.poster})`;
+(function(){ const id = ytId(SITE.showreel.video); if (!id || SITE.showreel.poster) return;
   const img = new Image(); img.onload = () => { if (img.naturalWidth > 200) $('#reelThumb').style.backgroundImage = `url(${img.src})`; };
   img.src = `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`; })();
 if (SITE.showreel.preview) $('#reelPv').outerHTML = pvTag(SITE.showreel.preview);
@@ -674,8 +677,27 @@ route();
     vid.style.transition = ''; vid.style.clipPath = diamondPoly(Math.hypot(innerWidth, innerHeight) * 1.1);
     intro.classList.add('p3'); setTimeout(() => { intro.classList.add('p4'); vid.style.clipPath = 'none'; }, 950);
     if (!ready) demo(); }
-  function playWithSound(){ if (!player || !ready) return; try { player.unMute(); player.setVolume(100); player.playVideo(); } catch(e){} }
+  /* native video (no YouTube branding) — always plays WITH sound */
+  const src = SITE.showreel.video, native = !!src && !ytId(src) && !vimeoId(src);
+  let vEl = null;
+  if (native) {
+    vEl = document.createElement('video');
+    vEl.src = src; vEl.preload = 'auto'; vEl.playsInline = true; vEl.setAttribute('playsinline', '');
+    if (SITE.showreel.poster) vEl.poster = SITE.showreel.poster;
+    $('#ytIntro').replaceWith(vEl);
+    vEl.addEventListener('loadeddata', () => { const ph = vid.querySelector('.ph'); if (ph) ph.style.display = 'none'; }, { once: true });
+    vEl.addEventListener('timeupdate', () => { if (vEl.duration) $('#introBar').style.width = (vEl.currentTime / vEl.duration * 100) + '%'; });
+    vEl.addEventListener('ended', () => leave());
+    ready = true; player = { pauseVideo(){ vEl.pause(); }, destroy(){ vEl.removeAttribute('src'); vEl.load(); } };
+  }
+  function playWithSound(){
+    if (vEl) { vEl.muted = false; vEl.volume = 1; return vEl.play(); }
+    if (!player || !ready) return; try { player.unMute(); player.setVolume(100); player.playVideo(); } catch(e){} }
   setTimeout(() => { if (done) return;
+    if (vEl) { const p = playWithSound();
+      if (p && p.then) p.then(() => openReel()).catch(() => { vEl.pause(); vEl.currentTime = 0; intro.classList.add('ask'); });
+      else intro.classList.add('ask');
+      return; }
     if (ready) { playWithSound(); setTimeout(() => { if (done || opened) return;
         try { if (player.getPlayerState() === 1 && !player.isMuted()) return openReel(); } catch(e){}
         try { player.pauseVideo(); player.seekTo(0); } catch(e){} intro.classList.add('ask'); }, 700); }
@@ -692,7 +714,7 @@ route();
   intro.addEventListener('touchmove', e => { if (ty != null && ty - e.touches[0].clientY > 30) leave(); }, { passive: true });
   addEventListener('keydown', e => { if (!done && ['ArrowDown','PageDown',' ','Enter','Escape'].includes(e.key)) { e.preventDefault(); leave(); } });
   $('#skip').addEventListener('click', leave);
-  const id = ytId(SITE.showreel.video);
+  const id = native ? null : ytId(SITE.showreel.video);
   window.onYouTubeIframeAPIReady = function(){
     player = new YT.Player('ytIntro', { videoId: id,
       playerVars: { autoplay: 0, mute: 0, controls: 0, playsinline: 1, rel: 0, modestbranding: 1, iv_load_policy: 3, disablekb: 1, fs: 0 },
