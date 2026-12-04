@@ -296,7 +296,7 @@ body{overflow-x:clip}
 .tk-track{display:flex;width:max-content;animation:tk 38s linear infinite}
 .tick:hover .tk-track{animation-play-state:paused}
 .tk-set{display:flex;align-items:center;gap:clamp(48px,7vw,110px);padding-right:clamp(48px,7vw,110px)}
-.tk-set img{height:clamp(20px,2.3vw,32px);width:auto;opacity:.6;transition:opacity .3s}
+.tk-set img{display:block;height:clamp(22px,2.4vw,32px);width:auto;flex:none;opacity:.6;transition:opacity .3s}
 .tk-set img:hover{opacity:1}
 @keyframes tk{to{transform:translateX(-50%)}}
 /* work rows: logos + frosted glass on hover */
@@ -500,44 +500,47 @@ const SITE = {
 
   /* 3–5 films for the home carousel — they play right there, no new page */
   featured: [
-    { title: 'Featured film one',   client: 'Client name', length: '0:45', video: '', preview: '', color: '#E0301E' },
-    { title: 'Featured film two',   client: 'Client name', length: '1:10', video: '', preview: '', color: '#4A5BFF' },
-    { title: 'Featured film three', client: 'Client name', length: '0:38', video: '', preview: '', color: '#F2B705' },
-    { title: 'Featured film four',  client: 'Client name', length: '0:52', video: '', preview: '', color: '#10A39B' },
+    { title: 'Perfect Color Palette — culrs.com',        client: 'Mishr Studio', video: 'https://www.youtube.com/watch?v=2RgL2Fezi4M', color: '#E0301E' },
+    { title: 'From Studio to Gallery (AI Ad Film)',       client: 'Runable',      video: 'https://www.youtube.com/watch?v=YmbhHJ4LnO4', color: '#10A39B' },
+    { title: 'Showreel 2026',                              client: 'Mishr Studio', video: 'https://www.youtube.com/watch?v=SCE9HnwHV_c', color: '#F2B705' },
   ],
 
-  /* the five work rows, in order — each opens its own page */
+  /* the work rows, in order — each opens its own page */
   pages: [
     { id: 'runable', name: 'Runable', logo: 'logos/runable-white.svg', color: '#10A39B',          /* mor */
-      line: 'One line about what you made for Runable.',
-      preview: '', hero: { title: 'Main film', length: '1:00', video: '' },
+      line: 'Launch films and AI ad films for Runable.',
+      hero: { title: 'Launch Video', video: 'https://www.youtube.com/watch?v=laEaTYBk7XI' },
       videos: [
-        { title: 'Video title', length: '0:30', video: '', preview: '' },
-        { title: 'Video title', length: '0:25', video: '', preview: '' },
-        { title: 'Video title', length: '0:40', video: '', preview: '' },
-        { title: 'Video title', length: '0:20', video: '', preview: '' },
-      ], },
+        { title: 'Multiple Models, One Place',          video: 'https://www.youtube.com/watch?v=75vT-OvesjQ' },
+        { title: 'Ideas Don’t Wait (AI Ad Film)',        video: 'https://www.youtube.com/watch?v=b9j-YIqR9lA' },
+        { title: 'Scheduled Tasks — Launch Video',      video: 'https://www.youtube.com/watch?v=rSkGXQFSjZI' },
+        { title: 'From Studio to Gallery (AI Ad Film)', video: 'https://www.youtube.com/watch?v=YmbhHJ4LnO4' },
+      ] },
 
     { id: 'dezerv', name: 'Dezerv', logo: 'logos/dezerv-white.svg', color: '#4A5BFF', interactive: true,   /* neel */
       line: 'One line about the Dezerv project.',
       preview: '', teaser: '',            /* the 10 s clip shown on the work row */
-      hero: { title: 'Main film', length: '0:10', video: '' },
+      hero: { title: 'Main film', video: '' },
       lotties: [],                         /* e.g. ['lotties/dezerv-hero.json'] */
       micro: ['Micro 01', 'Micro 02', 'Micro 03', 'Micro 04', 'Micro 05', 'Micro 06'],
       videos: [
-        { title: 'Video title', length: '0:30', video: '', preview: '' },
-        { title: 'Video title', length: '0:20', video: '', preview: '' },
-      ], },
+        { title: 'Video title', video: '' },
+        { title: 'Video title', video: '' },
+      ] },
+
+    { id: 'testsigma', name: 'Testsigma', logo: 'logos/testsigma-white.svg', color: '#F2B705',   /* haldi */
+      line: 'Product marketing film for Testsigma’s test management system.',
+      hero: { title: 'Test Management System — Product Marketing Video', video: 'https://www.youtube.com/watch?v=Cqi-k6aBFHA' },
+      videos: [] },
 
     { id: 'olvy', name: 'Olvy', logo: 'logos/olvy-white.svg', color: '#F28DB2',                /* gulabi */
-      line: 'One line about what you made for Olvy.',
-      preview: '', hero: { title: 'Main film', length: '1:00', video: '' },
+      line: 'Launch films, product updates and events for Olvy.',
+      hero: { title: 'Olvy AI — Launch Video', video: 'https://www.youtube.com/watch?v=2K6y0vMLjwI' },
       videos: [
-        { title: 'Video title', length: '0:15', video: '', preview: '', v: true },
-        { title: 'Video title', length: '0:15', video: '', preview: '', v: true },
-        { title: 'Video title', length: '0:20', video: '', preview: '', v: true },
-        { title: 'Video title', length: '0:18', video: '', preview: '', v: true },
-      ], },
+        { title: 'Olvy 2023 Wrapped — All set for 2024',  video: 'https://www.youtube.com/watch?v=fi74iKOukiE' },
+        { title: 'ProductHooman Conference ’24',          video: 'https://www.youtube.com/watch?v=oOWgAcuFpBc' },
+        { title: 'Olvy 3.0',                               video: 'https://www.youtube.com/watch?v=H-nlzO0_9R4' },
+      ] },
 
     { id: 'playground', name: 'Playground', color: '#E0218A', mix: true, playground: true,   /* moving gradient of all accents */
       line: 'AI experiments, concept films and things I make for fun.',
@@ -575,7 +578,9 @@ function vimeoId(u){ const m = String(u||'').match(/vimeo\.com\/(?:video\/)?(\d+
 function embedFor(u){ const y = ytId(u); if (y) return `https://www.youtube.com/embed/${y}?autoplay=1&rel=0&playsinline=1`;
   const v = vimeoId(u); if (v) return `https://player.vimeo.com/video/${v}?autoplay=1`; return null; }
 const pvTag = src => src ? `<video class="pv" data-src="${esc(src)}" muted loop playsinline preload="none" aria-hidden="true"></video>` : '';
-const media = (label, preview, v) => `<div class="media${v ? ' v' : ''}"><div class="ph"><span>${esc(label)}</span></div>${pvTag(preview)}</div>`;
+const ytThumb = u => { const id = ytId(u); return id ? `https://i.ytimg.com/vi/${id}/maxresdefault.jpg` : ''; };
+const posterTag = (video, poster) => { const src = poster || ytThumb(video); return src ? `<img class="pv" src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()" onload="if(this.naturalWidth<=120&&!this.dataset.f){this.dataset.f=1;this.src=this.src.replace('maxresdefault','hqdefault')}">` : ''; };
+const media = (label, preview, v, video, poster) => `<div class="media${v ? ' v' : ''}"><div class="ph"><span>${esc(label)}</span></div>${posterTag(video, poster)}${pvTag(preview)}</div>`;
 
 /* ---------- static text ---------- */
 
@@ -614,7 +619,7 @@ function rowsHTML(){
           <span class="go mono">${p.interactive ? 'Interactive case study' : p.playground ? 'Enter the playground' : 'View project'} →</span>
         </div>
       </div>
-      ${media(p.interactive ? `${p.name} · 10 s clip` : p.name, p.teaser || p.preview)}
+      ${media(p.interactive ? `${p.name} · 10 s clip` : p.name, p.teaser || p.preview, false, p.hero && p.hero.video, p.poster)}
     </a>`).join('');
 }
 $('#homeRows').innerHTML = rowsHTML();
@@ -638,8 +643,8 @@ bindRows('#homeRows'); bindRows('#workRows');
   $('#carCount').textContent = pad(F.length);
   track.innerHTML = F.map((f,i) => `
     <div class="slide" role="button" tabindex="0" data-i="${i}" aria-label="Play ${esc(f.title)} with sound">
-      <div class="sm"><div class="ph"><span>Featured ${pad(i+1)}</span></div>${pvTag(f.preview)}</div>
-      <div class="cap"><div><span class="mono" style="opacity:.75">${pad(i+1)} / ${pad(F.length)} · ${esc(f.client)}</span><b>${esc(f.title)}</b></div><span class="w mono">Watch with sound · ${esc(f.length)}</span></div>
+      <div class="sm"><div class="ph"><span>Featured ${pad(i+1)}</span></div>${posterTag(f.video, f.poster)}${pvTag(f.preview)}</div>
+      <div class="cap"><div><span class="mono" style="opacity:.75">${pad(i+1)} / ${pad(F.length)} · ${esc(f.client)}</span><b>${esc(f.title)}</b></div><span class="w mono">Watch with sound${f.length ? ' · ' + esc(f.length) : ''}</span></div>
     </div>`).join('');
   $('#segs').innerHTML = F.map(() => '<i></i>').join('');
   const slides = $$('.slide'), segs = $$('#segs i');
@@ -673,7 +678,7 @@ function clientHTML(p, i){
   <div class="phead${p.hero ? ' chead' : ''}">
     <div class="crumbs mono"><a href="#work">← Work</a><span class="dim">${pad(i+1)} / ${pad(n)}</span></div>
     <div class="ctext"><h1 class="${p.mix ? 'mixtext' : 'split'}">${esc(p.name)}</h1><p class="fadein">${esc(p.line)}</p></div>
-    ${p.hero ? `<button class="hero tile fadein" data-hero="1" aria-label="Play ${esc(p.hero.title)}">${media(`${p.name} · ${p.hero.title}`, p.hero.preview)}<div class="cap mono"><span>${esc(p.hero.title)}</span><span class="dim">${esc(p.hero.length)}</span></div></button>` : ''}
+    ${p.hero ? `<button class="hero tile fadein" data-hero="1" aria-label="Play ${esc(p.hero.title)}">${media(`${p.name} · ${p.hero.title}`, p.hero.preview, false, p.hero.video, p.hero.poster)}<div class="cap mono"><span>${esc(p.hero.title)}</span><span class="dim">${esc(p.hero.length)}</span></div></button>` : ''}
   </div>`;
   if (p.interactive) {
     h += `<div class="lab2 mono"><i class="dia"></i>Interactive<span class="dim" style="margin-left:auto">Hover · tap · drag</span></div>
@@ -684,13 +689,14 @@ function clientHTML(p, i){
     </div>`;
   }
   if (p.playground) {
-    h += `<div class="pg">${items.map((v,k) => `<button class="tile ${v.size || ''}" data-k="${k}">${media(v.label, v.preview, v.size === 'tall')}<div class="meta mono"><span>${esc(v.title)}</span><span class="dim">${esc(v.length)}</span></div></button>`).join('')}</div>`;
+    h += `<div class="pg">${items.map((v,k) => `<button class="tile ${v.size || ''}" data-k="${k}">${media(v.label, v.preview, v.size === 'tall', v.video, v.poster)}<div class="meta mono"><span>${esc(v.title)}</span><span class="dim">${esc(v.length)}</span></div></button>`).join('')}</div>`;
   } else {
+    if (!p.videos.length) { /* hero only */ } else {
     const vert = p.videos.every(v => v.v);
     h += `<div class="lab2 mono"><span>The work</span><span class="dim" style="margin-left:auto">${pad(p.videos.length)}</span></div>
-    <div class="grid${vert ? ' vgrid' : ''}">${items.map((v,k) => `<button class="tile" data-k="${k}"><div class="meta mono"><span>${pad(k+1)}</span><span class="dim">${esc(v.length)}</span></div>${media(v.label, v.preview, v.v)}<div class="ttl">${esc(v.title)}</div></button>`).join('')}</div>`;
-  }
-  h += `<a class="next" href="#${next.id}" style="--nc:${next.mix ? 'var(--mixc)' : next.color}"><div><span class="mono dim">Next project →</span><b>${esc(next.name)}</b></div>${media(next.name, next.teaser || next.preview)}</a>`;
+    <div class="grid${vert ? ' vgrid' : ''}">${items.map((v,k) => `<button class="tile" data-k="${k}"><div class="meta mono"><span>${pad(k+1)}</span><span class="dim">${esc(v.length)}</span></div>${media(v.label, v.preview, v.v, v.video, v.poster)}<div class="ttl">${esc(v.title)}</div></button>`).join('')}</div>`;
+  } }
+  h += `<a class="next" href="#${next.id}" style="--nc:${next.mix ? 'var(--mixc)' : next.color}"><div><span class="mono dim">Next project →</span><b>${esc(next.name)}</b></div>${media(next.name, next.teaser || next.preview, false, next.hero && next.hero.video, next.poster)}</a>`;
   return { html: h, items };
 }
 
