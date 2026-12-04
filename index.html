@@ -212,7 +212,7 @@ nav a:hover::after,nav a.on::after{right:0}
 .facts .r a:hover{border-color:var(--acc)}
 .facts .r .mono{padding-top:3px}
 
-footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:clamp(56px,8vw,120px);padding:22px var(--pad) calc(26px + env(safe-area-inset-bottom));border-top:1px solid var(--rule)}
+footer{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:0;padding:22px var(--pad) calc(26px + env(safe-area-inset-bottom));border-top:1px solid var(--rule)}
 footer .big{--lh:clamp(64px,17vw,250px);gap:.06em;margin:clamp(20px,4vw,48px) 0 clamp(16px,2vw,24px);width:100%}
 footer .big .studio{font-size:.34em;margin-bottom:.06em}
 
@@ -251,6 +251,74 @@ footer{background:#000;box-shadow:0 0 0 100vmax #000;clip-path:inset(0 -100vmax)
 .fadein{opacity:0;transform:translateY(12px);filter:blur(4px);transition:opacity 1s .25s cubic-bezier(.16,1,.3,1),transform 1s .25s cubic-bezier(.16,1,.3,1),filter 1s .25s}
 .fadein.shown{opacity:1;transform:none;filter:none}
 @media (prefers-reduced-motion:reduce){.split .wd>span{transform:none;transition:none}.fadein{opacity:1;transform:none;filter:none}.mixtext.pending{opacity:1;filter:none;transform:none}}
+/* ===== v4 ===== */
+body{overflow-x:clip}
+.lightsec{--bone:#0B0B0A;--dim:#4F4E48;--line:rgba(11,11,10,.16);--rule:rgba(11,11,10,.45);color:#0B0B0A}
+.pbg{position:absolute;left:0;right:0;top:-15%;height:130%;background:#c4c6c5 url('img/grain.jpg') center/cover;z-index:0;will-change:transform;pointer-events:none}
+/* diamond dots (i-dots + full stops) */
+.dd{--s:.095em;display:inline-block;width:var(--s);height:var(--s);background:currentColor;transform:rotate(45deg);font-style:normal}
+.dd.di{margin-left:calc(-1*(.105em + var(--ls,0em)) - var(--s)/2);margin-right:calc(.105em + var(--ls,0em) - var(--s)/2);vertical-align:calc(.643em - var(--s)/2)}
+.dd.pd{margin-left:calc(.112em - var(--s)/2);margin-right:calc(.112em - var(--s)/2);vertical-align:calc(.068em - var(--s)/2)}
+@keyframes dcol{0%{background:#E0301E}16%{background:#F2B705}33%{background:#10A39B}50%{background:#4A5BFF}66%{background:#9B5BD6}83%{background:#F28DB2}}
+@keyframes dfill{0%{fill:#E0301E}16%{fill:#F2B705}33%{fill:#10A39B}50%{fill:#4A5BFF}66%{fill:#9B5BD6}83%{fill:#F28DB2}}
+@keyframes dhop{0%,100%{translate:0 0}32%{translate:0 -.2em}58%{translate:0 0}76%{translate:0 -.06em}}
+@keyframes dhop2{0%,100%{translate:0 0}32%{translate:0 -45%}58%{translate:0 0}76%{translate:0 -14%}}
+.brand .ld{transform-box:fill-box;transform-origin:center}
+.brand:hover .ld,.brand:focus-visible .ld{animation:dfill .72s step-end infinite,dhop2 .6s cubic-bezier(.3,1.4,.5,1) 1}
+.hot .dd,.all:hover .dd,.all:focus-visible .dd{animation:dcol .72s step-end infinite,dhop .6s cubic-bezier(.3,1.4,.5,1) 1}
+.hot .dd:nth-of-type(2n){animation-delay:-.24s,.08s}
+/* manifesto panel */
+.tg{position:relative;height:240svh;width:100vw;margin-left:calc(50% - 50vw)}
+.tg-stick{position:sticky;top:0;height:100svh;overflow:hidden}
+.tg-panel{position:absolute;inset:0;background:#0B0B0A;display:flex;flex-direction:column;justify-content:center;padding:0 max(var(--pad),calc(50vw - 720px + var(--pad)));clip-path:inset(0 9vw 0 9vw round 28px);will-change:clip-path}
+.tg-t{margin:0;font-weight:500;font-size:clamp(44px,10.4vw,178px);}
+@media(max-width:600px){.tg-t{font-size:12vw}}
+.tg-t{line-height:.98;letter-spacing:-.045em;--ls:-.045em;color:var(--bone);cursor:default;will-change:transform}
+.tg-t .ln{display:block}
+.tg-t .m{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em .05em .2em;margin:-.08em -.05em -.2em}
+.tg-t .mi{display:inline-block;transform:translateY(112%);transition:transform .62s cubic-bezier(.8,0,.16,1);transition-delay:calc(var(--i)*90ms + var(--l)*240ms)}
+.tg-t .ln .mi{transition-delay:calc(var(--i)*90ms + var(--l,0)*240ms)}
+.tg-t.in .mi{transform:none}
+.tg-t.done .m{overflow:visible}
+.tg-t .w{display:inline-block}
+.tg-foot{position:absolute;left:max(var(--pad),calc(50vw - 720px + var(--pad)));right:max(var(--pad),calc(50vw - 720px + var(--pad)));bottom:calc(28px + env(safe-area-inset-bottom));display:flex;justify-content:space-between;opacity:0;transition:opacity .8s 1.2s}
+.tg-t.in ~ .tg-foot{opacity:1}
+.deva{font-family:var(--deva);font-size:15px;text-transform:none;letter-spacing:0}
+/* featured */
+.feat{position:relative;width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;padding:clamp(56px,8vw,120px) 0 clamp(56px,7vw,100px);isolation:isolate}
+.feat-in{position:relative;z-index:1;max-width:1440px;margin:0 auto}
+.feat .lab{padding-bottom:4px}
+.feat .arrows button:hover{background:#0B0B0A;color:#EDEAE3}
+.feat .slide:not(.cur){opacity:.55}
+/* ticker */
+.tick{position:relative;width:100vw;margin-left:calc(50% - 50vw);background:#0B0B0A;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:clamp(22px,3vw,36px) 0;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.tk-track{display:flex;width:max-content;animation:tk 38s linear infinite}
+.tick:hover .tk-track{animation-play-state:paused}
+.tk-set{display:flex;align-items:center;gap:clamp(48px,7vw,110px);padding-right:clamp(48px,7vw,110px)}
+.tk-set img{height:clamp(20px,2.3vw,32px);width:auto;opacity:.6;transition:opacity .3s}
+.tk-set img:hover{opacity:1}
+@keyframes tk{to{transform:translateX(-50%)}}
+/* work rows: logos + frosted glass on hover */
+.row{isolation:isolate}
+.row::before{content:'';position:absolute;z-index:-1;top:0;bottom:0;left:calc(-1*var(--pad));right:calc(-1*var(--pad));background:rgba(0,0,0,.42);backdrop-filter:blur(18px) saturate(1.15);-webkit-backdrop-filter:blur(18px) saturate(1.15);opacity:0;transition:opacity .45s var(--ease)}
+.row.on::before{opacity:1}
+.row h3 .rlogo{display:block;height:clamp(44px,7.6vw,124px);width:auto;max-width:min(100%,70vw)}
+.row.lightrow{color:#0B0B0A;--rule:rgba(11,11,10,.45);--dim:#4F4E48}
+.row.lightrow::before{display:none}
+.row.lightrow p{color:#2A2926}
+.row .rowbg{position:absolute;z-index:-2;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;overflow:hidden}
+/* view all */
+.all{position:relative;display:block;width:100vw;margin:0 0 0 calc(50% - 50vw);padding:0;border:0;overflow:hidden;isolation:isolate}
+.all-in{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1440px;margin:0 auto;padding:clamp(56px,8vw,120px) var(--pad)}
+.all b{--ls:-.05em}
+.all:hover .arr{color:#0B0B0A}
+/* full-screen footer */
+footer{min-height:100svh;flex-direction:column;flex-wrap:nowrap;align-items:stretch;margin-top:0}
+footer .fbig{flex:1;display:grid;place-items:center;padding:clamp(40px,6vw,80px) 0}
+footer .big{--lh:clamp(90px,21vw,330px);margin:0;width:auto}
+footer .frow{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.tg-t .mi{transform:none;transition:none}.tg-panel{clip-path:none!important}.tk-track{animation-duration:120s}.brand:hover .ld,.hot .dd,.all:hover .dd{animation:none}}
 /* opening */
 body.intro-on{overflow:hidden}
 .intro{position:fixed;inset:0;z-index:100;background:var(--bg);color:#fff;overflow:hidden;touch-action:none;transition:clip-path .9s cubic-bezier(.7,0,.2,1);clip-path:inset(0 0 0 0)}
@@ -333,23 +401,35 @@ body.intro-on{overflow:hidden}
       <span class="pb mono">Watch with sound ↗</span>
     </button>
 
-    <section class="state rv">
-      <h1 id="tagline" class="split"></h1>
-      <div class="hi">मिश्र<small class="mono dim">mishr · mixed</small></div>
+    <!-- manifesto: black panel slides up over the image, fills the screen, then collapses upward -->
+    <section class="tg" id="tg" aria-label="A mix of motion, edits &amp; play.">
+      <div class="tg-stick"><div class="tg-panel" id="tgPanel">
+        <h2 class="tg-t" id="tgText" aria-hidden="true">
+          <span class="ln" style="--l:0"><span class="m"><span class="mi" style="--i:0">A</span></span> <span class="m"><span class="mi" style="--i:1">mı<i class="dd di"></i>x</span></span> <span class="m"><span class="mi" style="--i:2">of</span></span> <span class="m slot"><span class="mi" style="--i:3"><span class="w">motı<i class="dd di"></i>on</span>,</span></span></span>
+          <span class="ln" style="--l:1"><span class="m slot"><span class="mi" style="--i:4"><span class="w">edı<i class="dd di"></i>ts</span></span></span> <span class="m"><span class="mi" style="--i:5">&amp;</span></span> <span class="m slot"><span class="mi" style="--i:6"><span class="w">play</span><i class="dd pd"></i></span></span></span>
+        </h2>
+        <div class="tg-foot mono"><span class="dim">Hover to mix</span><span><span class="deva">मिश्र</span> <span class="dim">· mixed</span></span></div>
+      </div></div>
     </section>
 
-    <div class="hang"></div>
-    <div class="lab mono"><span>Featured</span><span class="dim" id="carCount"></span></div>
-    <div class="car">
-      <div class="track" id="track"></div>
-      <div class="carbar"><div class="segs" id="segs"></div><div class="arrows"><button id="carPrev" aria-label="Previous">←</button><button id="carNext" aria-label="Next">→</button></div></div>
-    </div>
+    <!-- featured: its own background, parallax -->
+    <section class="feat lightsec">
+      <div class="pbg" data-par></div>
+      <div class="feat-in">
+        <div class="lab mono"><span><i class="dia"></i>Featured</span><span class="dim" id="carCount"></span></div>
+        <div class="car">
+          <div class="track" id="track"></div>
+          <div class="carbar"><div class="segs" id="segs"></div><div class="arrows"><button id="carPrev" aria-label="Previous">←</button><button id="carNext" aria-label="Next">→</button></div></div>
+        </div>
+      </div>
+    </section>
 
-    <div class="sec-gap"></div>
-    <div class="hang"></div>
-    <div class="lab mono" style="padding-bottom:20px"><span>Work</span><span class="dim" id="workCount"></span></div>
+    <!-- ticker -->
+    <section class="tick" aria-label="Brands I've worked with"><div class="tk-track" id="tkTrack"></div></section>
+
+    <div class="lab mono" style="padding-top:clamp(40px,6vw,80px);padding-bottom:20px"><span>Work</span><span class="dim" id="workCount"></span></div>
     <div class="rows" id="homeRows"></div>
-    <a class="all" href="#work"><span><span class="mono dim" style="display:block;margin-bottom:14px">Clients & playground</span><b>View all work</b></span><span class="arr" aria-hidden="true">→</span></a>
+    <a class="all lightsec" href="#work"><span class="pbg" data-par></span><span class="all-in"><span><span class="mono dim" style="display:block;margin-bottom:14px">Clients &amp; playground</span><b>Vı<i class="dd di"></i>ew all work</b></span><span class="arr" aria-hidden="true">→</span></span></a>
   </section>
 
   <!-- ===== WORK INDEX ===== -->
@@ -370,7 +450,7 @@ body.intro-on{overflow:hidden}
     </div>
   </section>
 
-  <footer class="mono dim"><span class="brand big"><svg class="logo" viewBox="245 120 2090 720" aria-hidden="true"><path class="lm" fill-rule="evenodd" d="M1028.8,832.7C1029.6,831.8 1029.9,820.0 1029.8,796.0C1029.4,625.0 1029.4,448.2 1029.9,428.5C1030.5,405.3 1030.6,404.3 1033.1,398.9C1038.2,388.1 1048.4,379.5 1059.7,376.6C1066.3,374.9 1105.2,374.6 1155.5,375.9L1179.5,376.5L1179.8,380.5C1182.1,414.8 1196.2,444.5 1224.1,474.4C1241.2,492.7 1275.8,518.1 1308.9,536.7C1348.0,558.6 1354.2,562.7 1369.2,576.9C1385.2,592.1 1396.0,606.8 1401.7,621.4C1408.5,638.6 1403.5,668.9 1388.9,698.5C1372.1,733.0 1338.5,762.4 1303.0,773.8C1286.7,779.1 1277.7,780.3 1256.0,780.3C1180.4,780.2 1129.2,743.4 1136.0,694.0C1139.9,665.5 1161.9,639.8 1190.7,630.1C1208.6,624.1 1223.9,623.7 1242.4,628.5C1247.8,629.9 1252.7,630.9 1253.2,630.8C1254.7,630.3 1247.3,621.4 1237.6,612.3C1208.2,584.4 1175.2,571.9 1148.8,578.6C1123.4,585.0 1103.4,610.8 1096.8,645.5C1095.1,654.7 1095.1,681.4 1096.9,691.0C1106.9,746.4 1137.8,791.6 1180.5,813.3C1226.5,836.7 1285.6,840.1 1340.0,822.3C1346.9,820.1 1366.1,809.6 1380.1,800.5C1396.4,789.8 1405.0,781.2 1421.8,758.6C1426.0,753.0 1433.0,737.8 1437.5,724.5C1447.7,694.4 1450.1,674.2 1446.4,651.2C1439.0,605.2 1415.8,570.4 1369.2,535.8C1329.9,506.6 1305.5,476.1 1301.2,450.5C1297.0,425.8 1305.9,399.3 1321.8,389.2C1337.8,378.9 1355.3,376.0 1402.3,376.0C1429.9,376.0 1433.0,375.8 1434.8,374.2C1435.9,373.3 1442.4,365.1 1449.2,356.0C1456.1,346.9 1467.6,331.7 1474.8,322.1C1482.1,312.6 1488.0,304.1 1488.0,303.3C1488.0,302.1 1454.4,302.0 1257.1,302.2L1026.3,302.5L1009.9,318.2C1000.9,326.8 983.7,343.5 971.7,355.2L949.8,376.5L950.1,396.2C950.2,407.1 950.1,416.2 949.9,416.4C949.4,416.9 946.5,408.4 943.0,396.0C930.5,352.2 885.2,312.5 833.1,299.5C803.4,292.2 772.4,294.2 738.4,305.5C713.9,313.7 691.2,329.2 677.4,347.2C672.1,354.0 670.5,354.4 668.4,349.2C658.0,324.0 643.1,307.6 625.9,302.7C601.0,295.5 579.6,295.3 559.5,302.2C551.6,305.0 536.0,313.1 528.4,318.6C516.6,326.9 500.4,346.3 490.1,364.1C487.5,368.7 484.7,372.5 483.9,372.5C482.7,372.5 482.4,366.9 482.0,337.5L481.5,302.5L400.3,302.2L319.1,302.0L309.7,313.2C298.4,326.8 266.1,366.1 256.7,377.7C253.0,382.3 250.2,386.5 250.5,387.0C250.9,387.6 270.9,388.0 305.1,388.0C359.1,388.0 368.4,388.5 378.0,391.7C391.4,396.1 397.7,402.4 403.7,417.1C405.4,421.2 405.5,431.6 405.7,591.6L406.0,761.8L442.6,797.1C462.6,816.6 479.7,832.6 480.5,832.8C481.8,833.1 482.0,807.5 482.0,628.7L482.0,424.3L484.4,416.9C491.4,395.0 499.9,384.5 517.5,375.7C549.3,359.9 582.3,368.6 594.4,396.1C600.0,409.1 600.0,408.4 600.0,506.7L600.0,597.1L604.2,601.4C608.4,605.6 659.9,655.2 669.0,663.8C671.5,666.1 673.8,668.0 674.2,668.0C674.6,668.0 675.1,616.4 675.3,553.2C675.6,453.6 675.8,437.7 677.2,432.5C686.0,398.6 710.5,378.8 749.5,374.1C786.6,369.6 819.8,378.8 841.9,399.5C851.0,408.1 860.1,423.5 867.1,442.5L870.4,451.5L870.5,474.5C870.5,488.8 870.0,499.8 869.3,503.5C868.6,506.8 867.1,514.5 866.0,520.5C862.8,537.2 856.4,558.0 851.0,569.5C850.5,570.6 849.1,573.8 847.9,576.5C844.5,584.5 822.7,628.5 816.2,640.5C812.9,646.5 803.6,663.9 795.5,679.0C787.4,694.1 778.9,709.9 776.7,714.0C774.5,718.1 768.8,728.7 764.0,737.5C759.2,746.3 752.9,758.0 750.0,763.5C740.4,781.5 729.9,800.2 720.4,816.3C715.2,825.0 711.2,832.6 711.5,833.1C712.5,834.7 1027.5,834.3 1028.8,832.7ZM1641.0,651.4L1641.5,470.5L1644.6,463.9C1656.0,439.7 1678.7,419.2 1712.9,402.0C1744.7,386.0 1764.6,380.7 1793.5,380.6C1811.2,380.6 1818.4,381.7 1831.0,386.2C1869.8,400.1 1888.6,420.8 1897.6,459.5C1900.2,470.6 1900.3,512.2 1897.7,525.0C1893.7,545.0 1892.6,549.5 1887.5,567.0C1886.2,571.7 1879.8,588.5 1871.3,610.0C1868.5,616.9 1864.6,627.0 1862.4,632.5C1856.0,649.1 1829.1,701.4 1814.0,726.5C1813.1,728.1 1811.1,731.6 1809.7,734.2C1806.6,739.8 1794.3,761.7 1788.5,772.0C1771.5,802.0 1766.0,811.6 1761.3,819.4C1758.3,824.3 1756.1,828.9 1756.4,829.6C1757.2,831.6 2063.8,831.7 2064.6,829.7C2064.8,829.0 2065.4,771.1 2065.9,701.0L2066.7,573.5L2069.9,563.0C2084.1,516.5 2125.4,473.1 2165.0,462.9C2172.4,461.0 2175.3,460.8 2188.0,461.3C2204.8,461.9 2211.1,463.7 2218.5,470.2C2223.4,474.5 2224.1,477.3 2221.5,481.4C2212.7,494.8 2211.7,515.9 2219.3,529.0C2231.7,550.4 2266.4,559.4 2291.5,547.6C2309.6,539.0 2323.4,524.6 2329.1,508.3C2332.8,497.6 2332.7,472.1 2328.8,460.0C2316.1,419.6 2298.3,399.5 2264.0,386.8C2240.5,378.0 2214.6,378.3 2188.7,387.7C2169.2,394.7 2153.6,405.0 2129.3,427.1C2108.3,446.1 2082.3,481.0 2071.5,504.5C2068.5,511.2 2066.3,511.7 2065.6,505.8C2065.3,503.4 2064.8,474.6 2064.6,441.6L2064.0,381.7L2059.8,377.1C2057.5,374.6 2047.9,364.4 2038.5,354.5C2029.1,344.6 2014.5,329.2 2006.1,320.2C1994.9,308.4 1990.5,304.2 1989.8,305.2C1989.4,305.9 1989.0,338.2 1989.1,377.0C1989.1,415.8 1988.8,448.3 1988.4,449.3C1987.5,451.8 1986.0,449.6 1986.0,445.7C1986.0,435.8 1978.6,410.3 1971.6,395.5C1956.0,362.6 1932.2,338.0 1899.9,321.5C1885.2,314.0 1872.5,310.1 1849.0,305.8C1832.4,302.9 1796.9,302.1 1781.0,304.4C1767.8,306.4 1753.4,310.0 1745.1,313.5C1707.9,329.1 1663.8,371.9 1645.0,410.8C1642.6,415.8 1640.0,420.0 1639.3,420.0C1637.7,420.0 1637.7,415.5 1639.0,340.5C1639.5,310.2 1640.0,265.8 1640.2,241.8L1640.5,198.0L1633.5,191.2C1598.7,157.2 1567.0,127.0 1566.1,127.0C1565.3,127.0 1565.0,210.6 1565.0,444.4L1565.0,761.7L1581.2,777.7C1614.3,810.2 1638.5,833.0 1639.5,832.7C1640.2,832.4 1640.7,773.8 1641.0,651.4ZM801.4,758.6C800.8,757.0 849.4,675.7 863.9,654.2C898.0,603.3 930.8,541.0 939.1,510.8C941.1,503.8 943.1,493.5 946.5,474.5C949.2,458.8 949.1,459.3 950.0,461.0C950.4,461.8 951.3,513.6 951.9,576.0C952.5,638.4 953.3,693.3 953.6,698.0C954.2,706.6 952.2,723.2 949.9,729.5C944.8,743.1 936.6,753.6 927.8,757.8C923.4,760.0 922.7,760.0 862.7,760.0C812.6,760.0 801.8,759.8 801.4,758.6ZM1852.0,754.5C1852.0,753.6 1861.8,738.4 1873.7,720.7C1885.7,703.0 1900.6,680.3 1907.0,670.4C1913.3,660.4 1924.2,643.7 1931.1,633.4C1948.1,607.8 1960.5,585.0 1969.4,563.0C1970.4,560.5 1971.6,557.6 1972.1,556.5C1976.8,545.8 1983.8,517.8 1985.5,503.0C1985.8,500.0 1986.4,496.1 1986.7,494.5L1987.3,491.5L1988.3,494.0C1989.0,495.7 1989.3,534.6 1989.2,613.6L1989.1,730.8L1986.3,736.6C1982.8,744.0 1977.0,749.9 1969.7,753.3L1964.1,756.0L1908.1,756.0C1858.2,756.0 1852.0,755.8 1852.0,754.5Z"/><path class="ld" d="M1029.2,204.3C1043.4,190.1 1055.0,178.0 1055.0,177.3C1055.0,175.7 1004.2,126.6 1002.2,126.2C1000.3,125.9 949.5,176.2 950.1,177.8C951.0,180.2 1000.4,230.0 1001.8,230.0C1002.7,230.0 1015.1,218.4 1029.2,204.3Z"/></svg></span><span id="copy"></span><a href="#" id="toTop">Back to top ↑</a></footer>
+  <footer class="mono dim"><div class="fbig"><span class="brand big"><svg class="logo" viewBox="245 120 2090 720" aria-hidden="true"><path class="lm" fill-rule="evenodd" d="M1028.8,832.7C1029.6,831.8 1029.9,820.0 1029.8,796.0C1029.4,625.0 1029.4,448.2 1029.9,428.5C1030.5,405.3 1030.6,404.3 1033.1,398.9C1038.2,388.1 1048.4,379.5 1059.7,376.6C1066.3,374.9 1105.2,374.6 1155.5,375.9L1179.5,376.5L1179.8,380.5C1182.1,414.8 1196.2,444.5 1224.1,474.4C1241.2,492.7 1275.8,518.1 1308.9,536.7C1348.0,558.6 1354.2,562.7 1369.2,576.9C1385.2,592.1 1396.0,606.8 1401.7,621.4C1408.5,638.6 1403.5,668.9 1388.9,698.5C1372.1,733.0 1338.5,762.4 1303.0,773.8C1286.7,779.1 1277.7,780.3 1256.0,780.3C1180.4,780.2 1129.2,743.4 1136.0,694.0C1139.9,665.5 1161.9,639.8 1190.7,630.1C1208.6,624.1 1223.9,623.7 1242.4,628.5C1247.8,629.9 1252.7,630.9 1253.2,630.8C1254.7,630.3 1247.3,621.4 1237.6,612.3C1208.2,584.4 1175.2,571.9 1148.8,578.6C1123.4,585.0 1103.4,610.8 1096.8,645.5C1095.1,654.7 1095.1,681.4 1096.9,691.0C1106.9,746.4 1137.8,791.6 1180.5,813.3C1226.5,836.7 1285.6,840.1 1340.0,822.3C1346.9,820.1 1366.1,809.6 1380.1,800.5C1396.4,789.8 1405.0,781.2 1421.8,758.6C1426.0,753.0 1433.0,737.8 1437.5,724.5C1447.7,694.4 1450.1,674.2 1446.4,651.2C1439.0,605.2 1415.8,570.4 1369.2,535.8C1329.9,506.6 1305.5,476.1 1301.2,450.5C1297.0,425.8 1305.9,399.3 1321.8,389.2C1337.8,378.9 1355.3,376.0 1402.3,376.0C1429.9,376.0 1433.0,375.8 1434.8,374.2C1435.9,373.3 1442.4,365.1 1449.2,356.0C1456.1,346.9 1467.6,331.7 1474.8,322.1C1482.1,312.6 1488.0,304.1 1488.0,303.3C1488.0,302.1 1454.4,302.0 1257.1,302.2L1026.3,302.5L1009.9,318.2C1000.9,326.8 983.7,343.5 971.7,355.2L949.8,376.5L950.1,396.2C950.2,407.1 950.1,416.2 949.9,416.4C949.4,416.9 946.5,408.4 943.0,396.0C930.5,352.2 885.2,312.5 833.1,299.5C803.4,292.2 772.4,294.2 738.4,305.5C713.9,313.7 691.2,329.2 677.4,347.2C672.1,354.0 670.5,354.4 668.4,349.2C658.0,324.0 643.1,307.6 625.9,302.7C601.0,295.5 579.6,295.3 559.5,302.2C551.6,305.0 536.0,313.1 528.4,318.6C516.6,326.9 500.4,346.3 490.1,364.1C487.5,368.7 484.7,372.5 483.9,372.5C482.7,372.5 482.4,366.9 482.0,337.5L481.5,302.5L400.3,302.2L319.1,302.0L309.7,313.2C298.4,326.8 266.1,366.1 256.7,377.7C253.0,382.3 250.2,386.5 250.5,387.0C250.9,387.6 270.9,388.0 305.1,388.0C359.1,388.0 368.4,388.5 378.0,391.7C391.4,396.1 397.7,402.4 403.7,417.1C405.4,421.2 405.5,431.6 405.7,591.6L406.0,761.8L442.6,797.1C462.6,816.6 479.7,832.6 480.5,832.8C481.8,833.1 482.0,807.5 482.0,628.7L482.0,424.3L484.4,416.9C491.4,395.0 499.9,384.5 517.5,375.7C549.3,359.9 582.3,368.6 594.4,396.1C600.0,409.1 600.0,408.4 600.0,506.7L600.0,597.1L604.2,601.4C608.4,605.6 659.9,655.2 669.0,663.8C671.5,666.1 673.8,668.0 674.2,668.0C674.6,668.0 675.1,616.4 675.3,553.2C675.6,453.6 675.8,437.7 677.2,432.5C686.0,398.6 710.5,378.8 749.5,374.1C786.6,369.6 819.8,378.8 841.9,399.5C851.0,408.1 860.1,423.5 867.1,442.5L870.4,451.5L870.5,474.5C870.5,488.8 870.0,499.8 869.3,503.5C868.6,506.8 867.1,514.5 866.0,520.5C862.8,537.2 856.4,558.0 851.0,569.5C850.5,570.6 849.1,573.8 847.9,576.5C844.5,584.5 822.7,628.5 816.2,640.5C812.9,646.5 803.6,663.9 795.5,679.0C787.4,694.1 778.9,709.9 776.7,714.0C774.5,718.1 768.8,728.7 764.0,737.5C759.2,746.3 752.9,758.0 750.0,763.5C740.4,781.5 729.9,800.2 720.4,816.3C715.2,825.0 711.2,832.6 711.5,833.1C712.5,834.7 1027.5,834.3 1028.8,832.7ZM1641.0,651.4L1641.5,470.5L1644.6,463.9C1656.0,439.7 1678.7,419.2 1712.9,402.0C1744.7,386.0 1764.6,380.7 1793.5,380.6C1811.2,380.6 1818.4,381.7 1831.0,386.2C1869.8,400.1 1888.6,420.8 1897.6,459.5C1900.2,470.6 1900.3,512.2 1897.7,525.0C1893.7,545.0 1892.6,549.5 1887.5,567.0C1886.2,571.7 1879.8,588.5 1871.3,610.0C1868.5,616.9 1864.6,627.0 1862.4,632.5C1856.0,649.1 1829.1,701.4 1814.0,726.5C1813.1,728.1 1811.1,731.6 1809.7,734.2C1806.6,739.8 1794.3,761.7 1788.5,772.0C1771.5,802.0 1766.0,811.6 1761.3,819.4C1758.3,824.3 1756.1,828.9 1756.4,829.6C1757.2,831.6 2063.8,831.7 2064.6,829.7C2064.8,829.0 2065.4,771.1 2065.9,701.0L2066.7,573.5L2069.9,563.0C2084.1,516.5 2125.4,473.1 2165.0,462.9C2172.4,461.0 2175.3,460.8 2188.0,461.3C2204.8,461.9 2211.1,463.7 2218.5,470.2C2223.4,474.5 2224.1,477.3 2221.5,481.4C2212.7,494.8 2211.7,515.9 2219.3,529.0C2231.7,550.4 2266.4,559.4 2291.5,547.6C2309.6,539.0 2323.4,524.6 2329.1,508.3C2332.8,497.6 2332.7,472.1 2328.8,460.0C2316.1,419.6 2298.3,399.5 2264.0,386.8C2240.5,378.0 2214.6,378.3 2188.7,387.7C2169.2,394.7 2153.6,405.0 2129.3,427.1C2108.3,446.1 2082.3,481.0 2071.5,504.5C2068.5,511.2 2066.3,511.7 2065.6,505.8C2065.3,503.4 2064.8,474.6 2064.6,441.6L2064.0,381.7L2059.8,377.1C2057.5,374.6 2047.9,364.4 2038.5,354.5C2029.1,344.6 2014.5,329.2 2006.1,320.2C1994.9,308.4 1990.5,304.2 1989.8,305.2C1989.4,305.9 1989.0,338.2 1989.1,377.0C1989.1,415.8 1988.8,448.3 1988.4,449.3C1987.5,451.8 1986.0,449.6 1986.0,445.7C1986.0,435.8 1978.6,410.3 1971.6,395.5C1956.0,362.6 1932.2,338.0 1899.9,321.5C1885.2,314.0 1872.5,310.1 1849.0,305.8C1832.4,302.9 1796.9,302.1 1781.0,304.4C1767.8,306.4 1753.4,310.0 1745.1,313.5C1707.9,329.1 1663.8,371.9 1645.0,410.8C1642.6,415.8 1640.0,420.0 1639.3,420.0C1637.7,420.0 1637.7,415.5 1639.0,340.5C1639.5,310.2 1640.0,265.8 1640.2,241.8L1640.5,198.0L1633.5,191.2C1598.7,157.2 1567.0,127.0 1566.1,127.0C1565.3,127.0 1565.0,210.6 1565.0,444.4L1565.0,761.7L1581.2,777.7C1614.3,810.2 1638.5,833.0 1639.5,832.7C1640.2,832.4 1640.7,773.8 1641.0,651.4ZM801.4,758.6C800.8,757.0 849.4,675.7 863.9,654.2C898.0,603.3 930.8,541.0 939.1,510.8C941.1,503.8 943.1,493.5 946.5,474.5C949.2,458.8 949.1,459.3 950.0,461.0C950.4,461.8 951.3,513.6 951.9,576.0C952.5,638.4 953.3,693.3 953.6,698.0C954.2,706.6 952.2,723.2 949.9,729.5C944.8,743.1 936.6,753.6 927.8,757.8C923.4,760.0 922.7,760.0 862.7,760.0C812.6,760.0 801.8,759.8 801.4,758.6ZM1852.0,754.5C1852.0,753.6 1861.8,738.4 1873.7,720.7C1885.7,703.0 1900.6,680.3 1907.0,670.4C1913.3,660.4 1924.2,643.7 1931.1,633.4C1948.1,607.8 1960.5,585.0 1969.4,563.0C1970.4,560.5 1971.6,557.6 1972.1,556.5C1976.8,545.8 1983.8,517.8 1985.5,503.0C1985.8,500.0 1986.4,496.1 1986.7,494.5L1987.3,491.5L1988.3,494.0C1989.0,495.7 1989.3,534.6 1989.2,613.6L1989.1,730.8L1986.3,736.6C1982.8,744.0 1977.0,749.9 1969.7,753.3L1964.1,756.0L1908.1,756.0C1858.2,756.0 1852.0,755.8 1852.0,754.5Z"/><path class="ld" d="M1029.2,204.3C1043.4,190.1 1055.0,178.0 1055.0,177.3C1055.0,175.7 1004.2,126.6 1002.2,126.2C1000.3,125.9 949.5,176.2 950.1,177.8C951.0,180.2 1000.4,230.0 1001.8,230.0C1002.7,230.0 1015.1,218.4 1029.2,204.3Z"/></svg></span></div><div class="frow"><span id="copy"></span><a href="#" id="toTop">Back to top ↑</a></div></footer>
 </main>
 
 <!-- PLAYER -->
@@ -407,6 +487,17 @@ const SITE = {
   ],
   showreel: { title: 'Showreel 2026', meta: 'Selected work · 0:30', video: 'videos/showreel-2026.mp4', preview: 'videos/showreel-preview.mp4', poster: 'videos/showreel-poster.jpg', color: '#E0301E' },
 
+  /* logo ticker */
+  brands: [
+    { name: 'Runable',   logo: 'logos/runable-white.svg' },
+    { name: 'Dezerv',    logo: 'logos/dezerv-white.svg' },
+    { name: 'Olvy',      logo: 'logos/olvy-white.svg' },
+    { name: 'Freo',      logo: 'logos/freo-white.svg' },
+    { name: 'Khatabook', logo: 'logos/khatabook-white.svg' },
+    { name: 'Atlan',     logo: 'logos/atlan-white.svg' },
+    { name: 'Testsigma', logo: 'logos/testsigma-white.svg' },
+  ],
+
   /* 3–5 films for the home carousel — they play right there, no new page */
   featured: [
     { title: 'Featured film one',   client: 'Client name', length: '0:45', video: '', preview: '', color: '#E0301E' },
@@ -417,7 +508,7 @@ const SITE = {
 
   /* the five work rows, in order — each opens its own page */
   pages: [
-    { id: 'runable', name: 'Runable', color: '#10A39B',          /* mor */
+    { id: 'runable', name: 'Runable', logo: 'logos/runable-white.svg', color: '#10A39B',          /* mor */
       line: 'One line about what you made for Runable.',
       preview: '', hero: { title: 'Main film', length: '1:00', video: '' },
       videos: [
@@ -425,10 +516,9 @@ const SITE = {
         { title: 'Video title', length: '0:25', video: '', preview: '' },
         { title: 'Video title', length: '0:40', video: '', preview: '' },
         { title: 'Video title', length: '0:20', video: '', preview: '' },
-      ],
-      notes: { Brief: 'What the client needed.', Approach: 'How you tackled it.', Result: 'What it did.' } },
+      ], },
 
-    { id: 'dezerv', name: 'Dezerv', color: '#4A5BFF', interactive: true,   /* neel */
+    { id: 'dezerv', name: 'Dezerv', logo: 'logos/dezerv-white.svg', color: '#4A5BFF', interactive: true,   /* neel */
       line: 'One line about the Dezerv project.',
       preview: '', teaser: '',            /* the 10 s clip shown on the work row */
       hero: { title: 'Main film', length: '0:10', video: '' },
@@ -437,10 +527,9 @@ const SITE = {
       videos: [
         { title: 'Video title', length: '0:30', video: '', preview: '' },
         { title: 'Video title', length: '0:20', video: '', preview: '' },
-      ],
-      notes: { Brief: 'What the client needed.', Approach: 'How you tackled it.', Result: 'What it did.' } },
+      ], },
 
-    { id: 'olvy', name: 'Olvy', color: '#F28DB2',                /* gulabi */
+    { id: 'olvy', name: 'Olvy', logo: 'logos/olvy-white.svg', color: '#F28DB2',                /* gulabi */
       line: 'One line about what you made for Olvy.',
       preview: '', hero: { title: 'Main film', length: '1:00', video: '' },
       videos: [
@@ -448,8 +537,7 @@ const SITE = {
         { title: 'Video title', length: '0:15', video: '', preview: '', v: true },
         { title: 'Video title', length: '0:20', video: '', preview: '', v: true },
         { title: 'Video title', length: '0:18', video: '', preview: '', v: true },
-      ],
-      notes: null },
+      ], },
 
     { id: 'playground', name: 'Playground', color: '#E0218A', mix: true, playground: true,   /* moving gradient of all accents */
       line: 'AI experiments, concept films and things I make for fun.',
@@ -490,7 +578,7 @@ const pvTag = src => src ? `<video class="pv" data-src="${esc(src)}" muted loop 
 const media = (label, preview, v) => `<div class="media${v ? ' v' : ''}"><div class="ph"><span>${esc(label)}</span></div>${pvTag(preview)}</div>`;
 
 /* ---------- static text ---------- */
-$('#tagline').textContent = SITE.tagline;
+
 $('#reelTitle').textContent = $('#introTitle').textContent = SITE.showreel.title;
 $('#reelMeta').textContent = SITE.showreel.meta;
 $('#aboutTitle').textContent = SITE.aboutTitle;
@@ -513,12 +601,13 @@ $('#reel').addEventListener('click', () => openLB([{ ...SITE.showreel, label: 'S
 /* ---------- work rows ---------- */
 function rowsHTML(){
   return SITE.pages.map((p,i) => `
-    <a class="row rv${p.mix ? ' mix' : ''}" href="#${p.id}" style="--rc:${p.mix ? 'var(--mixc)' : p.color}" data-c="${accOf(p)}">
+    <a class="row rv${p.mix ? ' mix' : ''}${p.playground ? ' lightrow' : ''}" href="#${p.id}" style="--rc:${p.mix ? 'var(--mixc)' : p.color}" data-c="${accOf(p)}" aria-label="${esc(p.name)}">
+      ${p.playground ? '<span class="rowbg"><span class="pbg" data-par></span></span>' : ''}
       <span class="top"></span>
       <div class="head">
         <div>
           <div class="n mono"><i class="dia"></i>${pad(i+1)}${p.interactive ? '<span class="tag">Interactive</span>' : ''}${p.playground ? '<span class="tag">Experiments</span>' : ''}</div>
-          <h3 class="${p.mix ? 'mixtext' : 'split'}">${esc(p.name)}</h3>
+          ${p.logo ? `<h3><img class="rlogo fadein" src="${esc(p.logo)}" alt="${esc(p.name)}"></h3>` : `<h3 class="${p.mix ? 'mixtext' : 'split'}">${esc(p.name)}</h3>`}
         </div>
         <div class="side fadein">
           <p>${esc(p.line)}</p>
@@ -601,7 +690,6 @@ function clientHTML(p, i){
     h += `<div class="lab2 mono"><span>The work</span><span class="dim" style="margin-left:auto">${pad(p.videos.length)}</span></div>
     <div class="grid${vert ? ' vgrid' : ''}">${items.map((v,k) => `<button class="tile" data-k="${k}"><div class="meta mono"><span>${pad(k+1)}</span><span class="dim">${esc(v.length)}</span></div>${media(v.label, v.preview, v.v)}<div class="ttl">${esc(v.title)}</div></button>`).join('')}</div>`;
   }
-  if (p.notes) h += `<div class="notes">${Object.entries(p.notes).map(([k,v]) => `<div><span class="mono dim">${esc(k)}</span><p>${esc(v)}</p></div>`).join('')}</div>`;
   h += `<a class="next" href="#${next.id}" style="--nc:${next.mix ? 'var(--mixc)' : next.color}"><div><span class="mono dim">Next project →</span><b>${esc(next.name)}</b></div>${media(next.name, next.teaser || next.preview)}</a>`;
   return { html: h, items };
 }
@@ -664,6 +752,67 @@ addEventListener('keydown', e => { if (!lb.classList.contains('open')) return;
   s.addEventListener('touchstart', e => x0 = e.touches[0].clientX, { passive: true });
   s.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); x0 = null; }); })();
 
+/* ---------- ticker ---------- */
+(function(){ const set = '<div class="tk-set">' + SITE.brands.map(b => `<img src="${esc(b.logo)}" alt="${esc(b.name)}" loading="lazy">`).join('') + '</div>';
+  $('#tkTrack').innerHTML = set + set.replace(/alt="[^"]*"/g, 'alt="" aria-hidden="true"'); })();
+
+/* ---------- manifesto panel: expand in, hold, collapse upward ---------- */
+(function(){
+  const tg = $('#tg'), panel = $('#tgPanel'), tt = $('#tgText');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let revealed = false, busy = false;
+  const smooth = x => x * x * (3 - 2 * x);
+  function shuffle(times){
+    if (busy || !tt.classList.contains('done')) return; busy = true;
+    const slots = [...tt.querySelectorAll('.slot .mi')];
+    let n = 0;
+    const step = () => {
+      const words = slots.map(s => s.querySelector('.w'));
+      const first = words.map(w => w.getBoundingClientRect());
+      slots.forEach((s, k) => s.prepend(words[(k + 1) % words.length]));       // rotate places
+      words.forEach((w, j) => { const a = first[j], b = w.getBoundingClientRect();
+        w.animate([{ transform: `translate(${a.left - b.left}px, ${a.top - b.top}px)` }, { transform: 'none' }],
+                  { duration: 430, easing: 'cubic-bezier(.85,0,.15,1)' }); });
+      if (++n < times) setTimeout(step, 520); else setTimeout(() => busy = false, 460);
+    };
+    step();
+  }
+  function reveal(){ if (revealed) return; revealed = true; tt.classList.add('in');
+    setTimeout(() => { tt.classList.add('done'); if (!reduce) shuffle(3); }, 1500); }
+  function update(){
+    if (!document.body.classList.contains('home')) return;
+    const r = tg.getBoundingClientRect(), H = innerHeight;
+    if (reduce) { if (r.top < H * .5) reveal(); return; }
+    if (r.top > 0) {                                     // sliding up over the image, widening
+      const e = smooth(Math.max(0, Math.min(1, 1 - r.top / H)));
+      panel.style.clipPath = `inset(0 ${(1 - e) * 9}vw 0 ${(1 - e) * 9}vw round ${(1 - e) * 28}px)`;
+      tt.style.transform = '';
+      if (r.top < H * .32) reveal();
+    } else {                                             // full screen, then collapse upward
+      const p = Math.min(1, -r.top / Math.max(1, r.height - H));
+      if (p < .6) { panel.style.clipPath = 'inset(0 0 0 0)'; tt.style.transform = ''; }
+      else { const e = smooth((p - .6) / .4);
+        panel.style.clipPath = `inset(0 0 ${e * 100}% 0 round 0 0 ${e * 28}px ${e * 28}px)`;
+        tt.style.transform = `translateY(${-e * 22}vh)`; }
+      reveal();
+    }
+  }
+  addEventListener('scroll', update, { passive: true }); addEventListener('resize', update); window.__tgUpdate = update;
+  /* hover: dots go diamond-colour + words swap places */
+  const hotOn = () => { tt.classList.add('hot'); shuffle(3); }, hotOff = () => tt.classList.remove('hot');
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) { tt.addEventListener('mouseenter', hotOn); tt.addEventListener('mouseleave', hotOff); }
+  else tt.addEventListener('click', () => { hotOn(); setTimeout(hotOff, 2600); });
+  update();
+})();
+
+/* ---------- parallax backgrounds ---------- */
+(function(){ if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; let tick = false;
+  const run = () => { tick = false; document.querySelectorAll('[data-par]').forEach(el => {
+      const host = el.parentElement, r = host.getBoundingClientRect(); if (r.bottom < -200 || r.top > innerHeight + 200) return;
+      el.style.transform = `translate3d(0, ${(-r.top * 0.12).toFixed(1)}px, 0)`; }); };
+  addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(run); } }, { passive: true });
+  addEventListener('hashchange', () => setTimeout(run, 50)); run(); })();
+
 /* ---------- first-time text animation ---------- */
 const tio = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; const el = e.target;
   el.classList.add('shown'); el.classList.remove('pending'); tio.unobserve(el); }), { threshold: .15, rootMargin: '0px 0px -6% 0px' });
@@ -696,6 +845,7 @@ function route(keepScroll){
   document.body.classList.toggle('home', view === 'home');
   const bv = $('#bgvid'); if (bv) { if (view === 'home') bv.play().catch(()=>{}); else bv.pause(); }
   if (view === 'client') renderClient(SITE.pages[page], page); else setAcc(DEFAULT_ACC);
+  if (view === 'home' && window.__tgUpdate) setTimeout(window.__tgUpdate, 30);
   if (!keepScroll) window.scrollTo(0, 0);
 }
 addEventListener('hashchange', () => route());
