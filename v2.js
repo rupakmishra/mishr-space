@@ -44,7 +44,7 @@ const place=()=>{if(mob()){mlay();return}if(!DATA.G)return;const R=document.docu
 /* phones: two-column grid. Each film, then its own loops below it, loops alternating columns and staggered */
 const mlay=()=>{vt.classList.add('mm');const W=vt.clientWidth,g=14,cw=(W-g)/2,big=ID==='dezerv',set=(e,l,t,w,h)=>{e.style.setProperty('left',l+'px','important');e.style.setProperty('top',t+'px','important');e.style.setProperty('width',w+'px','important');if(h!=null)e.style.setProperty('height',h+'px','important')};
   const tiles=[...vt.querySelectorAll(':scope>.vtile')];const grp=e=>e.dataset.b!=null&&e.dataset.b!==''?+e.dataset.b:0;
-  const order=tiles.map((e,i)=>({e,i,b:grp(e),m:e.classList.contains('main')||e.classList.contains('clr')})).sort((a,b)=>a.b-b.b||(b.m-a.m)||a.i-b.i);
+  const order=tiles.map((e,i)=>({e,i,b:grp(e),m:e.classList.contains('main')||e.classList.contains('clr')})).sort(ID==='runable'||ID==='olvy'?((a,b)=>(b.m-a.m)||a.b-b.b||a.i-b.i):((a,b)=>a.b-b.b||(b.m-a.m)||a.i-b.i));
   let y=0,col=0,prev=null;const colY=[0,0];
   order.forEach((o,k)=>{const e=o.e,d=DATA.T[o.i],ar=+d.ar||1;
     if(o.m){let w=W,x=0,a2=ar;if(e.classList.contains('clr')){w=Math.min(W*.62,(innerHeight-280)*.53);x=(W-w)/2;a2=9/17.5}
@@ -52,10 +52,11 @@ const mlay=()=>{vt.classList.add('mm');const W=vt.clientWidth,g=14,cw=(W-g)/2,bi
       const cap=vt.querySelector(`:scope>.vcap[data-i="${o.i}"]`);if(cap){set(cap,x,bot+12,w,null);bot+=12+cap.offsetHeight}
       const q=e.querySelector('.cv-q');if(q){bot+=20+q.offsetHeight;if(!q._ro){q._h=q.offsetHeight;q._ro=new ResizeObserver(()=>{if(Math.abs(q.offsetHeight-q._h)>2){q._h=q.offsetHeight;mob()&&mlay()}});q._ro.observe(q)}}
       colY[0]=colY[1]=bot+28;col=0;prev=null;return}
-    let w=big?W*.7:cw;if(!big&&ar>2.2)w=W*.72;const h=w/ar,x=col===0?0:W-w;
-    let top=colY[col];if(prev){top=big?Math.max(top,prev.t+prev.h+22):Math.max(top,prev.t+prev.h*.5+10)}
+    const rnd=n=>{const v=Math.sin((o.i+1)*12.9898+n*78.233)*43758.5453;return v-Math.floor(v)};const pgd=ID==='play';
+    let w=big?W*[.52,.6,.68,.76,.84][Math.floor(rnd(1)*5)]:cw;if(!big&&ar>2.2)w=W*.72;if(big&&ar>2.2)w=Math.max(w,W*.8);const h=w/ar,x=col===0?0:W-w;
+    let top=colY[col];if(prev){top=big?Math.max(top,prev.t+prev.h+26):pgd?Math.max(top,prev.t+prev.h*.6+28):Math.max(top,prev.t+prev.h*.5+10)}
     if(w>cw+1)top=Math.max(top,colY[0],colY[1]);
-    set(e,x,top,w,h);prev={t:top,h};colY[col]=top+h+30;if(w>cw+1)colY[0]=colY[1]=Math.max(colY[col],top+h+30);col=1-col});
+    const gp=pgd?60:30;set(e,x,top,w,h);prev={t:top,h};colY[col]=top+h+gp;if(w>cw+1)colY[0]=colY[1]=Math.max(colY[col],top+h+gp);col=1-col});
   vt.style.setProperty('height',Math.max(colY[0],colY[1])+'px','important');$$('.vtile,.vcap').forEach(el=>el._t=undefined)};
 const unit=()=>{const R=document.documentElement,r=vg.getBoundingClientRect();R.style.setProperty('--u',(R.clientWidth/1440)+'px');R.style.setProperty('--m0',r.left+'px');R.style.setProperty('--hc',(r.width/12)+'px');place()};unit();addEventListener('resize',unit);document.fonts&&document.fonts.ready.then(unit);addEventListener('load',unit);setTimeout(unit,1200);
 /* film tiles open the full-screen player */
