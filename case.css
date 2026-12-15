@@ -300,7 +300,7 @@ body.intro .nav .row>*{transform:translateY(-100%);opacity:0}body.intro .nav{bac
 .about .facts{position:relative;isolation:isolate;background:#FCFCFC;justify-content:flex-start;padding:22px 20px;color:#0B0B0A;min-height:clamp(420px,62vh,720px);overflow:hidden}
 .about .facts>span{position:relative;z-index:1}.about .facts span span{color:#6B6964!important}
 .about .facts{overflow:hidden;position:relative}
-.abph{position:absolute;right:0;transform:translateX(13%);bottom:0;height:76%;width:auto;max-width:100%;object-fit:contain;object-position:100% 100%;z-index:0;filter:grayscale(1);-webkit-mask-image:linear-gradient(to right,transparent,#000 14%),linear-gradient(to bottom,transparent,#000 10%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 14%),linear-gradient(to bottom,transparent,#000 10%);mask-composite:intersect}
+.abph{position:absolute;right:0;transform:translateX(4%);bottom:0;height:76%;width:auto;max-width:100%;object-fit:contain;object-position:100% 100%;z-index:0;filter:grayscale(1);-webkit-mask-image:linear-gradient(to right,transparent,#000 14%),linear-gradient(to bottom,transparent,#000 10%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 14%),linear-gradient(to bottom,transparent,#000 10%);mask-composite:intersect}
 
 
 .contact{position:relative;height:100svh;min-height:560px;overflow:hidden;background:var(--ink)}
