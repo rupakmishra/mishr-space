@@ -1,0 +1,105 @@
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const mob=()=>innerWidth<=760;
+const works=[
+ {id:'runable',name:'RUNABLE',thumb:'a/rn-cover.jpg',dark:1,line:'Launch films',items:[['a/rn1.jpg','Launch campaign','https://youtu.be/laEaTYBk7XI'],['a/rn2.jpg','Product Showcase','https://youtu.be/75vT-OvesjQ'],['a/rn3.jpg','Feature Showcase','https://youtu.be/rSkGXQFSjZI'],['a/rn4.jpg','AD Film','https://youtu.be/YmbhHJ4LnO4']]},
+ {id:'dezerv',name:'DEZERV',thumb:'a/dz-cover.jpg',pos:'50% 45%',line:'Product in motion',items:[['a/dz1.jpg','2025 Wealth Recap','v/dezerv-wealth-recap.mp4'],['a/rock.jpg','Cards'],['a/age.jpg','Interactive — Lottie goes here'],['a/triptych.jpg','9:16 × 3']]},
+ {id:'olvy',name:'OLVY',thumb:'a/ol-cover.jpg',dark:1,pos:'50% 35%',line:'Product Films',items:[['','Product launch'],['','Launch film'],['','Event announcement'],['','Feature launch']]},
+ {id:'play',name:'PLAYGROUND',thumb:'gl',dark:1,line:'AI experiments · concept films · loops',play:true,items:[['','Loop'],['','Loop'],['','Concept film'],['','Type test'],['','Loop'],['','AI experiment']]}];
+const feats=[];
+const PLAY=`<span class="tpl" aria-hidden="true"><span class="prl"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></span></span>`;
+const TH=src=>src?`<img class="im" src="${src}" alt="">`:`<div class="ph"><span class="mono">Thumbnail</span></div>`;
+const meshGL=(cv,cols,base)=>{
+  const gl=cv.getContext('webgl',{antialias:false,premultipliedAlpha:false});if(!gl)return null;
+  const vs='attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+  const fs=`precision highp float;uniform vec2 R;uniform float T;uniform vec2 Mo;uniform float Hv;uniform vec3 C[6];
+  vec3 hr(vec3 c,float a){const vec3 k=vec3(.57735);float ca=cos(a);return c*ca+cross(k,c)*sin(a)+k*dot(k,c)*(1.-ca);}
+  vec2 pt(int i,float t){float f=float(i);vec2 b=vec2(fract(.17+f*.29)*1.1-.05,fract(.61+f*.47)*1.1-.05);return b+.09*vec2(sin(t*(.21+f*.04)+f*1.7),cos(t*(.17+f*.05)+f*2.3));}
+  void main(){vec2 uv=gl_FragCoord.xy/R;uv.y=1.-uv.y;float ar=R.x/R.y;
+    vec2 q=uv;q+=.035*vec2(sin(q.y*4.+T*.35),cos(q.x*3.5+T*.3));
+    vec2 d=(q-Mo)*vec2(ar,1.);float md=length(d);float lens=Hv*.12*exp(-md*md*7.);q-=normalize(d+1e-4)*lens/vec2(ar,1.);
+    q+=Hv*.05*vec2(sin(md*18.-T*3.),cos(md*18.-T*3.))*exp(-md*4.);
+    vec3 acc=vec3(0.);float ws=0.;
+    for(int i=0;i<6;i++){vec2 c=pt(i,T);c+=(Mo-c)*.18*Hv*exp(-length((Mo-c)*vec2(ar,1.))*2.5);vec2 e=(q-c)*vec2(ar,1.);float w=1./pow(dot(e,e)+.02,1.6);acc+=C[i]*w;ws+=w;}
+    vec3 col=hr(acc/ws,.22*sin(T*.07)+.1*sin(T*.031+1.3));col+=(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/255.;
+    gl_FragColor=vec4(col,1.);}`;
+  const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null};
+  const v=sh(gl.VERTEX_SHADER,vs),f=sh(gl.FRAGMENT_SHADER,fs);if(!v||!f)return null;
+  const pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return null;gl.useProgram(pr);
+  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  const loc=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  const U=n=>gl.getUniformLocation(pr,n);const uR=U('R'),uT=U('T'),uM=U('Mo'),uH=U('Hv');
+  gl.uniform3fv(U('C[0]'),new Float32Array(cols.flatMap(h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255))));
+  const host=cv.parentElement;let mx=.5,my=.5,tx=.5,ty=.5,hv=0,th=0,vis=false,t0=performance.now();
+  const size=()=>{const dpr=Math.min(devicePixelRatio||1,1.5);cv.width=Math.max(2,host.clientWidth*dpr|0);cv.height=Math.max(2,host.clientHeight*dpr|0);gl.viewport(0,0,cv.width,cv.height)};
+  size();addEventListener('resize',size);
+  const mv=e=>{const r=host.getBoundingClientRect();const pt=e.touches?e.touches[0]:e;tx=(pt.clientX-r.left)/r.width;ty=(pt.clientY-r.top)/r.height;th=1};
+  host.addEventListener('pointermove',mv);host.addEventListener('touchmove',mv,{passive:true});host.addEventListener('pointerleave',()=>th=0);
+  new IntersectionObserver(([e])=>{vis=e.isIntersecting;if(vis)loop()}).observe(host);
+  const loop=()=>{if(!vis)return;mx+=(tx-mx)*.08;my+=(ty-my)*.08;hv+=(th-hv)*.05;const t=RM?0:(performance.now()-t0)/1000;
+    gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,t);gl.uniform2f(uM,mx,my);gl.uniform1f(uH,hv);gl.drawArrays(gl.TRIANGLES,0,3);if(!RM)requestAnimationFrame(loop)};
+  host.style.background=base;return true};
+const id=document.body.dataset.id,w=works.find(x=>x.id===id),k=works.indexOf(w),nx=works[(k+1)%works.length];
+const cap=t=>t.charAt(0)+t.slice(1).toLowerCase();
+document.title=`${cap(w.name)} — mishr`;
+const ch=$('#ch');ch.classList.toggle('lt',!w.dark);
+ch.insertAdjacentHTML('afterbegin',w.thumb==='gl'?'<canvas id="glC" aria-hidden="true"></canvas>':`<img src="${w.thumb}" alt="" style="object-position:${w.pos||'50% 12%'}">`);
+if(w.thumb==='gl'&&!meshGL($('#glC'),['#45D6FB','#2F6BFA','#BCAEFA','#E88FE6','#E07A9A','#1C2E9E'],'#7FA0FA'))$('#glC').outerHTML='<div class="im grad"></div>';
+$('#chn').textContent=w.name;
+$('#nav').className='nav '+(w.dark?'dark':'lt');
+$('#wg').innerHTML=w.items.map((it,i)=>{const u=it[2],inner=`<span class="tli2">${TH(it[0])}</span>${u?PLAY:''}`;
+  const t=u?`<a class="tl2" href="${u}" data-film="${u}" data-row="${w.id}" data-idx="${i}" aria-label="Play ${it[1]}">${inner}</a>`:`<div class="tl2"${it[0]?` data-img="${it[0]}" tabindex="0" role="button"`:''}>${inner}</div>`;
+  return `<div class="cl" style="--i:${i}">${t}<div class="cp"><b>${it[1]}</b><span class="mono">${w.name}</span></div></div>`}).join('');
+$('#nxt').href=nx.id+'.html';$('#nxt').textContent=`Next — ${cap(nx.name)} →`;
+const settle=()=>{document.body.classList.add('in');setTimeout(()=>$('#csw').classList.add('open'),RM?0:650)};
+requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(settle,RM?0:120)));
+addEventListener('pageshow',e=>{if(e.persisted){document.body.classList.add('in');$('#csw').classList.add('open')}});
+const mark=v=>{try{sessionStorage.setItem('mishr-back',JSON.stringify({id:v}))}catch(_){}};
+$$('[data-back]').forEach(a=>a.addEventListener('click',()=>mark(a.dataset.back==='top'?'reel':a.dataset.back)));
+$$('.chb,#allw').forEach(a=>a.addEventListener('click',()=>mark(id)));
+$('#menuBtn').onclick=()=>$('#ov').classList.add('open');$('#ovX').onclick=()=>$('#ov').classList.remove('open');
+const tick=()=>{$('#clock').textContent=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Kolkata'}).format(new Date())};tick();setInterval(tick,10000);
+$$('.nav .row>*').forEach((e,i)=>e.style.setProperty('--i',i));
+
+const lb=$('#lb'),lbIn=$('#lbIn');
+const ytId=u=>(u.match(/(?:youtu\.be\/|v=|embed\/)([\w-]{11})/)||[])[1];
+let curYT='';
+let LB={from:null,list:null,i:0},lbT=0;
+const rc=el=>{const r=el.getBoundingClientRect();return `inset(${Math.max(0,r.top)}px ${Math.max(0,innerWidth-r.right)}px ${Math.max(0,innerHeight-r.bottom)}px ${Math.max(0,r.left)}px)`};
+const grow=el=>{clearTimeout(lbT);lb.style.transition='none';lb.style.clipPath=el&&!RM?rc(el):'inset(0)';lb.classList.add('open');void lb.offsetWidth;lb.style.transition=`clip-path ${RM?0:.72}s cubic-bezier(.7,0,.2,1)`;lb.style.clipPath='inset(0)';$('#lbX').focus({preventScroll:true})};
+const load=u=>{curYT='';if(/\.mp4$/i.test(u)){lbIn.innerHTML=`<video src="${u}" controls playsinline preload="auto"></video>`;const v=lbIn.querySelector('video');setTimeout(()=>{v.play().catch(()=>{})},RM?0:700);return}
+  const id=ytId(u);if(!id)return;curYT=u;lbIn.innerHTML='';setTimeout(()=>{if(curYT===u)lbIn.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen title="Film"></iframe>`},RM?0:700)};
+const meta=()=>{const L=LB.list;lb.classList.toggle('list',!!L);if(!L)return;const it=L.items[LB.i];$('#lbC').textContent=L.name;$('#lbT').textContent=it.t;$('#lbN').textContent=`${LB.i+1} / ${L.items.length}`};
+const open=(src,vid,el)=>{LB={from:el||null,list:null,i:0};meta();if(vid)load(vid);else{curYT='';lbIn.innerHTML=`<img src="${src}" alt="">`}grow(el)};
+const playFilm=(u,el)=>{const rid=el&&el.dataset.row;let list=null,i=0;
+  if(el&&el.dataset.feat!==undefined){const its=feats.map((f,k)=>({t:f.t,u:f.u,k,sel:`.ft[data-feat="${k}"]`})).filter(x=>x.u);list={name:'Featured',items:its};i=its.findIndex(x=>x.k===+el.dataset.feat)}
+  if(rid){const w=works.find(x=>x.id===rid);const its=w.items.map((it,k)=>({t:it[1],u:it[2],k})).filter(x=>x.u);list={name:w.name.charAt(0)+w.name.slice(1).toLowerCase(),items:its,row:rid};i=its.findIndex(x=>x.k===+el.dataset.idx)}
+  LB={from:el||null,list,i:Math.max(0,i)};meta();load(u);grow(el)};
+const step=d=>{const L=LB.list;if(!L)return;LB.i=(LB.i+d+L.items.length)%L.items.length;const it=L.items[LB.i];LB.from=$(it.sel||`#${L.row} [data-idx="${it.k}"]`);meta();load(it.u)};
+$('#lbP').onclick=()=>step(-1);$('#lbNx').onclick=()=>step(1);
+const ytFallback=()=>{if(curYT&&lb.classList.contains('open'))lbIn.innerHTML=`<div class="lbf mono"><span>This preview can’t embed YouTube — it will play here on mishr.space.</span><a href="${curYT}" target="_blank" rel="noopener">Watch on YouTube ↗</a></div>`};
+document.addEventListener('securitypolicyviolation',e=>{if(/youtube/.test(e.blockedURI||''))ytFallback()});
+document.addEventListener('click',e=>{let a=e.target.closest('[data-film]');if(!a)return;e.preventDefault();if(a.classList.contains('fgo'))a=a.closest('.frow').querySelector('.ft');playFilm(a.dataset.film,a)});
+const close=()=>{if(!lb.classList.contains('open'))return;curYT='';const v=lbIn.querySelector('video');if(v)v.pause();const el=LB.from,r=el&&el.getBoundingClientRect();const vis=r&&r.bottom>0&&r.top<innerHeight&&!RM;lb.style.transition=`clip-path ${vis?.6:.3}s cubic-bezier(.7,0,.2,1)${vis?'':', opacity .3s'}`;if(vis)lb.style.clipPath=rc(el);else lb.style.opacity='0';lbT=setTimeout(()=>{lb.classList.remove('open','list');lbIn.innerHTML='';lb.style.opacity=''},vis?620:320)};
+$('#lbX').onclick=close;lb.onclick=e=>{if(e.target===lb)close()};
+let sx=0,sy=0;lb.addEventListener('touchstart',e=>{const t=e.touches[0];sx=t.clientX;sy=t.clientY},{passive:true});lb.addEventListener('touchend',e=>{if(!lb.classList.contains('list'))return;const t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1);else if(dy>90&&Math.abs(dy)>Math.abs(dx)*1.5&&!e.target.closest('video'))close()},{passive:true});
+addEventListener('keydown',e=>{if(e.key==='Escape'){close();($('#ov')&&$('#ov').classList.remove('open'))}if(lb.classList.contains('list')&&lb.classList.contains('open')){if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}});
+
+
+const act=(el,fn)=>{el.addEventListener('click',fn);el.addEventListener('keydown',e=>{if(e.key==='Enter')fn()})};
+$$('.tl2[data-img]').forEach(c=>act(c,()=>open(c.dataset.img,null,c)));
+/* ---- touch: auto hover ---- */
+(()=>{if(!matchMedia('(hover:none)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  // mirror every :hover style as .hv so touch screens can show it
+  const dup=list=>{for(let i=list.cssRules.length-1;i>=0;i--){const r=list.cssRules[i];
+    if(r.cssRules&&!r.selectorText){try{dup(r)}catch(_){};continue}
+    if(r.selectorText&&r.selectorText.includes(':hover')){const sel=r.selectorText.split(',').filter(x=>x.includes(':hover')).map(x=>x.replace(/:hover/g,'.hv')).join(',');try{list.insertRule(`${sel}{${r.style.cssText}}`,list.cssRules.length)}catch(_){}}}};
+  [...document.styleSheets].forEach(sh=>{try{dup(sh)}catch(_){}});
+  const SEL='.frow,.fti,.wk .wh,.open .mline,.stc,.abl,.stamp2,.mlt,.mdk,.awr,.tl2,.sf,.film,.tl.v';
+  const vis=new Set(),io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target)),{threshold:.6});
+  const watch=()=>document.querySelectorAll(SEL).forEach(el=>{if(!el.dataset.ah){el.dataset.ah=1;io.observe(el)}});watch();setTimeout(watch,2500);
+  const on=(el,v)=>{el.classList.toggle('hv',v);if(el.classList.contains('frow'))el.classList.toggle('hov',v);el.dispatchEvent(new PointerEvent(v?'pointerenter':'pointerleave',{pointerType:'touch'}))};
+  setInterval(()=>{if(document.hidden||document.querySelector('.lb.open,.ov.open'))return;
+    [...vis].sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top||a.getBoundingClientRect().left-b.getBoundingClientRect().left)
+      .forEach((el,i)=>setTimeout(()=>{on(el,true);setTimeout(()=>on(el,false),1500)},i*160))},3000)})();
