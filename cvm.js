@@ -17,7 +17,7 @@ const CVM={
 const box=document.getElementById('cvm');if(!box||!window.lottie)return;
 const answers={q1:null,q2:null,q3:null};window.CVM_ANSWERS=answers;
 box.innerHTML=`<div class="cv-stage"><div class="cv-stack"></div></div><div class="cv-q"><div class="cv-top"><button class="cv-back" aria-label="Back">←</button><span class="cv-step"></span></div>
-  <div class="cv-body"></div><button class="cv-cta"></button></div>`;
+  <div class="cv-body"></div><button class="cv-cta"></button><p class="cv-note">Questions and options are illustrative, for demo only.</p></div>`;
 const stack=box.querySelector('.cv-stack'),qa=box.querySelector('.cv-q'),body=box.querySelector('.cv-body'),cta=box.querySelector('.cv-cta'),back=box.querySelector('.cv-back'),stepEl=box.querySelector('.cv-step');
 const pre=fetch(CVM.file).then(r=>r.json());
 let a=null,step=0,busy=false,phase='q',animDone=false,apiRes=null,run=0;
