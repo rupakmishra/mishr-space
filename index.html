@@ -390,7 +390,7 @@ body.intro .nav .row>*{transform:translateY(-100%);opacity:0}body.intro .nav{bac
 @media(max-width:760px){.cgd{grid-template-rows:64px 64px 1fr 56px}.cgd .em{grid-column:span 2!important}}
 </style>
 <section class="contact" id="contact" data-tone="dark" data-k="about">
-  <canvas class="glc" id="glFoot" aria-hidden="true" style="display:none"></canvas><div id="gblobs" style="display:none"></div><video class="ftv" src="v/foot.mp4" poster="a/foot.jpg" muted loop playsinline autoplay preload="metadata" aria-hidden="true"></video>
+  <canvas class="glc" id="glFoot" aria-hidden="true" style="display:none"></canvas><div id="gblobs" style="display:none"></div><video class="ftv" data-src="v/foot.mp4" poster="a/foot.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>
   <div class="cgd">
     <span class="csp" aria-hidden="true"></span><button class="mono em" id="copy" style="grid-column:span 3">hello@mishr.space &#160;⧉</button>
     <a class="mono" href="https://www.youtube.com/@mishrspace" target="_blank" rel="noopener" style="text-decoration:none">YouTube ↗</a><span></span>
@@ -553,7 +553,7 @@ html.rvfs #rv{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;obje
  #play .wnr{font-size:9.2vw}.wr:not(#play) .wnr{font-size:8vw}#play .nmc{padding-right:48px}
  .tkb{margin:40px var(--m);padding:14px 0}.tt img{height:18px!important}.tt{gap:44px}
  .about .facts{min-height:0!important;padding:28px 20px 0!important;gap:18px}
- .about .facts .abph{position:relative!important;display:block;right:auto;bottom:auto;transform:none!important;height:auto!important;width:78%;max-width:340px;order:9;margin:36px -16px 0 auto;-webkit-mask-image:linear-gradient(to right,transparent,#000 12%);mask-image:linear-gradient(to right,transparent,#000 12%)}
+ .about .facts .abph{position:relative!important;display:block;right:auto;bottom:auto;transform:none!important;height:auto!important;width:100%;max-width:440px;order:9;margin:8px -20px 0 auto;-webkit-mask-image:linear-gradient(to right,transparent,#000 12%);mask-image:linear-gradient(to right,transparent,#000 12%)}
 }
 
 .mside:has(video){overflow:hidden}.mside video.im{transform:scale(1.28);transform-origin:50% 50%}
@@ -988,6 +988,9 @@ addEventListener('resize',frame);frame();
   const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target)),{threshold:.35});
   const scan=()=>document.querySelectorAll(SEL).forEach(el=>{if(!el.__ah){el.__ah=1;io.observe(el)}});scan();setTimeout(scan,1500);setTimeout(scan,4000);
   setInterval(()=>{if(document.hidden)return;let k=0;vis.forEach(el=>{if(el.matches(':hover'))return;const d=k++*110;setTimeout(()=>{el.classList.add('ah');setTimeout(()=>el.classList.remove('ah'),1400)},d)})},3000)})();
+
+/* footer loop: fetch the full-quality clip only when the footer comes near */
+(()=>{const v=document.querySelector('.ftv');if(!v)return;const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){if(!v.src){v.src=v.dataset.src;v.preload='auto'}v.play().catch(()=>{})}else if(v.src)v.pause()})},{rootMargin:'900px 0px'});io.observe(v)})();
 </script>
 </body>
 </html>
