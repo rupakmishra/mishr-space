@@ -471,6 +471,8 @@ html.rvfs #rv{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;obje
  .about .facts .abph{position:relative!important;display:block;right:auto;bottom:auto;transform:none!important;height:auto!important;width:78%;max-width:340px;order:9;margin:36px -16px 0 auto;-webkit-mask-image:linear-gradient(to right,transparent,#000 12%);mask-image:linear-gradient(to right,transparent,#000 12%)}
 }
 
+.mside:has(video){overflow:hidden}.mside video.im{transform:scale(1.28);transform-origin:50% 50%}
+
 .case{background:var(--bone);color:var(--ink)}
 .ch{position:relative;height:100svh;overflow:hidden;background:#0B0B0A;clip-path:inset(0 0 0 0);transition:height .95s cubic-bezier(.7,0,.2,1),clip-path .95s cubic-bezier(.7,0,.2,1)}
 .case.in .ch{height:min(74svh,60vw);clip-path:inset(0 var(--m) 0 var(--m))}
