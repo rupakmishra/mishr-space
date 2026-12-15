@@ -161,9 +161,16 @@ const stopTile=()=>{if(!TILE)return;const {el,host,P}=TILE;TILE=null;try{if(docu
 const FS_OK=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
 const playTile=(u,el)=>{if(TILE&&TILE.el===el)return;stopTile();if(PL&&!PL.isInl){}
   if(getComputedStyle(el).position==='static')el.style.position='relative';
+  const ti0=tileImg(el),cs0=ti0?(({transform,filter,objectPosition})=>({transform,filter,objectPosition}))(getComputedStyle(ti0)):null;
   const host=document.createElement('div');host.className='mpl int';el.appendChild(host);el.classList.add('playing');
   host.addEventListener('click',e=>e.preventDefault(),true);host.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()});
   LB={from:el,list:null,i:0};load(u,host);const P=PL;if(!P)return;P.el.classList.add('inl');TILE={el,host,P};
+  (()=>{const ti=ti0,ci=P.el.querySelector('.cov img');if(!ti||!ci||!cs0)return;const cs=cs0;ci.src=ti.currentSrc||ti.src;ci.onerror=null;
+    const W=host.clientWidth,H=host.clientHeight,nw=ti.naturalWidth||W,nh=ti.naturalHeight||H;const k=Math.max(W/nw,H/nh)/Math.min(W/nw,H/nh);
+    const tm=cs.transform&&cs.transform!=='none'?cs.transform+' ':'';
+    Object.assign(ci.style,{objectFit:'contain',objectPosition:'50% 50%',transformOrigin:cs.objectPosition||'50% 50%',transition:'none',transform:`${tm}scale(${k})`,filter:cs.filter&&cs.filter!=='none'?cs.filter:'none'});
+    P.el.classList.add('ho');void ci.offsetWidth;
+    requestAnimationFrame(()=>{ci.style.transition='transform .65s cubic-bezier(.65,0,.35,1),filter .45s linear';ci.style.transform='scale(1)';ci.style.filter='none';setTimeout(()=>P.el.classList.remove('ho'),650)})})();
   const fb=P.el.querySelector('.rot');fb.setAttribute('aria-label','Full screen');fb.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
   if(!FS_OK)fb.style.display='none';
   fb.onclick=e=>{e.stopPropagation();e.preventDefault();const d=document;if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{const r=host.requestFullscreen||host.webkitRequestFullscreen;r&&r.call(host)}};

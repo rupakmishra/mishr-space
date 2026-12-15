@@ -493,7 +493,7 @@ html.plfs,html.plfs body{overflow:hidden}
 .inln{position:absolute;inset:0;z-index:30;background:#000;cursor:auto}
 .inln iframe,.inln video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000;object-fit:contain}
 .playing .prl,.playing .vring,.playing .ov{opacity:0!important}
-.playing img,.playing video,.inln video{filter:none!important;transform:none!important}
+.playing img:not(.cov img),.playing video:not(.mpl video),.inln video{filter:none!important;transform:none!important}
 .playing::after,.playing .tpl,.playing .vpl{opacity:0!important}
 .playing{cursor:auto}
 
@@ -505,6 +505,12 @@ html.plfs,html.plfs body{overflow:hidden}
 .pl.inl .pbar{bottom:10px}
 .pl.inl::after{height:90px}
 @media(hover:none){.pl.on.idle .pbar{opacity:1}.pl.on.idle::after{opacity:1}}
+
+.pl.ho .pbar,.pl.ho .spin,.pl.ho .big,.pl.ho::after{opacity:0!important;transition:none!important}
+.pl.inl .cov::after{background:transparent}
+.mpl.int{animation:none}
+.playing .prl,.playing .vring,.playing .ov,.playing::after,.playing .tpl,.playing .vpl{transition:opacity .3s linear}
+.pl .pbar{transition:opacity .35s linear}
 </style>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Film viewer"><div class="lbm"><div><span class="mono" id="lbC"></span><b id="lbT"></b></div><div class="ctl mono"><button id="lbP">← Prev</button><span id="lbN"></span><button id="lbNx">Next →</button></div></div><button class="x mono" id="lbX">Close ✕</button><div id="lbIn" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center"></div></div>
 <div class="toast mono" id="toast">Copied</div>
@@ -717,9 +723,16 @@ const stopTile=()=>{if(!TILE)return;const {el,host,P}=TILE;TILE=null;try{if(docu
 const FS_OK=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
 const playTile=(u,el)=>{if(TILE&&TILE.el===el)return;stopTile();if(PL&&!PL.isInl){}
   if(getComputedStyle(el).position==='static')el.style.position='relative';
+  const ti0=tileImg(el),cs0=ti0?(({transform,filter,objectPosition})=>({transform,filter,objectPosition}))(getComputedStyle(ti0)):null;
   const host=document.createElement('div');host.className='mpl int';el.appendChild(host);el.classList.add('playing');
   host.addEventListener('click',e=>e.preventDefault(),true);host.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()});
   LB={from:el,list:null,i:0};load(u,host);const P=PL;if(!P)return;P.el.classList.add('inl');TILE={el,host,P};
+  (()=>{const ti=ti0,ci=P.el.querySelector('.cov img');if(!ti||!ci||!cs0)return;const cs=cs0;ci.src=ti.currentSrc||ti.src;ci.onerror=null;
+    const W=host.clientWidth,H=host.clientHeight,nw=ti.naturalWidth||W,nh=ti.naturalHeight||H;const k=Math.max(W/nw,H/nh)/Math.min(W/nw,H/nh);
+    const tm=cs.transform&&cs.transform!=='none'?cs.transform+' ':'';
+    Object.assign(ci.style,{objectFit:'contain',objectPosition:'50% 50%',transformOrigin:cs.objectPosition||'50% 50%',transition:'none',transform:`${tm}scale(${k})`,filter:cs.filter&&cs.filter!=='none'?cs.filter:'none'});
+    P.el.classList.add('ho');void ci.offsetWidth;
+    requestAnimationFrame(()=>{ci.style.transition='transform .65s cubic-bezier(.65,0,.35,1),filter .45s linear';ci.style.transform='scale(1)';ci.style.filter='none';setTimeout(()=>P.el.classList.remove('ho'),650)})})();
   const fb=P.el.querySelector('.rot');fb.setAttribute('aria-label','Full screen');fb.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
   if(!FS_OK)fb.style.display='none';
   fb.onclick=e=>{e.stopPropagation();e.preventDefault();const d=document;if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{const r=host.requestFullscreen||host.webkitRequestFullscreen;r&&r.call(host)}};

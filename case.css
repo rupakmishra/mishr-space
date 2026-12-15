@@ -409,7 +409,7 @@ html.plfs,html.plfs body{overflow:hidden}
 .inln{position:absolute;inset:0;z-index:30;background:#000;cursor:auto}
 .inln iframe,.inln video{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;background:#000;object-fit:contain}
 .playing .prl,.playing .vring,.playing .ov{opacity:0!important}
-.playing img,.playing video,.inln video{filter:none!important;transform:none!important}
+.playing img:not(.cov img),.playing video:not(.mpl video),.inln video{filter:none!important;transform:none!important}
 .playing::after,.playing .tpl,.playing .vpl{opacity:0!important}
 .playing{cursor:auto}
 
@@ -421,6 +421,12 @@ html.plfs,html.plfs body{overflow:hidden}
 .pl.inl .pbar{bottom:10px}
 .pl.inl::after{height:90px}
 @media(hover:none){.pl.on.idle .pbar{opacity:1}.pl.on.idle::after{opacity:1}}
+
+.pl.ho .pbar,.pl.ho .spin,.pl.ho .big,.pl.ho::after{opacity:0!important;transition:none!important}
+.pl.inl .cov::after{background:transparent}
+.mpl.int{animation:none}
+.playing .prl,.playing .vring,.playing .ov,.playing::after,.playing .tpl,.playing .vpl{transition:opacity .3s linear}
+.pl .pbar{transition:opacity .35s linear}
 
 .case{background:var(--bone);color:var(--ink)}
 .ch{position:relative;height:100svh;overflow:hidden;background:#0B0B0A;clip-path:inset(0 0 0 0);transition:height .95s cubic-bezier(.7,0,.2,1),clip-path .95s cubic-bezier(.7,0,.2,1)}
