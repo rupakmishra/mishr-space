@@ -431,6 +431,10 @@ html.plfs,html.plfs body{overflow:hidden}
 .pl,.mpl,.pl .pf{overflow:clip!important}
 .playing{overflow:clip!important}
 
+.mpl.int:fullscreen,.mpl.int:fullscreen *{cursor:default!important}
+.mpl.int:fullscreen .pbar button,.mpl.int:fullscreen .pbar .tr{cursor:pointer!important}
+.mpl.int:fullscreen .pl.on.idle,.mpl.int:fullscreen .pl.on.idle *{cursor:none!important}
+
 .case{background:var(--bone);color:var(--ink)}
 .ch{position:relative;height:100svh;overflow:hidden;background:#0B0B0A;clip-path:inset(0 0 0 0);transition:height .95s cubic-bezier(.7,0,.2,1),clip-path .95s cubic-bezier(.7,0,.2,1)}
 .case.in .ch{height:min(74svh,60vw);clip-path:inset(0 var(--m) 0 var(--m))}
