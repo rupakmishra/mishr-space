@@ -120,9 +120,9 @@ const mkPlayer=(poster,host)=>{host=host||lbIn;host.innerHTML=`<div class="pl pl
   const toggle=()=>{if(!P.a)return;P.a.playing()?P.a.pause():P.a.play()};
   q('.hit').onclick=e=>{e.stopPropagation();toggle()};q('.snd').onclick=e=>{e.stopPropagation();e.preventDefault();if(!P.a)return;if(P.a.muted&&P.a.muted()){P.a.unmute();el.classList.remove('muted')}else if(P.a.mute){P.a.mute()}sndUI()};pp.onclick=e=>{e.stopPropagation();toggle()};
   el.addEventListener('mousemove',wake);el.addEventListener('touchstart',wake,{passive:true});
-  const seekAt=x=>{const r=tr.getBoundingClientRect(),f=Math.min(1,Math.max(0,(x-r.left)/r.width));const d=P.a&&P.a.dur();if(d){P.a.seek(f*d);fill.style.width=dot.style.left=f*100+'%'}};
-  tr.addEventListener('pointerdown',e=>{e.stopPropagation();P.drag=true;tr.classList.add('dr');tr.setPointerCapture(e.pointerId);seekAt(e.clientX)});
-  tr.addEventListener('pointermove',e=>{if(P.drag)seekAt(e.clientX)});
+  const seekAt=(x,y)=>{const r=tr.getBoundingClientRect(),rot=r.height>r.width,f=Math.min(1,Math.max(0,rot?((y-r.top)/r.height):((x-r.left)/r.width)));const d=P.a&&P.a.dur();if(d){P.a.seek(f*d);fill.style.width=dot.style.left=f*100+'%'}};
+  tr.addEventListener('pointerdown',e=>{e.stopPropagation();P.drag=true;tr.classList.add('dr');tr.setPointerCapture(e.pointerId);seekAt(e.clientX,e.clientY)});
+  tr.addEventListener('pointermove',e=>{if(P.drag)seekAt(e.clientX,e.clientY)});
   const up=e=>{if(!P.drag)return;P.drag=false;tr.classList.remove('dr')};tr.addEventListener('pointerup',up);tr.addEventListener('pointercancel',up);
   tr.onclick=e=>e.stopPropagation();
   const fit=()=>{const pf=q('.pf');if(!el.classList.contains('yt')||!pf)return;const W=el.clientWidth,H=el.clientHeight;if(!W)return;const w=Math.min(W,H*16/9),h=w*9/16;Object.assign(pf.style,{left:(W-w)/2+'px',width:w+'px',top:((H-h)/2-160)+'px',height:(h+320)+'px',right:'auto',bottom:'auto'})};P.fit=fit;
@@ -175,17 +175,17 @@ const playTile=(u,el)=>{if(TILE&&TILE.el===el)return;stopTile();if(PL&&!PL.isInl
     requestAnimationFrame(()=>{ci.style.transition='transform .65s cubic-bezier(.65,0,.35,1),filter .45s linear';ci.style.transform='scale(1)';ci.style.filter='none';setTimeout(()=>P.el.classList.remove('ho'),650)})})();
   const fb=P.el.querySelector('.rot');
   const anc=[];const pseudo=on=>{host.classList.toggle('fsx',on);document.documentElement.classList.toggle('plfs',on);
-    if(on){let n=host.parentElement;while(n&&n!==document.body){const c=getComputedStyle(n);if(c.transform!=='none'||c.filter!=='none'||c.clipPath!=='none'||c.contain.includes('paint')){anc.push([n,n.style.cssText]);n.style.transform='none';n.style.filter='none';n.style.clipPath='none'}n=n.parentElement}}
+    if(on){let n=host.parentElement;while(n&&n!==document.documentElement){anc.push([n,n.style.cssText]);n.style.setProperty('transform','none','important');n.style.setProperty('filter','none','important');n.style.setProperty('clip-path','none','important');n.style.setProperty('will-change','auto','important');n.style.setProperty('perspective','none','important');n.style.setProperty('contain','none','important');n.style.setProperty('backdrop-filter','none','important');n.style.setProperty('translate','none','important');n.style.setProperty('scale','none','important');n.style.setProperty('rotate','none','important');n.style.setProperty('z-index','2147483000','important');n.style.setProperty('overflow','visible','important');if(getComputedStyle(n).position==='static')n.style.setProperty('position','relative','important');n=n.parentElement}}
     else{anc.splice(0).forEach(([n,css])=>n.style.cssText=css)}
     fsIcon();setTimeout(()=>P.fit&&P.fit(),60)};
   const isFs=()=>!!(document.fullscreenElement===host||document.webkitFullscreenElement===host||host.classList.contains('fsx'));
   const fsIcon=()=>{const f=isFs();fb.innerHTML=f?PIC.COL:PIC.EXP;fb.setAttribute('aria-label',f?'Exit full screen':'Full screen')};P.fsIcon=fsIcon;
-  const onFs=()=>{if(TILE&&TILE.P===P)fsIcon()};document.addEventListener('fullscreenchange',onFs);document.addEventListener('webkitfullscreenchange',onFs);
+  const onFs=()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement)){try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}}if(TILE&&TILE.P===P){fsIcon();setTimeout(()=>P.fit&&P.fit(),80)}};document.addEventListener('fullscreenchange',onFs);document.addEventListener('webkitfullscreenchange',onFs);
   fb.onclick=e=>{e.stopPropagation();e.preventDefault();const d=document;
     if(host.classList.contains('fsx')){pseudo(false);return}
     if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return}
     const r=FS_OK&&(host.requestFullscreen||host.webkitRequestFullscreen);
-    if(r){try{const pr=r.call(host);pr&&pr.catch&&pr.catch(()=>pseudo(true))}catch(err){pseudo(true)}}else pseudo(true)};
+    if(r){try{const pr=r.call(host);if(pr&&pr.then)pr.then(()=>{if(matchMedia('(pointer:coarse)').matches&&screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}).catch(()=>pseudo(true))}catch(err){pseudo(true)}}else pseudo(true)};
   P.exitFs=()=>{if(host.classList.contains('fsx'))pseudo(false)};
   P.el.querySelector('.pcx').onclick=e=>{e.stopPropagation();e.preventDefault();if(isFs()){if(host.classList.contains('fsx'))pseudo(false);else{const d=document;(d.exitFullscreen||d.webkitExitFullscreen).call(d)}return}stopTile()};
   const io=new IntersectionObserver(es=>{es.forEach(x=>{if(!x.isIntersecting&&TILE&&TILE.P===P&&!document.fullscreenElement){try{P.a&&P.a.pause()}catch(e){}}})},{threshold:0.2});io.observe(el);

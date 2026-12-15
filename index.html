@@ -550,13 +550,22 @@ html.rvfs #rv{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;obje
 @media(max-width:760px){.pl.inl .pbar{left:6px;right:6px;bottom:6px;gap:2px}.pl.inl .pbar .tr{margin:0 8px}.pl.inl .pbar .tm{font-size:10px}.pbar .ic{width:30px;height:30px;min-width:30px!important}}
 
 @media(max-width:760px){
- #play .wnr{font-size:9.2vw}#play .nmc{padding-right:48px}
+ #play .wnr{font-size:9.2vw}.wr:not(#play) .wnr{font-size:8vw}#play .nmc{padding-right:48px}
  .tkb{margin:40px var(--m);padding:14px 0}.tt img{height:18px!important}.tt{gap:44px}
  .about .facts{min-height:0!important;padding:28px 20px 0!important;gap:18px}
  .about .facts .abph{position:relative!important;display:block;right:auto;bottom:auto;transform:none!important;height:auto!important;width:78%;max-width:340px;order:9;margin:36px -16px 0 auto;-webkit-mask-image:linear-gradient(to right,transparent,#000 12%);mask-image:linear-gradient(to right,transparent,#000 12%)}
 }
 
 .mside:has(video){overflow:hidden}.mside video.im{transform:scale(1.28);transform-origin:50% 50%}
+
+html.plfs .nav,html.plfs .vpin,html.plfs .vfb,html.plfs #vgrid,html.plfs .menu,html.plfs #ov,html.plfs .dcur{visibility:hidden!important}
+html.plfs body{background:#000}
+/* phones: expanded film plays sideways */
+@media (orientation:portrait) and (pointer:coarse){
+ .mpl.fsx{inset:auto!important;top:50%!important;left:50%!important;width:100vh!important;width:100dvh!important;height:100vw!important;transform:translate(-50%,-50%) rotate(90deg)!important;transform-origin:50% 50%!important}
+ .mpl.int:fullscreen{background:#000}
+ .mpl.int:fullscreen>.pl{position:absolute!important;top:50%!important;left:50%!important;margin:0!important;width:100vh!important;width:100dvh!important;height:100vw!important;transform:translate(-50%,-50%) rotate(90deg)!important;transform-origin:50% 50%!important}
+}
 </style>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Film viewer"><div class="lbm"><div><span class="mono" id="lbC"></span><b id="lbT"></b></div><div class="ctl mono"><button id="lbP">← Prev</button><span id="lbN"></span><button id="lbNx">Next →</button></div></div><button class="x mono" id="lbX">Close ✕</button><div id="lbIn" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center"></div></div>
 <div class="toast mono" id="toast">Copied</div>
@@ -731,9 +740,9 @@ const mkPlayer=(poster,host)=>{host=host||lbIn;host.innerHTML=`<div class="pl pl
   const toggle=()=>{if(!P.a)return;P.a.playing()?P.a.pause():P.a.play()};
   q('.hit').onclick=e=>{e.stopPropagation();toggle()};q('.snd').onclick=e=>{e.stopPropagation();e.preventDefault();if(!P.a)return;if(P.a.muted&&P.a.muted()){P.a.unmute();el.classList.remove('muted')}else if(P.a.mute){P.a.mute()}sndUI()};pp.onclick=e=>{e.stopPropagation();toggle()};
   el.addEventListener('mousemove',wake);el.addEventListener('touchstart',wake,{passive:true});
-  const seekAt=x=>{const r=tr.getBoundingClientRect(),f=Math.min(1,Math.max(0,(x-r.left)/r.width));const d=P.a&&P.a.dur();if(d){P.a.seek(f*d);fill.style.width=dot.style.left=f*100+'%'}};
-  tr.addEventListener('pointerdown',e=>{e.stopPropagation();P.drag=true;tr.classList.add('dr');tr.setPointerCapture(e.pointerId);seekAt(e.clientX)});
-  tr.addEventListener('pointermove',e=>{if(P.drag)seekAt(e.clientX)});
+  const seekAt=(x,y)=>{const r=tr.getBoundingClientRect(),rot=r.height>r.width,f=Math.min(1,Math.max(0,rot?((y-r.top)/r.height):((x-r.left)/r.width)));const d=P.a&&P.a.dur();if(d){P.a.seek(f*d);fill.style.width=dot.style.left=f*100+'%'}};
+  tr.addEventListener('pointerdown',e=>{e.stopPropagation();P.drag=true;tr.classList.add('dr');tr.setPointerCapture(e.pointerId);seekAt(e.clientX,e.clientY)});
+  tr.addEventListener('pointermove',e=>{if(P.drag)seekAt(e.clientX,e.clientY)});
   const up=e=>{if(!P.drag)return;P.drag=false;tr.classList.remove('dr')};tr.addEventListener('pointerup',up);tr.addEventListener('pointercancel',up);
   tr.onclick=e=>e.stopPropagation();
   const fit=()=>{const pf=q('.pf');if(!el.classList.contains('yt')||!pf)return;const W=el.clientWidth,H=el.clientHeight;if(!W)return;const w=Math.min(W,H*16/9),h=w*9/16;Object.assign(pf.style,{left:(W-w)/2+'px',width:w+'px',top:((H-h)/2-160)+'px',height:(h+320)+'px',right:'auto',bottom:'auto'})};P.fit=fit;
@@ -786,17 +795,17 @@ const playTile=(u,el)=>{if(TILE&&TILE.el===el)return;stopTile();if(PL&&!PL.isInl
     requestAnimationFrame(()=>{ci.style.transition='transform .65s cubic-bezier(.65,0,.35,1),filter .45s linear';ci.style.transform='scale(1)';ci.style.filter='none';setTimeout(()=>P.el.classList.remove('ho'),650)})})();
   const fb=P.el.querySelector('.rot');
   const anc=[];const pseudo=on=>{host.classList.toggle('fsx',on);document.documentElement.classList.toggle('plfs',on);
-    if(on){let n=host.parentElement;while(n&&n!==document.body){const c=getComputedStyle(n);if(c.transform!=='none'||c.filter!=='none'||c.clipPath!=='none'||c.contain.includes('paint')){anc.push([n,n.style.cssText]);n.style.transform='none';n.style.filter='none';n.style.clipPath='none'}n=n.parentElement}}
+    if(on){let n=host.parentElement;while(n&&n!==document.documentElement){anc.push([n,n.style.cssText]);n.style.setProperty('transform','none','important');n.style.setProperty('filter','none','important');n.style.setProperty('clip-path','none','important');n.style.setProperty('will-change','auto','important');n.style.setProperty('perspective','none','important');n.style.setProperty('contain','none','important');n.style.setProperty('backdrop-filter','none','important');n.style.setProperty('translate','none','important');n.style.setProperty('scale','none','important');n.style.setProperty('rotate','none','important');n.style.setProperty('z-index','2147483000','important');n.style.setProperty('overflow','visible','important');if(getComputedStyle(n).position==='static')n.style.setProperty('position','relative','important');n=n.parentElement}}
     else{anc.splice(0).forEach(([n,css])=>n.style.cssText=css)}
     fsIcon();setTimeout(()=>P.fit&&P.fit(),60)};
   const isFs=()=>!!(document.fullscreenElement===host||document.webkitFullscreenElement===host||host.classList.contains('fsx'));
   const fsIcon=()=>{const f=isFs();fb.innerHTML=f?PIC.COL:PIC.EXP;fb.setAttribute('aria-label',f?'Exit full screen':'Full screen')};P.fsIcon=fsIcon;
-  const onFs=()=>{if(TILE&&TILE.P===P)fsIcon()};document.addEventListener('fullscreenchange',onFs);document.addEventListener('webkitfullscreenchange',onFs);
+  const onFs=()=>{if(!(document.fullscreenElement||document.webkitFullscreenElement)){try{screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}}if(TILE&&TILE.P===P){fsIcon();setTimeout(()=>P.fit&&P.fit(),80)}};document.addEventListener('fullscreenchange',onFs);document.addEventListener('webkitfullscreenchange',onFs);
   fb.onclick=e=>{e.stopPropagation();e.preventDefault();const d=document;
     if(host.classList.contains('fsx')){pseudo(false);return}
     if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d);return}
     const r=FS_OK&&(host.requestFullscreen||host.webkitRequestFullscreen);
-    if(r){try{const pr=r.call(host);pr&&pr.catch&&pr.catch(()=>pseudo(true))}catch(err){pseudo(true)}}else pseudo(true)};
+    if(r){try{const pr=r.call(host);if(pr&&pr.then)pr.then(()=>{if(matchMedia('(pointer:coarse)').matches&&screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{})}).catch(()=>pseudo(true))}catch(err){pseudo(true)}}else pseudo(true)};
   P.exitFs=()=>{if(host.classList.contains('fsx'))pseudo(false)};
   P.el.querySelector('.pcx').onclick=e=>{e.stopPropagation();e.preventDefault();if(isFs()){if(host.classList.contains('fsx'))pseudo(false);else{const d=document;(d.exitFullscreen||d.webkitExitFullscreen).call(d)}return}stopTile()};
   const io=new IntersectionObserver(es=>{es.forEach(x=>{if(!x.isIntersecting&&TILE&&TILE.P===P&&!document.fullscreenElement){try{P.a&&P.a.pause()}catch(e){}}})},{threshold:0.2});io.observe(el);

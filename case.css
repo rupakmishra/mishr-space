@@ -465,13 +465,22 @@ html.rvfs #rv{position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;obje
 @media(max-width:760px){.pl.inl .pbar{left:6px;right:6px;bottom:6px;gap:2px}.pl.inl .pbar .tr{margin:0 8px}.pl.inl .pbar .tm{font-size:10px}.pbar .ic{width:30px;height:30px;min-width:30px!important}}
 
 @media(max-width:760px){
- #play .wnr{font-size:9.2vw}#play .nmc{padding-right:48px}
+ #play .wnr{font-size:9.2vw}.wr:not(#play) .wnr{font-size:8vw}#play .nmc{padding-right:48px}
  .tkb{margin:40px var(--m);padding:14px 0}.tt img{height:18px!important}.tt{gap:44px}
  .about .facts{min-height:0!important;padding:28px 20px 0!important;gap:18px}
  .about .facts .abph{position:relative!important;display:block;right:auto;bottom:auto;transform:none!important;height:auto!important;width:78%;max-width:340px;order:9;margin:36px -16px 0 auto;-webkit-mask-image:linear-gradient(to right,transparent,#000 12%);mask-image:linear-gradient(to right,transparent,#000 12%)}
 }
 
 .mside:has(video){overflow:hidden}.mside video.im{transform:scale(1.28);transform-origin:50% 50%}
+
+html.plfs .nav,html.plfs .vpin,html.plfs .vfb,html.plfs #vgrid,html.plfs .menu,html.plfs #ov,html.plfs .dcur{visibility:hidden!important}
+html.plfs body{background:#000}
+/* phones: expanded film plays sideways */
+@media (orientation:portrait) and (pointer:coarse){
+ .mpl.fsx{inset:auto!important;top:50%!important;left:50%!important;width:100vh!important;width:100dvh!important;height:100vw!important;transform:translate(-50%,-50%) rotate(90deg)!important;transform-origin:50% 50%!important}
+ .mpl.int:fullscreen{background:#000}
+ .mpl.int:fullscreen>.pl{position:absolute!important;top:50%!important;left:50%!important;margin:0!important;width:100vh!important;width:100dvh!important;height:100vw!important;transform:translate(-50%,-50%) rotate(90deg)!important;transform-origin:50% 50%!important}
+}
 
 .case{background:var(--bone);color:var(--ink)}
 .ch{position:relative;height:100svh;overflow:hidden;background:#0B0B0A;clip-path:inset(0 0 0 0);transition:height .95s cubic-bezier(.7,0,.2,1),clip-path .95s cubic-bezier(.7,0,.2,1)}
