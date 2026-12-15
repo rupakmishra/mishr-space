@@ -102,7 +102,7 @@ const mkPlayer=(poster,host)=>{host=host||lbIn;host.innerHTML=`<div class="pl ld
   P.tick=setInterval(ui,200);P.state=state;P.ui=ui;P.toggle=toggle;
   P.kill=()=>{P.dead=true;try{P.ro.disconnect()}catch(e){}clearInterval(P.tick);clearTimeout(P.idle);try{P.a&&P.a.destroy&&P.a.destroy()}catch(e){}};
   return P};
-const load=(u,host)=>{curYT='';if(PL){const old=PL;PL=null;old.kill();if(old.inl)old.inl()}
+const load=(u,host)=>{curYT='';if(TILE&&TILE.host!==host){const t=TILE;TILE=null;if(PL===t.P){PL=null;t.P.kill()}t.host.remove();t.el.classList.remove('playing')}if(PL){const old=PL;PL=null;old.kill();if(old.inl)old.inl()}
   if(/\.mp4$/i.test(u)){const P=PL=mkPlayer(posterOf()?[posterOf()]:'',host);P.el.classList.add('mp');P.el.querySelector('.pf').outerHTML=`<video src="${u}" playsinline preload="auto"></video>`;const v=P.el.querySelector('video');
     P.a={unmute:()=>{v.muted=false},play:()=>v.play().catch(()=>{v.muted=true;P.el.classList.add('muted');v.play().catch(()=>{})}),pause:()=>v.pause(),seek:t=>{v.currentTime=t},time:()=>v.currentTime,dur:()=>v.duration,playing:()=>!v.paused&&!v.ended};
     v.onplaying=()=>{P.el.classList.remove('ld');P.el.classList.add('live');P.state(true)};v.onpause=()=>P.state(false);v.onwaiting=()=>P.el.classList.add('ld');v.oncanplay=()=>P.el.classList.remove('ld');v.onended=()=>{P.state(false);v.currentTime=0};
@@ -131,13 +131,19 @@ const playInline=(u,el)=>{const host=document.createElement('div');host.classNam
   const k=P.kill;P.kill=()=>{io.disconnect();k()};
   if(ORI.matches&&matchMedia('(pointer:coarse)').matches)fsOn(true)};
 let TILE=null;
-const stopTile=()=>{if(!TILE)return;const {el,host}=TILE;TILE=null;host.remove();el.classList.remove('playing')};
-const playTile=(u,el)=>{if(TILE&&TILE.el===el)return;stopTile();const id=ytId(u);
+const stopTile=()=>{if(!TILE)return;const {el,host,P}=TILE;TILE=null;try{if(document.fullscreenElement===host)document.exitFullscreen()}catch(e){}if(PL===P){PL=null;P.kill()}host.remove();el.classList.remove('playing')};
+const FS_OK=!!(document.fullscreenEnabled||document.webkitFullscreenEnabled);
+const playTile=(u,el)=>{if(TILE&&TILE.el===el)return;stopTile();if(PL&&!PL.isInl){}
   if(getComputedStyle(el).position==='static')el.style.position='relative';
-  const host=document.createElement('div');host.className='inln';
-  host.innerHTML=/\.mp4$/i.test(u)?`<video src="${u}" controls autoplay playsinline></video>`:(id?`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen title="Film"></iframe>`:'');
-  host.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()});
-  el.appendChild(host);el.classList.add('playing');TILE={el,host}};
+  const host=document.createElement('div');host.className='mpl int';el.appendChild(host);el.classList.add('playing');
+  host.addEventListener('click',e=>e.preventDefault(),true);host.addEventListener('click',e=>{e.preventDefault();e.stopPropagation()});
+  LB={from:el,list:null,i:0};load(u,host);const P=PL;if(!P)return;P.el.classList.add('inl');TILE={el,host,P};
+  const fb=P.el.querySelector('.rot');fb.setAttribute('aria-label','Full screen');fb.innerHTML='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+  if(!FS_OK)fb.style.display='none';
+  fb.onclick=e=>{e.stopPropagation();e.preventDefault();const d=document;if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{const r=host.requestFullscreen||host.webkitRequestFullscreen;r&&r.call(host)}};
+  P.el.querySelector('.pcx').onclick=e=>{e.stopPropagation();e.preventDefault();stopTile()};
+  const io=new IntersectionObserver(es=>{es.forEach(x=>{if(!x.isIntersecting&&TILE&&TILE.P===P&&!document.fullscreenElement){try{P.a&&P.a.pause()}catch(e){}}})},{threshold:0.2});io.observe(el);
+  const k=P.kill;P.kill=()=>{io.disconnect();k()}};
 const playFilm=(u,el)=>{if(el){playTile(u,el);return}const rid=el&&el.dataset.row;let list=null,i=0;
   if(el&&el.dataset.feat!==undefined){const its=feats.map((f,k)=>({t:f.t,u:f.u,k,sel:`.ft[data-feat="${k}"]`})).filter(x=>x.u);list={name:'Featured',items:its};i=its.findIndex(x=>x.k===+el.dataset.feat)}
   if(rid){const w=works.find(x=>x.id===rid);const its=w.items.map((it,k)=>({t:it[1],u:it[2],k})).filter(x=>x.u);list={name:w.name.charAt(0)+w.name.slice(1).toLowerCase(),items:its,row:rid};i=its.findIndex(x=>x.k===+el.dataset.idx)}
