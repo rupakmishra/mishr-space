@@ -54,9 +54,9 @@ const mlay=()=>{vt.classList.add('mm');const W=vt.clientWidth,g=14,cw=(W-g)/2,bi
       colY[0]=colY[1]=bot+28;col=0;prev=null;return}
     const rnd=n=>{const v=Math.sin((o.i+1)*12.9898+n*78.233)*43758.5453;return v-Math.floor(v)};const pgd=ID==='play';
     let w=big?W*[.52,.6,.68,.76,.84][Math.floor(rnd(1)*5)]:cw;if(!big&&ar>2.2)w=W*.72;if(big&&ar>2.2)w=Math.max(w,W*.8);const h=w/ar,x=col===0?0:W-w;
-    let top=colY[col];if(prev){top=big?Math.max(top,prev.t+prev.h+26):pgd?Math.max(top,prev.t+prev.h*.6+28):Math.max(top,prev.t+prev.h*.5+10)}
+    let top=colY[col];if(prev){top=Math.max(top,prev.t+prev.h*1.6+56+Math.round(rnd(2)*48))}
     if(w>cw+1)top=Math.max(top,colY[0],colY[1]);
-    const gp=pgd?60:30;set(e,x,top,w,h);prev={t:top,h};colY[col]=top+h+gp;if(w>cw+1)colY[0]=colY[1]=Math.max(colY[col],top+h+gp);col=1-col});
+    const gp=Math.max(40,h*.6);set(e,x,top,w,h);prev={t:top,h};colY[col]=top+h+gp;if(w>cw+1)colY[0]=colY[1]=Math.max(colY[col],top+h+gp);col=1-col});
   vt.style.setProperty('height',Math.max(colY[0],colY[1])+'px','important');$$('.vtile,.vcap').forEach(el=>el._t=undefined)};
 const unit=()=>{const R=document.documentElement,r=vg.getBoundingClientRect();R.style.setProperty('--u',(R.clientWidth/1440)+'px');R.style.setProperty('--m0',r.left+'px');R.style.setProperty('--hc',(r.width/12)+'px');place()};unit();addEventListener('resize',unit);document.fonts&&document.fonts.ready.then(unit);addEventListener('load',unit);setTimeout(unit,1200);
 /* film tiles open the full-screen player */
@@ -92,7 +92,7 @@ const reveal=()=>{ready=true;els.forEach(el=>{rio.unobserve(el);rio.observe(el)}
 let cy=scrollY,on=!RM;
 const loop=()=>{cy+=(scrollY-cy)*.085;if(Math.abs(scrollY-cy)<.05)cy=scrollY;const lag=scrollY-cy,vh=innerHeight;
   const M=mob();if(on)els.forEach(el=>{const sp=+el.dataset.sp,sm=el.classList.contains('sm');if(M&&!sm){if(el.style.translate)el.style.removeProperty('translate');return}const top=el._t??(el._t=el.offsetTop+(el.offsetHeight/2));const c=top-scrollY-vh/2;
-    const y=M?Math.max(-vh*.6,Math.min(vh*.6,c))*(1-sp)*.3:lag*(sm?.38:.22)+c*(1-sp)*1.05;el.style.setProperty('translate',`0 ${y.toFixed(1)}px`,M?'important':'')});
+    const y=M?Math.max(-vh*.6,Math.min(vh*.6,c))*(1-sp)*.5:lag*(sm?.38:.22)+c*(1-sp)*1.05;el.style.setProperty('translate',`0 ${y.toFixed(1)}px`,M?'important':'')});
   requestAnimationFrame(loop)};
 addEventListener('resize',()=>{on=!RM;els.forEach(el=>{el._t=undefined;el.style.removeProperty('translate')})});
 requestAnimationFrame(loop);
