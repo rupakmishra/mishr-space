@@ -482,6 +482,9 @@ html.plfs body{background:#000}
  .mpl.int:fullscreen>.pl{position:absolute!important;top:50%!important;left:50%!important;margin:0!important;width:100vh!important;width:100dvh!important;height:100vw!important;transform:translate(-50%,-50%) rotate(90deg)!important;transform-origin:50% 50%!important}
 }
 
+/* never show iOS native play/start overlay on loop clips */
+video::-webkit-media-controls,video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button,video::-webkit-media-controls-panel{display:none!important;-webkit-appearance:none!important;opacity:0!important}
+
 .case{background:var(--bone);color:var(--ink)}
 .ch{position:relative;height:100svh;overflow:hidden;background:#0B0B0A;clip-path:inset(0 0 0 0);transition:height .95s cubic-bezier(.7,0,.2,1),clip-path .95s cubic-bezier(.7,0,.2,1)}
 .case.in .ch{height:min(74svh,60vw);clip-path:inset(0 var(--m) 0 var(--m))}

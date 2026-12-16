@@ -246,8 +246,20 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&TILE&&TILE.P.exitFs)TILE.P.e
       .forEach((el,i)=>setTimeout(()=>{on(el,true);setTimeout(()=>on(el,false),1500)},i*160))},3000)})();
 
 /* ---- cursor: the diamond, snapping through its colours ---- */
-(()=>{if(!matchMedia('(pointer:fine)').matches||window.__dcur)return;window.__dcur=1;const d=document.createElement('div');d.className='dcur';d.innerHTML='<i></i>';document.body.appendChild(d);document.documentElement.classList.add('dc');
+(()=>{return;/* diamond cursor disabled: default cursor */window.__dcur=1;const d=document.createElement('div');d.className='dcur';d.innerHTML='<i></i>';document.body.appendChild(d);document.documentElement.classList.add('dc');
   const sel='a,button,[role=button],.vtile,.wh,.ft,.tl,.tl2,input,label,summary';
   addEventListener('pointermove',e=>{d.style.transform=`translate3d(${e.clientX}px,${e.clientY}px,0)`;d.classList.add('on');const h=e.target.closest&&e.target.closest(sel);d.style.setProperty('--ds',h?1.9:1)},{passive:true});
   document.addEventListener('pointerleave',()=>d.classList.remove('on'));addEventListener('blur',()=>d.classList.remove('on'));
   addEventListener('pointerdown',()=>d.style.setProperty('--ds',.7));addEventListener('pointerup',e=>{const h=e.target.closest&&e.target.closest(sel);d.style.setProperty('--ds',h?1.9:1)})})();
+
+/* ---- iOS autoplay guard: loop clips must always run (Low Power Mode / Chrome on iOS) ---- */
+(()=>{const loops=()=>[...document.querySelectorAll('video')].filter(v=>v.loop&&!v.closest('.mpl')&&v.id!=='rv');
+  const prep=v=>{if(v.__ap)return;v.__ap=1;v.muted=true;v.defaultMuted=true;v.setAttribute('muted','');v.setAttribute('playsinline','');v.setAttribute('webkit-playsinline','');v.playsInline=true;v.disablePictureInPicture=true;v.removeAttribute('controls')};
+  const inView=v=>{const r=v.getBoundingClientRect();return r.bottom>-200&&r.top<innerHeight+200&&r.width>0};
+  const kick=()=>loops().forEach(v=>{prep(v);if(v.paused&&inView(v)&&(v.src||v.currentSrc||v.querySelector('source'))){const p=v.play();p&&p.catch&&p.catch(()=>{})}});
+  const scan=()=>loops().forEach(prep);scan();
+  new MutationObserver(()=>scan()).observe(document.documentElement,{childList:true,subtree:true});
+  ['touchend','touchstart','click','pointerup','keydown'].forEach(t=>addEventListener(t,kick,{passive:true,capture:true}));
+  let st=0;addEventListener('scroll',()=>{clearTimeout(st);st=setTimeout(kick,120)},{passive:true});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(kick,200)});
+  addEventListener('pageshow',()=>setTimeout(kick,200));setTimeout(kick,600);setTimeout(kick,2000)})();
