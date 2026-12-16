@@ -33,7 +33,7 @@ const vg=$('#vgrid');
 /* each film group gets its own screen: the first main film sits centred between header and bar, the next group starts a good gap below */
 const place=()=>{if(mob()){mlay();return}if(!DATA.G)return;const R=document.documentElement,u=R.clientWidth/1440,hc=vg.getBoundingClientRect().width/12,Z=vg.getBoundingClientRect().height;
   if(mob()){mlay();return}
-  vt.classList.remove('mm');$$('.vt>.vtile,.vt>.vcap').forEach(e=>['left','top','width','height'].forEach(p=>e.style.removeProperty(p)));
+  vt.classList.remove('mm');$$('.vt>.vtile.mhid').forEach(e=>e.classList.remove('mhid'));$$('.vt>.vtile,.vt>.vcap').forEach(e=>['left','top','width','height'].forEach(p=>e.style.removeProperty(p)));
   const mains=DATA.T.filter(d=>d.k==='main'&&d.b!=null);let T=0,end=0;
   DATA.G.forEach((g,b)=>{const m=mains.find(d=>d.b===b)||DATA.T.find(d=>d.b===b),mh=hc*m.s/m.ar;
     T=b===0?Math.max(-g[0]*u+16,(Z-mh)/2):DATA.one?end+Math.max(Z*.18,(Z-(g[1]-g[0])*u)/2)-g[0]*u:end+Math.max(Z*.45,160)-g[0]*u;
@@ -52,6 +52,7 @@ const mlay=()=>{vt.classList.add('mm');const W=vt.clientWidth,g=14,cw=(W-g)/2,bi
       const cap=vt.querySelector(`:scope>.vcap[data-i="${o.i}"]`);if(cap){set(cap,x,bot+12,w,null);bot+=12+cap.offsetHeight}
       const q=e.querySelector('.cv-q');if(q){bot+=20+q.offsetHeight;if(!q._ro){q._h=q.offsetHeight;q._ro=new ResizeObserver(()=>{if(Math.abs(q.offsetHeight-q._h)>2){q._h=q.offsetHeight;mob()&&mlay()}});q._ro.observe(q)}}
       colY[0]=colY[1]=bot+28;col=0;prev=null;return}
+    if(ID==='runable'||ID==='olvy'){e.classList.add('mhid');e.querySelectorAll('video').forEach(v=>v.pause());return}
     const rnd=n=>{const v=Math.sin((o.i+1)*12.9898+n*78.233)*43758.5453;return v-Math.floor(v)};const pgd=ID==='play';
     let w=big?W*[.52,.6,.68,.76,.84][Math.floor(rnd(1)*5)]:cw;if(!big&&ar>2.2)w=W*.72;if(big&&ar>2.2)w=Math.max(w,W*.8);const h=w/ar,x=col===0?0:W-w;
     let top=colY[col];if(prev){top=Math.max(top,prev.t+prev.h*1.6+56+Math.round(rnd(2)*48))}

@@ -98,5 +98,5 @@ body.v2.in .vpin{opacity:1}
 .rc-ctl svg{width:18px;height:18px}.rc-x svg{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}.rc-pp svg{fill:#fff}
 .rc-pp .pl{display:none}.rc-ph.paused .rc-pp .pl{display:block}.rc-ph.paused .rc-pp .pa{display:none}
 @media(max-width:760px){.vtile:has(.cvm){overflow:visible!important}.cv-q{top:calc(100% + 20px);display:block}.cv-q .cv-body{display:block}.cv-ops{margin-top:14px}.cv-cta{display:block;width:100%;box-sizing:border-box;margin-top:12px}}
-@media(max-width:760px){.vt.mm{display:block!important;position:relative}.vt.mm>.vtile,.vt.mm>.vcap{position:absolute!important;margin:0!important;max-width:none!important;aspect-ratio:auto!important;flex:none!important}.vt.mm>.vcap{margin:0!important}.rc-ph{height:auto;width:100%}}
+@media(max-width:760px){.vt.mm{display:block!important;position:relative}.vt.mm>.vtile,.vt.mm>.vcap{position:absolute!important;margin:0!important;max-width:none!important;aspect-ratio:auto!important;flex:none!important}.vt.mm>.vcap{margin:0!important}.vt.mm>.vtile.mhid{display:none!important}.rc-ph{height:auto;width:100%}}
 @media(prefers-reduced-motion:reduce){.vtile,.vcap{transition:none;opacity:1;transform:none}}
